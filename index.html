@@ -391,87 +391,6 @@
         }
 
         /* Language Dropdown Selector */
-        .lang-picker {
-            position: relative;
-        }
-
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-pill);
-            color: var(--text-sub);
-            padding: 0.45rem 0.9rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-        }
-
-        .lang-btn:hover {
-            border-color: var(--accent-teal);
-            color: #ffffff;
-            background: rgba(32, 201, 151, 0.12);
-        }
-
-        .lang-dropdown {
-            position: absolute;
-            top: calc(100% + 12px);
-            right: 0;
-            width: 190px;
-            background: rgba(7, 31, 27, 0.95);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-md);
-            padding: 0.6rem;
-            display: none;
-            flex-direction: column;
-            gap: 0.25rem;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-            z-index: 1002;
-            max-height: 280px;
-            overflow-y: auto;
-        }
-
-        .lang-dropdown.show {
-            display: flex;
-            animation: fadeInDown 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .lang-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.5rem 0.75rem;
-            color: var(--text-sub);
-            font-size: 0.82rem;
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            transition: 0.2s ease;
-            cursor: pointer;
-        }
-
-        .lang-item:hover,
-        .lang-item.active {
-            background: rgba(32, 201, 151, 0.18);
-            color: var(--accent-bright);
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         /* Mobile hamburger */
         .mobile-hamburger {
             display: none;
@@ -508,56 +427,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .orbital-ring {
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(52, 231, 228, 0.35);
-            animation: orbitSpin 20s linear infinite;
-            pointer-events: none;
-        }
-
-        .orbital-ring::after {
-            content: '';
-            position: absolute;
-            top: -4px;
-            left: 50%;
-            width: 8px;
-            height: 8px;
-            background: var(--accent-bright);
-            border-radius: 50%;
-            box-shadow: 0 0 12px var(--accent-bright);
-        }
-
-        .orbital-ring-inner {
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            border: 1px solid rgba(32, 201, 151, 0.25);
-            animation: orbitSpinRev 14s linear infinite;
-            pointer-events: none;
-        }
-
-        @keyframes orbitSpin {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes orbitSpinRev {
-            from {
-                transform: rotate(360deg);
-            }
-
-            to {
-                transform: rotate(0deg);
-            }
         }
 
         .mascot-core {
@@ -604,27 +473,27 @@
         .status-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
-            padding: 0.45rem 1.2rem;
+            gap: 0.6rem;
+            padding: 0.4rem 1.1rem;
             border-radius: var(--radius-pill);
-            background: rgba(32, 201, 151, 0.08);
-            border: 1px solid rgba(52, 231, 228, 0.25);
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--accent-bright);
-            letter-spacing: 0.06em;
+            background: rgba(32, 201, 151, 0.05);
+            border: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: rgba(52, 231, 228, 0.72);
+            letter-spacing: 0.09em;
             text-transform: uppercase;
             margin-bottom: 1.7rem;
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: none;
         }
 
         .status-pulse-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent-bright);
+            width: 6px;
+            height: 6px;
+            background: rgba(52, 231, 228, 0.65);
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-bright);
+            box-shadow: 0 0 6px rgba(52, 231, 228, 0.5);
             animation: pulseLight 1.8s infinite;
         }
 
@@ -2117,11 +1986,6 @@
                 font-size: 1.95rem;
             }
 
-            .lang-btn {
-                padding: 0.4rem 0.65rem;
-                font-size: 0.75rem;
-            }
-
             .aurora-glow-1,
             .aurora-glow-2 {
                 width: 100vw;
@@ -2163,27 +2027,6 @@
             </nav>
 
             <div class="nav-actions">
-                <!-- 16 Languages Picker -->
-                <div class="lang-picker">
-                    <button class="lang-btn" id="langToggleBtn" aria-label="Select Language">
-                        <i class="fas fa-globe"></i>
-                        <span id="currentLangLabel">EN</span>
-                        <i class="fas fa-chevron-down" style="font-size: 0.65rem;"></i>
-                    </button>
-                    <div class="lang-dropdown" id="langMenu">
-                        <div class="lang-item active" data-lang="en">English (US)</div>
-                        <div class="lang-item" data-lang="zh">简体中文</div>
-                        <div class="lang-item" data-lang="ja">日本語</div>
-                        <div class="lang-item" data-lang="ko">한국어</div>
-                        <div class="lang-item" data-lang="es">Español</div>
-                        <div class="lang-item" data-lang="fr">Français</div>
-                        <div class="lang-item" data-lang="de">Deutsch</div>
-                        <div class="lang-item" data-lang="ar">العربية</div>
-                        <div class="lang-item" data-lang="ru">Русский</div>
-                        <div class="lang-item" data-lang="pt">Português</div>
-                    </div>
-                </div>
-
                 <a href="https://play.google.com/store/apps/details?id=com.colure.app.privacygallery"
                     class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-google-play"></i> Get App
@@ -2210,7 +2053,7 @@
                 </button>
             </div>
             <nav class="drawer-links">
-                <a href="#features" class="m-link"><i class="fas fa-sparkles"
+                <a href="#features" class="m-link"><i class="fas fa-wand-magic-sparkles"
                         style="color: var(--accent-bright); width: 22px;"></i> Features</a>
                 <a href="move_data.html" class="m-link"><i class="fas fa-arrow-right-arrow-left"
                         style="color: var(--accent-bright); width: 22px;"></i> Move Data</a>
@@ -2239,8 +2082,6 @@
         <section class="hero">
             <!-- Mascot with Interactive Orbital Ring -->
             <div class="mascot-stage" id="mascotStage">
-                <div class="orbital-ring"></div>
-                <div class="orbital-ring-inner"></div>
                 <div class="mascot-core" id="mascotCore" title="Touch to greet Teal Magic Ghost">
                     <img src="assets/img/hdsmth_logo.webp" alt="Teal Magic Ghost" class="mascot-img" id="mascotImg">
                 </div>
@@ -2270,7 +2111,7 @@
                     <i class="fab fa-google-play"></i> Download for Free
                 </a>
                 <a href="#features" class="btn btn-secondary">
-                    <i class="fas fa-sparkles"></i> Explore Features
+                    <i class="fas fa-wand-magic-sparkles"></i> Explore Features
                 </a>
             </div>
 
@@ -2520,7 +2361,7 @@
                             <!-- TikTok Feed Simulator Card -->
                             <div class="feed-card" id="feedCard">
                                 <div class="clip-tag" id="feedBadge">
-                                    <i class="fas fa-sparkles"></i> Auto-Clip #07
+                                    <i class="fas fa-wand-magic-sparkles"></i> Auto-Clip #07
                                 </div>
 
                                 <div class="play-center-btn" id="playCenterBtn" title="Play / Pause snippet">
@@ -2738,7 +2579,7 @@
     <footer>
         <div class="footer-inner">
             <a href="#" class="footer-logo" aria-label="Hide Something">
-                <img src="assets/img/hdsmth_logo.webp" alt="Ghost Logo" width="32" height="32">
+                <img src="assets/img/hdsmth_logo.webp" alt="Ghost Logo" width="32" height="37">
                 <div>Hide<span>Something</span></div>
             </a>
 
@@ -2882,7 +2723,7 @@
                 calcDisplay.innerHTML = '<i class="fas fa-lock-open"></i> VAULT UNLOCKED';
                 setTimeout(() => {
                     if (calcDisplay.classList.contains('unlocked')) {
-                        calcDisplay.innerHTML = '<i class="fas fa-sparkles"></i> 2,490 Secret Items';
+                        calcDisplay.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> 2,490 Secret Items';
                     }
                 }, 1000);
             });
@@ -2952,7 +2793,7 @@
                 feedCard.style.transform = 'translateY(12px)';
 
                 setTimeout(() => {
-                    feedBadge.innerHTML = `<i class="fas fa-sparkles"></i> ${clip.tag}`;
+                    feedBadge.innerHTML = `<i class="fas fa-wand-magic-sparkles"></i> ${clip.tag}`;
                     feedTitle.textContent = clip.title;
                     feedMeta.textContent = clip.meta;
                     if (clip.liked) {
@@ -3017,31 +2858,7 @@
 
             revealElements.forEach(el => revealObserver.observe(el));
 
-            /* 10. LANGUAGE PICKER DROPDOWN TOGGLE */
-            const langToggleBtn = document.getElementById('langToggleBtn');
-            const langMenu = document.getElementById('langMenu');
-            const currentLangLabel = document.getElementById('currentLangLabel');
-            const langItems = document.querySelectorAll('.lang-item');
-
-            langToggleBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                langMenu.classList.toggle('show');
-            });
-
-            langItems.forEach(item => {
-                item.addEventListener('click', () => {
-                    langItems.forEach(i => i.classList.remove('active'));
-                    item.classList.add('active');
-                    currentLangLabel.textContent = item.getAttribute('data-lang').toUpperCase();
-                    langMenu.classList.remove('show');
-                });
-            });
-
-            document.addEventListener('click', () => {
-                langMenu.classList.remove('show');
-            });
-
-            /* 11. GREETING EASTER EGG ON MASCOT CORE */
+            /* 10. GREETING EASTER EGG ON MASCOT CORE */
             const mascotCore = document.getElementById('mascotCore');
             const mascotImg = document.getElementById('mascotImg');
             if (mascotCore && mascotImg) {
