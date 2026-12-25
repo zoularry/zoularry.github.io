@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="en" class="js"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>迁移隐藏文件夹 · HideSomething 使用手册</title>
-    <meta name="description" content="用同一个 Wi-Fi，把旧手机里隐藏的文件夹复制到新手机。HideSomething「Transfer hidden folders」完整步骤：发送端 Sender、接收端 Receiver、4 位配对码、手动填 IP、中断续传与常见问题。">
+    <title>Move Hidden Folders · HideSomething Guide</title>
+    <meta name="description" id="meta-description" content="Copy hidden folders from your old phone to your new one over the same Wi-Fi. The complete HideSomething &quot;Transfer hidden folders&quot; guide: Sender, Receiver, the 4-letter pairing code, manual IP entry, interrupted transfers, and FAQ.">
     <meta name="theme-color" content="#0A1513">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="icon" type="image/webp" href="assets/img/hdsmth_logo.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 
     <script>document.documentElement.classList.add('js');</script>
 
@@ -196,6 +195,75 @@
         .btn-ghost:active { transform: translateY(0) scale(.98); }
         .btn-sm { height: 38px; padding: 0 15px; font-size: 13px; }
         .btn-sm svg { width: 13px; height: 13px; }
+
+        /* ---------- Language picker ---------- */
+        .lang-picker { position: relative; }
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r-sm);
+            background: rgba(255, 255, 255, .02);
+            color: var(--ink-2);
+            font-family: var(--font-body);
+            font-size: 12.5px;
+            font-weight: 500;
+            line-height: 1;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color .16s ease, border-color .3s ease, color .16s ease;
+        }
+        .lang-btn:hover { background: var(--surface-hover); border-color: var(--accent-line); color: var(--ink); }
+        .lang-btn[aria-expanded="true"] { border-color: var(--accent-line); color: var(--ink); }
+        .lang-btn svg { width: 15px; height: 15px; flex: none; color: var(--ink-2); transition: color .16s ease; }
+        .lang-btn:hover svg, .lang-btn[aria-expanded="true"] svg { color: var(--accent); }
+        .lang-current { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 176px;
+            max-height: 320px;
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            padding: 5px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--line);
+            background: #0F1D1A;
+            box-shadow: var(--elev-dialog);
+            z-index: 150;
+        }
+        .lang-dropdown.show { display: flex; animation: langIn .24s var(--ease) both; }
+        @keyframes langIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        .lang-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 10px;
+            border-radius: var(--r-xs);
+            font-size: 13px;
+            line-height: 1.4;
+            color: var(--ink-2);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .16s ease, color .16s ease;
+        }
+        .lang-item:hover { background: rgba(255, 255, 255, .07); color: var(--ink); }
+        .lang-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+        .lang-item .tick { width: 13px; height: 13px; flex: none; opacity: 0; }
+        .lang-item.active .tick { opacity: 1; }
+        .lang-picker--drawer .lang-btn { height: 40px; width: 100%; justify-content: flex-start; }
+        .lang-picker--drawer .lang-dropdown { left: 0; right: 0; top: calc(100% + 6px); position: absolute; }
+        @media (max-width: 640px) {
+            .lang-picker--header .lang-current { display: none; }
+            .lang-picker--header .lang-btn { width: 38px; padding: 0; justify-content: center; }
+        }
 
         /* ---------- Header ---------- */
         .site-header {
@@ -426,9 +494,9 @@
         .crumbs .sep { color: var(--ink-3); opacity: .7; }
         .hero h1 {
             margin-top: clamp(20px, 3vw, 30px);
-            font-size: clamp(42px, 6vw, 84px);
+            font-size: clamp(38px, 4.4vw, 56px);
             font-weight: 300;
-            line-height: 1.08;
+            line-height: 1.12;
             letter-spacing: -.035em;
             color: var(--ink);
         }
@@ -2184,7 +2252,7 @@
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#main">跳到正文</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <!-- ================= HEADER ================= -->
     <header class="site-header" id="site-header">
@@ -2192,67 +2260,77 @@
             <a class="brand" href="index.html" aria-label="HideSomething 首页">
                 <span class="brand-mark"><img src="assets/img/hdsmth_logo.webp" alt="" width="22" height="24"></span>
                 <span class="brand-name">HideSomething</span>
-                <span class="brand-sub">使用手册</span>
+                <span class="brand-sub" data-i18n="brand.sub">User Guide</span>
             </a>
 
             <nav class="primary-nav" aria-label="本页章节">
-                <a class="nav-link" href="#before">开始之前</a>
-                <a class="nav-link" href="#flow">三步流程</a>
-                <a class="nav-link" href="#sender">旧手机 Sender</a>
-                <a class="nav-link" href="#receiver">新手机 Receiver</a>
-                <a class="nav-link" href="#resume">中断续传</a>
-                <a class="nav-link" href="#privacy">安全隐私</a>
-                <a class="nav-link" href="#faq">常见问题</a>
-                <a class="nav-link" href="#cheatsheet">一页速查</a>
+                <a class="nav-link" href="#flow" data-i18n="nav.flow">Three steps</a>
+                <a class="nav-link" href="#sender" data-i18n="nav.senderShort">Sender</a>
+                <a class="nav-link" href="#receiver" data-i18n="nav.receiverShort">Receiver</a>
+                <a class="nav-link" href="#faq" data-i18n="nav.faq">FAQ</a>
             </nav>
 
             <div class="header-actions">
-                <a class="btn btn-primary btn-sm header-cta" href="https://play.google.com/store/apps/details?id=com.feelthecoder.hidesomething" target="_blank" rel="noopener" aria-label="在 Google Play 获取 HideSomething">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l8.9-9.4-8.9-9.4Zm10.1 8.2 2.6 2.7-8.7 4.6 6.1-7.3Zm3.6 1.6-2.2-2.1 2.2-2.1 2.7 1.4c.8.4.8 1.4 0 1.8l-2.7 1ZM8.5 3.8l8.7 4.6-2.6 2.7-6.1-7.3Z" fill="currentColor"/></svg>
-                    <span class="cta-label">Google Play</span>
+                <div class="lang-picker lang-picker--header" id="lang-picker">
+                    <button class="lang-btn" id="lang-toggle" type="button" aria-label="Select language" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dropdown">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"></circle><path d="M3.6 12h16.8M12 3.6c2.5 2.3 3.9 5.2 3.9 8.4s-1.4 6.1-3.9 8.4c-2.5-2.3-3.9-5.2-3.9-8.4S9.5 5.9 12 3.6Z"></path></svg>
+                        <span class="lang-current mono" id="lang-current">English</span>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown" role="menu" aria-label="Select language"></div>
+                </div>
+                <a class="btn btn-primary btn-sm header-cta" href="https://play.google.com/store/apps/details?id=com.colure.app.privacygallery" target="_blank" rel="noopener" aria-label="Get HideSomething on Google Play" data-i18n-aria="cta.play.aria">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l8.9-9.4-8.9-9.4Zm10.1 8.2 2.6 2.7-8.7 4.6 6.1-7.3Zm3.6 1.6-2.2-2.1 2.2-2.1 2.7 1.4c.8.4.8 1.4 0 1.8l-2.7 1ZM8.5 3.8l8.7 4.6-2.6 2.7-6.1-7.3Z" fill="currentColor"></path></svg>
+                    <span class="cta-label" data-i18n="cta.play">Google Play</span>
                 </a>
-                <button class="menu-btn" id="menu-btn" type="button" aria-label="打开本页目录" aria-controls="drawer" aria-expanded="false">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-                    <span>目录</span>
+                <button class="menu-btn" id="menu-btn" type="button" aria-label="Open this page's table of contents" aria-controls="drawer" aria-expanded="false" data-i18n-aria="menu.open.aria">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+                    <span data-i18n="menu.open">Contents</span>
                 </button>
             </div>
         </div>
-        <div class="header-progress" id="header-progress" aria-hidden="true"></div>
+        <div class="header-progress" id="header-progress" aria-hidden="true" style="transform: scaleX(0);"></div>
     </header>
 
     <!-- ================= MOBILE DRAWER ================= -->
     <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true"></div>
-    <aside class="drawer" id="drawer" aria-label="本页目录" aria-hidden="true" inert>
+    <aside class="drawer" id="drawer" aria-label="本页目录" aria-hidden="true" inert="">
         <div class="drawer-head">
             <a class="brand" href="index.html" aria-label="HideSomething 首页">
                 <span class="brand-mark"><img src="assets/img/hdsmth_logo.webp" alt="" width="22" height="24"></span>
                 <span class="brand-name">HideSomething</span>
             </a>
-            <button class="drawer-close" id="drawer-close" type="button" aria-label="关闭目录">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            <button class="drawer-close" id="drawer-close" type="button" aria-label="Close table of contents" data-i18n-aria="menu.close.aria">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
             </button>
         </div>
-        <p class="drawer-label">本页章节</p>
+        <p class="drawer-label" data-i18n="menu.sections">On this page</p>
         <nav class="drawer-nav" aria-label="本页章节（移动端）">
-            <a href="#before"><span>开始之前</span><span class="ar" aria-hidden="true">01</span></a>
-            <a href="#flow"><span>三步流程</span><span class="ar" aria-hidden="true">02</span></a>
-            <a href="#sender"><span>旧手机 · Sender</span><span class="ar" aria-hidden="true">03</span></a>
-            <a href="#receiver"><span>新手机 · Receiver</span><span class="ar" aria-hidden="true">04</span></a>
-            <a href="#resume"><span>中断续传与重迁</span><span class="ar" aria-hidden="true">05</span></a>
-            <a href="#privacy"><span>安全与隐私</span><span class="ar" aria-hidden="true">06</span></a>
-            <a href="#faq"><span>常见问题</span><span class="ar" aria-hidden="true">07</span></a>
-            <a href="#cheatsheet"><span>一页速查</span><span class="ar" aria-hidden="true">08</span></a>
+            <a href="#before"><span data-i18n="drawer.before">Before you start</span><span class="ar" aria-hidden="true">01</span></a>
+            <a href="#flow"><span data-i18n="drawer.flow">Three steps</span><span class="ar" aria-hidden="true">02</span></a>
+            <a href="#sender"><span data-i18n="drawer.sender">Old phone · Sender</span><span class="ar" aria-hidden="true">03</span></a>
+            <a href="#receiver"><span data-i18n="drawer.receiver">New phone · Receiver</span><span class="ar" aria-hidden="true">04</span></a>
+            <a href="#resume"><span data-i18n="drawer.resume">Interruptions &amp; re-migration</span><span class="ar" aria-hidden="true">05</span></a>
+            <a href="#privacy"><span data-i18n="drawer.privacy">Security &amp; privacy</span><span class="ar" aria-hidden="true">06</span></a>
+            <a href="#faq"><span data-i18n="drawer.faq">FAQ</span><span class="ar" aria-hidden="true">07</span></a>
+            <a href="#cheatsheet"><span data-i18n="drawer.cheatsheet">Cheat sheet</span><span class="ar" aria-hidden="true">08</span></a>
         </nav>
         <div class="drawer-foot">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.feelthecoder.hidesomething" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l8.9-9.4-8.9-9.4Zm10.1 8.2 2.6 2.7-8.7 4.6 6.1-7.3Zm3.6 1.6-2.2-2.1 2.2-2.1 2.7 1.4c.8.4.8 1.4 0 1.8l-2.7 1ZM8.5 3.8l8.7 4.6-2.6 2.7-6.1-7.3Z" fill="currentColor"/></svg>
-                在 Google Play 获取
+            <div class="lang-picker lang-picker--drawer" id="lang-picker-drawer">
+                <button class="lang-btn" id="lang-toggle-drawer" type="button" aria-label="Select language" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dropdown-drawer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"></circle><path d="M3.6 12h16.8M12 3.6c2.5 2.3 3.9 5.2 3.9 8.4s-1.4 6.1-3.9 8.4c-2.5-2.3-3.9-5.2-3.9-8.4S9.5 5.9 12 3.6Z"></path></svg>
+                    <span class="lang-current mono" id="lang-current-drawer">English</span>
+                </button>
+                <div class="lang-dropdown" id="lang-dropdown-drawer" role="menu" aria-label="Select language"></div>
+            </div>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.colure.app.privacygallery" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l8.9-9.4-8.9-9.4Zm10.1 8.2 2.6 2.7-8.7 4.6 6.1-7.3Zm3.6 1.6-2.2-2.1 2.2-2.1 2.7 1.4c.8.4.8 1.4 0 1.8l-2.7 1ZM8.5 3.8l8.7 4.6-2.6 2.7-6.1-7.3Z" fill="currentColor"></path></svg>
+                <span data-i18n="cta.play.full">Get it on Google Play</span>
             </a>
             <nav class="drawer-site" aria-label="站点链接">
-                <a href="index.html">首页</a>
-                <a href="hs_help.html">帮助中心</a>
-                <a href="pp.html">隐私政策</a>
-                <a href="#top">回到顶部</a>
+                <a href="index.html" data-i18n="site.home">Home</a>
+                <a href="hs_help.html" data-i18n="site.help">Help Center</a>
+                <a href="pp.html" data-i18n="site.privacy">Privacy Policy</a>
+                <a href="#top" data-i18n="site.top">Back to top</a>
             </nav>
         </div>
     </aside>
@@ -2262,60 +2340,53 @@
         <section class="hero" id="top" aria-labelledby="hero-title">
             <div class="wrap hero-grid">
                 <div class="hero-copy">
-                    <nav class="crumbs" aria-label="面包屑" data-reveal>
+                    <nav class="crumbs" aria-label="面包屑" data-reveal="">
                         <a href="index.html">HideSomething</a>
                         <span class="sep" aria-hidden="true">/</span>
-                        <span>使用手册</span>
+                        <span data-i18n="crumbs.manual">User Guide</span>
                         <span class="sep" aria-hidden="true">/</span>
-                        <span>迁移隐藏文件夹</span>
+                        <span data-i18n="crumbs.page">Move hidden folders</span>
                     </nav>
 
-                    <h1 id="hero-title" data-reveal style="--d:60ms">
-                        <span class="ln">把隐藏文件夹</span>
-                        <span class="ln">迁到新手机</span>
-                    </h1>
+                    <h1 id="hero-title" data-reveal="" style="--d:60ms" data-i18n="hero.title"><span class="ln">Move hidden folders</span><span class="ln">to your new phone</span></h1>
 
-                    <p class="hero-lead" data-reveal style="--d:120ms">
-                        不用电脑，也不用云端。两台手机连同一个 Wi-Fi，用 4 位字母配对码，把旧手机里隐藏的文件夹复制到新手机——旧手机上的原文件不会被删除。
-                    </p>
+                    <p class="hero-lead" data-reveal="" style="--d:120ms" data-i18n="hero.lead">No computer, no cloud. Connect both phones to the same Wi-Fi, pair them with a 4-letter code, and copy the hidden folders from your old phone to your new one — nothing is deleted from the old phone.</p>
 
-                    <div class="hero-actions" data-reveal style="--d:180ms">
+                    <div class="hero-actions" data-reveal="" style="--d:180ms">
                         <a class="btn btn-primary" href="#sender">
-                            从旧手机开始
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            <span data-i18n="hero.cta1">Start from the old phone</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
                         </a>
-                        <a class="btn btn-ghost" href="#flow">先看三步流程</a>
+                        <a class="btn btn-ghost" href="#flow" data-i18n="hero.cta2">See the three steps first</a>
                     </div>
 
-                    <dl class="hero-facts" data-reveal style="--d:280ms">
+                    <dl class="hero-facts" data-reveal="" style="--d:280ms">
                         <div class="fact">
-                            <dt><strong>3</strong><span class="unit">步</span></dt>
-                            <dd>选文件夹、配对、开始迁移</dd>
+                            <dt><strong>3</strong><span class="unit" data-i18n="hero.fact1.unit"> steps</span></dt>
+                            <dd data-i18n="hero.fact1.desc">Pick folders, pair, start migrating</dd>
                         </div>
                         <div class="fact">
-                            <dt><strong>4</strong><span class="unit">位</span></dt>
-                            <dd>大写字母配对码，不含 I、O</dd>
+                            <dt><strong>4</strong><span class="unit" data-i18n="hero.fact2.unit">-letter</span></dt>
+                            <dd data-i18n="hero.fact2.desc">Uppercase pairing code, never I or O</dd>
                         </div>
                         <div class="fact">
                             <dt>Wi-Fi</dt>
-                            <dd>局域网直连，不经过服务器</dd>
+                            <dd data-i18n="hero.fact3.desc">Direct LAN transfer, no server involved</dd>
                         </div>
                     </dl>
 
-                    <p class="hero-note" data-reveal style="--d:330ms">
-                        手册里的等宽英文，都是你屏幕上会看到的原文；配对码、IP、文件名与数量为示例。
-                    </p>
+                    <p class="hero-note" data-reveal="" style="--d:330ms" data-i18n="hero.note">The monospaced English in this guide is exactly what you'll see on screen; pairing codes, IPs, file names and counts are examples.</p>
                 </div>
 
-                <div class="hero-stage" data-reveal style="--d:160ms">
+                <div class="hero-stage" data-reveal="" style="--d:160ms">
                     <div class="stage">
                         <div class="stage-link" aria-hidden="true">
-                            <span class="stage-device"><span class="dot"></span>旧手机 · Sender</span>
+                            <span class="stage-device"><span class="dot"></span><span data-i18n="stage.sender">Old phone · Sender</span></span>
                             <span class="stage-beam"><span class="beam-dot"></span></span>
-                            <span class="stage-device is-receiver">新手机 · Receiver<span class="dot"></span></span>
+                            <span class="stage-device is-receiver"><span data-i18n="stage.receiver">New phone · Receiver</span><span class="dot"></span></span>
                         </div>
 
-                        <div class="pair-card" role="img" data-ui aria-label="界面示意：旧手机的配对码页显示 KQUE，正在发送文件夹 Holiday 中的文件 IMG_2041.HEIC，已发送 86 MB；离开这个界面共享会自动停止。">
+                        <div class="pair-card" role="img" data-ui="" aria-label="UI illustration: the old phone's pairing screen shows KQUE and is sending IMG_2041.HEIC from the Holiday folder, 86 MB sent; sharing stops automatically when you leave this screen." data-i18n-aria="stage.card.aria">
                             <div class="pair-head" aria-hidden="true">
                                 <span class="pair-title"><span class="live-dot"></span>Transfer hidden folders</span>
                                 <span class="pair-chip">3 folders · 128 MB</span>
@@ -2327,11 +2398,11 @@
                                     <span class="code-tile">U</span>
                                     <span class="code-tile">E</span>
                                 </div>
-                                <p class="pair-hint">旧手机显示的 4 位大写字母，输入到新手机。</p>
+                                <p class="pair-hint" data-i18n="stage.hint">The old phone shows these 4 uppercase letters — type them into the new phone.</p>
 
                                 <div class="pair-transfer">
                                     <span class="file-badge">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg>
                                     </span>
                                     <div>
                                         <div class="transfer-title">Sending Holiday</div>
@@ -2342,11 +2413,11 @@
                                 <div class="progress-track"><span class="progress-fill"></span></div>
                             </div>
                             <div class="pair-foot" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg>
                                 <span>Sharing stops automatically when you leave this screen.</span>
                             </div>
                         </div>
-                        <p class="stage-caption">界面示意 · 配对码、IP 与文件名为示例</p>
+                        <p class="stage-caption" data-i18n="stage.caption">UI illustration · pairing code, IP and file names are examples</p>
                     </div>
                 </div>
             </div>
@@ -2355,93 +2426,93 @@
         <!-- ================= BEFORE YOU START ================= -->
         <section class="section before" id="before" aria-labelledby="before-title">
             <div class="wrap">
-                <header class="section-head split" data-reveal>
-                    <h2 class="section-title" id="before-title"><span class="ln">开始之前，</span><span class="ln">先确认 5 件事</span></h2>
-                    <p class="section-lead">最常卡住的地方不是配对码，而是 Wi-Fi。先花一分钟把这 5 项过一遍，后面会顺得多。</p>
+                <header class="section-head split" data-reveal="">
+                    <h2 class="section-title" id="before-title" data-i18n="before.title"><span class="ln">Before you start,</span><span class="ln">check these 5 things</span></h2>
+                    <p class="section-lead" data-i18n="before.lead">The most common stumbling block isn't the pairing code — it's the Wi-Fi. Spend a minute on these 5 items and everything after goes smoother.</p>
                 </header>
 
                 <div class="before-grid">
-                    <ol class="checklist" aria-label="开始之前的 5 项检查">
-                        <li class="check-item" data-reveal>
-                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+                    <ol class="checklist" aria-label="5 checks before you start" data-i18n-aria="before.list.aria">
+                        <li class="check-item" data-reveal="">
+                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
                             <div>
-                                <h3>两台手机连同一个 Wi-Fi</h3>
-                                <p>同一个路由器、同一个局域网。手机流量、访客 Wi-Fi、公司、校园网通常会隔离设备，用不了。</p>
+                                <h3 data-i18n="before.check1.title">Both phones on the same Wi-Fi</h3>
+                                <p data-i18n="before.check1.desc">Same router, same local network. Mobile data, guest Wi-Fi, corporate and campus networks usually isolate devices and won't work.</p>
                             </div>
                         </li>
-                        <li class="check-item" data-reveal>
-                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+                        <li class="check-item" data-reveal="">
+                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
                             <div>
-                                <h3>两台手机都装好本 App，并更新到最新版本</h3>
-                                <p>旧版本没有 <span class="ui">Transfer hidden folders</span> 这个功能。</p>
+                                <h3 data-i18n="before.check2.title">Both phones have the app, updated to the latest version</h3>
+                                <p data-i18n="before.check2.desc">Older versions don't have <span class="ui">Transfer hidden folders</span>.</p>
                             </div>
                         </li>
-                        <li class="check-item" data-reveal>
-                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+                        <li class="check-item" data-reveal="">
+                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
                             <div>
-                                <h3>旧手机保持解锁、停在迁移界面</h3>
-                                <p>新手机在传输过程中也不要离开；迁移时界面会自动保持常亮，请勿手动锁屏。</p>
+                                <h3 data-i18n="before.check3.title">Old phone stays unlocked, on the transfer screen</h3>
+                                <p data-i18n="before.check3.desc">Don't leave the new phone either; the screen stays awake automatically during migration — don't lock it manually.</p>
                             </div>
                         </li>
-                        <li class="check-item" data-reveal>
-                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+                        <li class="check-item" data-reveal="">
+                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
                             <div>
-                                <h3>建议两台手机都插上电源</h3>
-                                <p>传输时间可能不短，别让其中一台先没电。</p>
+                                <h3 data-i18n="before.check4.title">Plug both phones into power</h3>
+                                <p data-i18n="before.check4.desc">The transfer can take a while — don't let either phone run out of battery first.</p>
                             </div>
                         </li>
-                        <li class="check-item" data-reveal>
-                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+                        <li class="check-item" data-reveal="">
+                            <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
                             <div>
-                                <h3>新手机留出足够空间</h3>
-                                <p>要能放下这次要迁移的全部文件。</p>
+                                <h3 data-i18n="before.check5.title">Leave enough space on the new phone</h3>
+                                <p data-i18n="before.check5.desc">It must fit everything you're migrating this time.</p>
                             </div>
                         </li>
                     </ol>
 
                     <aside class="before-aside" aria-label="Wi-Fi 自检与复制说明">
-                        <div class="wifi-check" data-reveal style="--d:80ms">
+                        <div class="wifi-check" data-reveal="" style="--d:80ms">
                             <div class="panel-head">
-                                <span class="panel-title"><span class="live-dot"></span>同一个 Wi-Fi 才行</span>
+                                <span class="panel-title"><span class="live-dot"></span><span data-i18n="wifi.title">Same Wi-Fi only</span></span>
                             </div>
                             <div class="wifi-diagram">
                                 <div class="wifi-device">
                                     <span class="mini-phone"><img src="assets/img/hdsmth_logo.webp" alt="" width="21" height="23"></span>
-                                    <span>旧手机</span>
+                                    <span data-i18n="wifi.old">Old phone</span>
                                 </div>
                                 <div class="wifi-center">
                                     <span class="wifi-glyph" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 9.2a13 13 0 0 1 17 0"/><path d="M6.4 12.3a8.8 8.8 0 0 1 11.2 0"/><path d="M9.2 15.3a4.6 4.6 0 0 1 5.6 0"/><circle cx="12" cy="18.4" r="1" fill="currentColor" stroke="none"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 9.2a13 13 0 0 1 17 0"></path><path d="M6.4 12.3a8.8 8.8 0 0 1 11.2 0"></path><path d="M9.2 15.3a4.6 4.6 0 0 1 5.6 0"></path><circle cx="12" cy="18.4" r="1" fill="currentColor" stroke="none"></circle></svg>
                                     </span>
-                                    <span class="wifi-link-label">同一 Wi-Fi</span>
+                                    <span class="wifi-link-label" data-i18n="wifi.link">Same Wi-Fi</span>
                                 </div>
                                 <div class="wifi-device">
                                     <span class="mini-phone"><img src="assets/img/hdsmth_logo.webp" alt="" width="21" height="23"></span>
-                                    <span>新手机</span>
+                                    <span data-i18n="wifi.new">New phone</span>
                                 </div>
                             </div>
-                            <p class="wifi-desc">两台手机必须连在<strong>同一个路由器</strong>或<strong>同一个局域网</strong>下。</p>
+                            <p class="wifi-desc" data-i18n="wifi.desc">Both phones must be connected to the <strong>same router</strong> or <strong>same local network</strong>.</p>
                             <div class="wifi-bad">
-                                <p class="wifi-bad-label">这些网络通常用不了</p>
+                                <p class="wifi-bad-label" data-i18n="wifi.bad.label">These networks usually don't work</p>
                                 <ul class="wifi-bad-list" aria-label="通常无法迁移的网络">
-                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>手机流量</li>
-                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>访客 Wi-Fi</li>
-                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>公司网络</li>
-                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>校园网</li>
+                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span data-i18n="wifi.bad1">Mobile data</span></li>
+                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span data-i18n="wifi.bad2">Guest Wi-Fi</span></li>
+                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span data-i18n="wifi.bad3">Corporate network</span></li>
+                                    <li class="bad-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span data-i18n="wifi.bad4">Campus network</span></li>
                                 </ul>
-                                <p class="wifi-foot">这些网络往往会隔离设备，让两台手机互相找不到。换一个普通家用 Wi-Fi；或者在新手机上手动填 IP（见<a class="inline-link" href="#troubleshoot">搜不到怎么办</a>）。</p>
+                                <p class="wifi-foot" data-i18n="wifi.foot">These networks often isolate devices so the phones can't find each other. Switch to a regular home Wi-Fi; or enter the IP manually on the new phone (see <a class="inline-link" href="#troubleshoot">can't find it?</a>).</p>
                             </div>
                         </div>
 
-                        <div class="copy-note" data-reveal style="--d:140ms">
+                        <div class="copy-note" data-reveal="" style="--d:140ms">
                             <h3>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6.5a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2V15a2 2 0 0 0 2 2H8"/></svg>
-                                复制，不是搬家。
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V6.5a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2V15a2 2 0 0 0 2 2H8"></path></svg>
+                                <span data-i18n="copy.title">Copy, not move.</span>
                             </h3>
-                            <p>这是<strong>复制</strong>，不会删除旧手机上的任何数据；迁移完成后，旧手机上的隐藏文件夹照旧可用。新手机得到一份完整的副本。</p>
+                            <p data-i18n="copy.desc">This is a <strong>copy</strong>: nothing on the old phone is deleted. After migration, the hidden folders on the old phone keep working as before. The new phone gets a complete duplicate.</p>
                             <div class="copy-tags" aria-label="两台手机各自的结果">
-                                <span>旧手机：原文件夹照旧可用</span>
-                                <span>新手机：得到一份副本</span>
+                                <span data-i18n="copy.tag1">Old phone: original folders keep working</span>
+                                <span data-i18n="copy.tag2">New phone: receives a full copy</span>
                             </div>
                         </div>
                     </aside>
@@ -2452,40 +2523,40 @@
         <!-- ================= THE FLOW ================= -->
         <section class="section flow" id="flow" aria-labelledby="flow-title">
             <div class="wrap">
-                <header class="section-head split" data-reveal>
-                    <h2 class="section-title" id="flow-title"><span class="ln">整个流程，</span><span class="ln">只有三步</span></h2>
-                    <p class="section-lead">先旧后新：先在旧手机上选 Sender 拿到配对码，再在新手机上选 Receiver 输入配对码。两个角色在同一个入口里，别选反了。</p>
+                <header class="section-head split" data-reveal="">
+                    <h2 class="section-title" id="flow-title" data-i18n="flow.title"><span class="ln">The whole process</span><span class="ln">is just three steps</span></h2>
+                    <p class="section-lead" data-i18n="flow.lead">Old phone first, then the new one: pick Sender on the old phone to get the pairing code, then pick Receiver on the new phone and enter it. Both roles live in the same entry point — don't pick the wrong one.</p>
                 </header>
 
-                <ol class="flow-steps" aria-label="迁移的三步流程">
-                    <li class="flow-step" data-reveal>
-                        <p class="flow-where"><span class="role">Sender</span>旧手机</p>
-                        <h3>选 Sender，勾选要发送的文件夹</h3>
-                        <p>在旧手机上打开 <span class="ui">Transfer hidden folders</span>，选 <span class="ui">Sender</span>，勾选要发送的隐藏文件夹。完成后，旧手机显示一个 4 位字母配对码，例如 <span class="ui">KQUE</span>。</p>
-                        <p class="flow-out"><span>旧手机停在 <span class="ui">Waiting for the new phone to connect…</span></span></p>
+                <ol class="flow-steps" aria-label="The three steps of migration" data-i18n-aria="flow.list.aria">
+                    <li class="flow-step" data-reveal="">
+                        <p class="flow-where"><span class="role">Sender</span><span data-i18n="flow.step1.where">Old phone</span></p>
+                        <h3 data-i18n="flow.step1.title">Pick Sender and check the folders to send</h3>
+                        <p data-i18n="flow.step1.desc">On the old phone, open <span class="ui">Transfer hidden folders</span>, choose <span class="ui">Sender</span>, and check the hidden folders to send. When you're done, the old phone shows a 4-letter pairing code, e.g. <span class="ui">KQUE</span>.</p>
+                        <p class="flow-out"><span data-i18n="flow.step1.out">The old phone stays on <span class="ui">Waiting for the new phone to connect…</span></span></p>
                     </li>
-                    <li class="flow-step" data-reveal style="--d:100ms">
-                        <p class="flow-where"><span class="role">Receiver</span>新手机</p>
-                        <h3>输入配对码，自动连上旧手机</h3>
-                        <p>在新手机上走同一个入口，选 <span class="ui">Receiver</span>，输入这 4 个字母。输满 4 位后自动开始搜索，搜到旧手机就会连上。</p>
-                        <p class="flow-out"><span>新手机显示 <span class="ui">Connected to &lt;旧手机型号&gt;</span>，并列出旧手机的隐藏文件夹。</span></p>
+                    <li class="flow-step" data-reveal="" style="--d:100ms">
+                        <p class="flow-where"><span class="role">Receiver</span><span data-i18n="flow.step2.where">New phone</span></p>
+                        <h3 data-i18n="flow.step2.title">Enter the code to connect automatically</h3>
+                        <p data-i18n="flow.step2.desc">From the same entry point on the new phone, choose <span class="ui">Receiver</span> and type the 4 letters. Once 4 are entered it starts searching automatically and connects when it finds the old phone.</p>
+                        <p class="flow-out"><span data-i18n="flow.step2.out">The new phone shows <span class="ui">Connected to &lt;old phone model&gt;</span> and lists the old phone's hidden folders.</span></p>
                     </li>
-                    <li class="flow-step" data-reveal style="--d:200ms">
-                        <p class="flow-where"><span class="role">Receiver</span>新手机</p>
-                        <h3>勾选文件夹，等进度走到 100%</h3>
-                        <p>连接成功后，新手机列出旧手机的隐藏文件夹，默认已勾选全部可迁移项。点 <span class="ui">Migrate (3 folders · 128 MB)</span>，等进度走到 100%，看到 <span class="ui">Migration complete</span> 后点 <span class="ui">Done</span>。</p>
-                        <p class="flow-out"><span>旧手机同时会看到 <span class="ui">Transfer complete</span>，点 <span class="ui">OK</span> 关闭。</span></p>
+                    <li class="flow-step" data-reveal="" style="--d:200ms">
+                        <p class="flow-where"><span class="role">Receiver</span><span data-i18n="flow.step3.where">New phone</span></p>
+                        <h3 data-i18n="flow.step3.title">Check folders and wait for 100%</h3>
+                        <p data-i18n="flow.step3.desc">Once connected, the new phone lists the old phone's hidden folders with every transferable item pre-checked. Tap <span class="ui">Migrate (3 folders · 128 MB)</span>, wait for the progress to reach 100%, see <span class="ui">Migration complete</span>, then tap <span class="ui">Done</span>.</p>
+                        <p class="flow-out"><span data-i18n="flow.step3.out">The old phone will show <span class="ui">Transfer complete</span> at the same time — tap <span class="ui">OK</span> to dismiss.</span></p>
                     </li>
                 </ol>
 
-                <div class="flow-extra" data-reveal>
+                <div class="flow-extra" data-reveal="">
                     <div class="role-legend" aria-label="两个角色的含义">
-                        <p class="role-item"><span class="role-key">Sender</span><span class="role-desc"><strong>旧手机</strong> · This is the old phone. Send the folders out.</span></p>
-                        <p class="role-item"><span class="role-key">Receiver</span><span class="role-desc"><strong>新手机</strong> · This is the new phone. Copy the folders in.</span></p>
+                        <p class="role-item"><span class="role-key">Sender</span><span class="role-desc" data-i18n="flow.role.sender"><strong>Old phone</strong> · This is the old phone. Send the folders out.</span></p>
+                        <p class="role-item"><span class="role-key">Receiver</span><span class="role-desc" data-i18n="flow.role.receiver"><strong>New phone</strong> · This is the new phone. Copy the folders in.</span></p>
                     </div>
                     <p class="flow-note">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8 2.8 19.5h18.4L12 3.8Z"/><path d="M12 9.5v4.4"/><circle cx="12" cy="16.4" r=".8" fill="currentColor" stroke="none"/></svg>
-                        <span>旧手机别切走：只要离开配对码页，共享就会立即停止。<a class="inline-link" href="#stop">看这条规则</a></span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8 2.8 19.5h18.4L12 3.8Z"></path><path d="M12 9.5v4.4"></path><circle cx="12" cy="16.4" r=".8" fill="currentColor" stroke="none"></circle></svg>
+                        <span data-i18n="flow.note">Don't switch away on the old phone: the moment you leave the pairing screen, sharing stops immediately. <a class="inline-link" href="#stop">See this rule</a></span>
                     </p>
                 </div>
             </div>
@@ -2494,16 +2565,16 @@
         <!-- ================= SENDER (OLD PHONE) ================= -->
         <section class="section sender" id="sender" aria-labelledby="sender-title">
             <div class="wrap">
-                <header class="section-head split" data-reveal>
-                    <h2 class="section-title" id="sender-title"><span class="ln">旧手机：选 Sender，</span><span class="ln">勾选并开始共享</span></h2>
-                    <p class="section-lead">旧手机负责“递出去”。先在列表里勾选要发送的隐藏文件夹，再把 4 位配对码交给新手机。整个过程都停在这个界面，别切走。</p>
+                <header class="section-head split" data-reveal="">
+                    <h2 class="section-title" id="sender-title" data-i18n="sender.title"><span class="ln">Old phone: pick Sender,</span><span class="ln">check folders and start sharing</span></h2>
+                    <p class="section-lead" data-i18n="sender.lead">The old phone hands the folders out. Check the hidden folders to send in the list, then hand the 4-letter pairing code to the new phone. Stay on this screen the whole time.</p>
                 </header>
 
-                <div class="entry" data-reveal>
+                <div class="entry" data-reveal="">
                     <div class="entry-main">
-                        <p class="entry-label">入口 · 从主页出发</p>
+                        <p class="entry-label" data-i18n="sender.entry.label">Entry · from the home screen</p>
                         <p class="entry-path">
-                            <span>主页右上角菜单</span>
+                            <span data-i18n="sender.entry.path">Top-right menu on the home screen</span>
                             <span class="sep" aria-hidden="true">→</span>
                             <span class="ui">Settings</span>
                             <span class="sep" aria-hidden="true">→</span>
@@ -2511,10 +2582,10 @@
                             <span class="sep" aria-hidden="true">→</span>
                             <span class="ui">Transfer hidden folders</span>
                         </p>
-                        <p class="entry-sub">副标题：<span class="ui">Copy hidden folders from old phone over Wi-Fi</span></p>
+                        <p class="entry-sub"><span data-i18n="sender.entry.sub">Subtitle: </span><span class="ui">Copy hidden folders from old phone over Wi-Fi</span></p>
                     </div>
                     <div class="entry-role">
-                        <p class="entry-label">进入后先看到角色选择页，点</p>
+                        <p class="entry-label" data-i18n="sender.entry.role.label">You'll see the role chooser first — tap</p>
                         <div class="role-option">
                             <span class="role-radio" aria-hidden="true"></span>
                             <span>
@@ -2522,53 +2593,53 @@
                                 <span class="role-gloss">This is the old phone. Send the folders out.</span>
                             </span>
                         </div>
-                        <p class="entry-role-alt">另一个选项是 <span class="ui">Receiver</span>，那是新手机。</p>
+                        <p class="entry-role-alt" data-i18n="sender.entry.role.alt">The other option is <span class="ui">Receiver</span> — that's the new phone.</p>
                     </div>
                 </div>
 
                 <div class="sender-grid">
                     <div class="sender-copy">
-                        <div class="copy-block" data-reveal>
-                            <h3>勾选要发送的文件夹</h3>
-                            <p>首次进入会先扫描，显示 <span class="ui">Scanning hidden folders…</span>。如果这台手机没有隐藏文件夹，会提示 <span class="ui">No hidden folders found on this phone.</span></p>
+                        <div class="copy-block" data-reveal="">
+                            <h3 data-i18n="sender.pick.title">Check the folders to send</h3>
+                            <p data-i18n="sender.pick.intro">The first time, it scans and shows <span class="ui">Scanning hidden folders…</span>. If this phone has no hidden folders, it says <span class="ui">No hidden folders found on this phone.</span></p>
                             <ul class="bullet-list">
-                                <li>每个文件夹一行：文件夹名、内容数量（<span class="ui">12 photos</span>、<span class="ui">3 videos</span>、<span class="ui">12 photos · 3 videos</span>）和占用大小。</li>
-                                <li>空文件夹右侧显示 <span class="ui">Empty</span>。</li>
-                                <li>右上角 <span class="ui">Select all</span> / <span class="ui">Deselect all</span> 可一键全选 / 取消全选。</li>
-                                <li>灰色、不可勾选、写着 <span class="ui">Not supported (files stay in original folder)</span> 的文件夹无法迁移：这类文件夹当初是「原地改名」隐藏的，文件并不在隐藏目录里，只能跳过。</li>
-                                <li>勾好后，底部按钮会显示所选汇总：<span class="ui">Start sharing (3 folders · 128 MB)</span>。点它开始共享。</li>
+                                <li data-i18n="sender.pick.li1">One row per folder: name, content count (<span class="ui">12 photos</span>, <span class="ui">3 videos</span>, <span class="ui">12 photos · 3 videos</span>) and size.</li>
+                                <li data-i18n="sender.pick.li2">Empty folders show <span class="ui">Empty</span> on the right.</li>
+                                <li data-i18n="sender.pick.li3"><span class="ui">Select all</span> / <span class="ui">Deselect all</span> in the top-right toggles everything at once.</li>
+                                <li data-i18n="sender.pick.li4">Grayed-out, uncheckable folders labelled <span class="ui">Not supported (files stay in original folder)</span> can't be migrated: these folders were hidden by "renaming in place", the files aren't in the hidden directory, so they're skipped.</li>
+                                <li data-i18n="sender.pick.li5">When you're done, the bottom button shows the summary: <span class="ui">Start sharing (3 folders · 128 MB)</span>. Tap it to start sharing.</li>
                             </ul>
                         </div>
 
-                        <div class="copy-block" data-reveal id="pairing-copy">
-                            <h3>配对码页：等新手机连上来</h3>
+                        <div class="copy-block" data-reveal="" id="pairing-copy">
+                            <h3 data-i18n="sender.code.title">Pairing screen: wait for the new phone</h3>
                             <ul class="bullet-list">
-                                <li>显示 4 个大写字母配对码（例如 <span class="ui">KQUE</span>）；不会出现容易看错的 <span class="ui">I</span>、<span class="ui">O</span>。</li>
-                                <li>显示本机机型：<span class="ui">This device · &lt;手机型号&gt;</span>。</li>
-                                <li>如果顶部显示了 <span class="ui">If discovery fails, enter this IP on your new phone: 192.168.x.x</span>，记下这个 IP；新手机搜不到时，用得上。</li>
+                                <li data-i18n="sender.code.li1">Shows a 4-uppercase-letter pairing code (e.g. <span class="ui">KQUE</span>); the easily confused <span class="ui">I</span> and <span class="ui">O</span> never appear.</li>
+                                <li data-i18n="sender.code.li2">Shows this device's model: <span class="ui">This device · &lt;phone model&gt;</span>.</li>
+                                <li data-i18n="sender.code.li3">If the top shows <span class="ui">If discovery fails, enter this IP on your new phone: 192.168.x.x</span>, note that IP — you'll need it if the new phone can't find this one.</li>
                             </ul>
                             <ul class="state-list" aria-label="发送端的状态顺序">
-                                <li><span class="state-tag">等待连接</span><span><span class="ui">Waiting for the new phone to connect…</span></span></li>
-                                <li><span class="state-tag">已连接</span><span><span class="ui">Connected — waiting for transfer to start…</span></span></li>
-                                <li><span class="state-tag">正在发送</span><span><span class="ui">Sending &lt;文件夹名&gt;</span>，并显示当前文件名与 <span class="ui">Sent &lt;已发送大小&gt;</span>。</span></li>
-                                <li><span class="state-tag">完成</span><span>显示 <span class="ui">Transfer complete</span>；若有文件失败，会显示 <span class="ui">... but 2 file(s) failed to transfer</span>。点 <span class="ui">OK</span> 关闭。</span></li>
+                                <li><span class="state-tag" data-i18n="sender.state1.tag">Waiting</span><span><span class="ui">Waiting for the new phone to connect…</span></span></li>
+                                <li><span class="state-tag" data-i18n="sender.state2.tag">Connected</span><span><span class="ui">Connected — waiting for transfer to start…</span></span></li>
+                                <li><span class="state-tag" data-i18n="sender.state3.tag">Sending</span><span data-i18n="sender.state3.desc"><span class="ui">Sending &lt;folder name&gt;</span>, with the current file name and <span class="ui">Sent &lt;size sent&gt;</span>.</span></li>
+                                <li><span class="state-tag" data-i18n="sender.state4.tag">Done</span><span data-i18n="sender.state4.desc">Shows <span class="ui">Transfer complete</span>; if files failed it adds <span class="ui">... but 2 file(s) failed to transfer</span>. Tap <span class="ui">OK</span> to dismiss.</span></li>
                             </ul>
-                            <p class="pair-extra">共享服务只在共享期间开启：<strong>离开这个界面，就会立即自动关闭</strong>。传输期间请一直停在这一页，也别忘了让旧手机解锁、保持常亮。</p>
+                            <p class="pair-extra" data-i18n="sender.extra">The sharing service runs only while sharing: <strong>leave this screen and it shuts down immediately</strong>. Stay on this page during the transfer, and keep the old phone unlocked and awake.</p>
                         </div>
                     </div>
 
-                    <div class="demo-col" data-reveal style="--d:80ms">
+                    <div class="demo-col" data-reveal="" style="--d:80ms">
                         <div class="demo-label">
-                            <span class="live-tag">界面演示 · 可操作</span>
-                            <span>示例数据</span>
+                            <span class="live-tag" data-i18n="demo.label">Interactive demo</span>
+                            <span data-i18n="demo.data">Sample data</span>
                         </div>
 
-                        <div class="device" data-demo="sender" data-ui>
+                        <div class="device" data-demo="sender" data-ui="">
                             <div class="app-screen">
                                 <!-- Pick view -->
                                 <div class="view" data-view="pick">
                                     <div class="app-bar">
-                                        <span class="app-back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                                        <span class="app-back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
                                         <div class="app-bar-title">
                                             <span class="app-title">Transfer hidden folders</span>
                                             <span class="app-sub">Sender · This is the old phone.</span>
@@ -2577,59 +2648,59 @@
                                     </div>
                                     <div class="app-body">
                                         <div class="pick-head">
-                                            <button class="app-link" type="button" data-action="select-all" data-toggle-all>Select all</button>
+                                            <button class="app-link" type="button" data-action="select-all" data-toggle-all="">Select all</button>
                                         </div>
                                         <ul class="folder-list" aria-label="示例隐藏文件夹">
                                             <li class="folder-item">
                                                 <label class="folder-row">
-                                                    <input class="folder-check" type="checkbox" data-folder data-size="86" value="Holiday" aria-label="Holiday" checked>
-                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                    <input class="folder-check" type="checkbox" data-folder="" data-size="86" value="Holiday" aria-label="Holiday" checked="">
+                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                     <span class="folder-info"><span class="folder-name">Holiday</span><span class="folder-meta">12 photos · 3 videos</span></span>
                                                     <span class="folder-size">86 MB</span>
                                                 </label>
                                             </li>
                                             <li class="folder-item">
                                                 <label class="folder-row">
-                                                    <input class="folder-check" type="checkbox" data-folder data-size="24" value="Family" aria-label="Family" checked>
-                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                    <input class="folder-check" type="checkbox" data-folder="" data-size="24" value="Family" aria-label="Family" checked="">
+                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                     <span class="folder-info"><span class="folder-name">Family</span><span class="folder-meta">36 photos</span></span>
                                                     <span class="folder-size">24 MB</span>
                                                 </label>
                                             </li>
                                             <li class="folder-item">
                                                 <label class="folder-row">
-                                                    <input class="folder-check" type="checkbox" data-folder data-size="18" value="Clips" aria-label="Clips" checked>
-                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                    <input class="folder-check" type="checkbox" data-folder="" data-size="18" value="Clips" aria-label="Clips" checked="">
+                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                     <span class="folder-info"><span class="folder-name">Clips</span><span class="folder-meta">3 videos</span></span>
                                                     <span class="folder-size">18 MB</span>
                                                 </label>
                                             </li>
                                             <li class="folder-item">
                                                 <label class="folder-row">
-                                                    <input class="folder-check" type="checkbox" data-folder data-size="0" value="Old notes" aria-label="Old notes" data-empty="true">
-                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                    <input class="folder-check" type="checkbox" data-folder="" data-size="0" value="Old notes" aria-label="Old notes" data-empty="true">
+                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                     <span class="folder-info"><span class="folder-name">Old notes</span></span>
                                                     <span class="folder-size folder-empty">Empty</span>
                                                 </label>
                                             </li>
                                             <li class="folder-item is-disabled">
                                                 <label class="folder-row">
-                                                    <input class="folder-check" type="checkbox" data-folder disabled aria-label="Renamed vault（不支持迁移）">
-                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                    <input class="folder-check" type="checkbox" data-folder="" disabled="" aria-label="Renamed vault（不支持迁移）">
+                                                    <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                     <span class="folder-info"><span class="folder-name">Renamed vault</span><span class="folder-meta folder-meta-warn">Not supported (files stay in original folder)</span></span>
                                                 </label>
                                             </li>
                                         </ul>
                                         <div class="app-foot">
-                                            <button class="app-btn app-btn-primary" type="button" data-share-button>Start sharing (3 folders · 128 MB)</button>
+                                            <button class="app-btn app-btn-primary" type="button" data-share-button="" data-share-summary="Start sharing (3 folders · 128 MB)">Start sharing (3 folders · 128 MB)</button>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- Pairing code view -->
-                                <div class="view" data-view="code" hidden>
+                                <div class="view" data-view="code" hidden="">
                                     <div class="app-bar">
-                                        <span class="app-back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                                        <span class="app-back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
                                         <div class="app-bar-title">
                                             <span class="app-title">Transfer hidden folders</span>
                                             <span class="app-sub">Sender · This is the old phone.</span>
@@ -2638,7 +2709,7 @@
                                     </div>
                                     <div class="app-body">
                                         <div class="share-view-head">
-                                            <span class="share-wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.2a13 13 0 0 1 17 0"/><path d="M6.4 12.3a8.8 8.8 0 0 1 11.2 0"/><path d="M9.2 15.3a4.6 4.6 0 0 1 5.6 0"/><circle cx="12" cy="18.4" r="1" fill="currentColor" stroke="none"/></svg>Wi-Fi 直连</span>
+                                            <span class="share-wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.2a13 13 0 0 1 17 0"></path><path d="M6.4 12.3a8.8 8.8 0 0 1 11.2 0"></path><path d="M9.2 15.3a4.6 4.6 0 0 1 5.6 0"></path><circle cx="12" cy="18.4" r="1" fill="currentColor" stroke="none"></circle></svg>Wi-Fi 直连</span>
                                         </div>
                                         <div class="share-code" role="group" aria-label="配对码 K Q U E">
                                             <span class="code-tile">K</span>
@@ -2658,31 +2729,31 @@
                             </div>
                         </div>
 
-                        <p class="demo-hint">直接勾选或取消文件夹，按钮上的汇总会跟着变化；点 <span class="ui">Start sharing</span> 可以看配对码页。</p>
-                        <p class="demo-disclaimer">演示数据仅用于示意（空文件夹按 0 MB 计入），不会传输任何文件；实际 App 外观与初始勾选以安装版本为准。</p>
+                        <p class="demo-hint" data-i18n="demo.hint">Check or uncheck folders and the button summary updates; tap <span class="ui">Start sharing</span> to see the pairing screen.</p>
+                        <p class="demo-disclaimer" data-i18n="demo.disclaimer">Demo data for illustration only (empty folders count as 0 MB); nothing is transferred. The real app's appearance and initial selection follow the installed version.</p>
                         <p class="sr-only" id="demo-status" role="status" aria-live="polite"></p>
                     </div>
                 </div>
 
-                <aside class="stop-band" id="stop" aria-labelledby="stop-title" data-reveal>
+                <aside class="stop-band" id="stop" aria-labelledby="stop-title" data-reveal="">
                     <div class="stop-head">
                         <span class="stop-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 2.8 19.5h18.4L12 3.8Z"/><path d="M12 9.5v4.4"/><circle cx="12" cy="16.4" r=".8" fill="currentColor" stroke="none"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 2.8 19.5h18.4L12 3.8Z"></path><path d="M12 9.5v4.4"></path><circle cx="12" cy="16.4" r=".8" fill="currentColor" stroke="none"></circle></svg>
                         </span>
                         <div>
-                            <p class="stop-kicker">离开即停止</p>
-                            <h3 id="stop-title">旧手机必须一直停在这个界面。</h3>
-                            <p class="stop-text">共享服务只在共享期间开启。只要离开这个界面——点 <span class="ui">Stop sharing</span>、按返回键、切到别的 App、锁屏或杀进程——共享就会<strong>立即自动关闭</strong>，新手机那边会断开。</p>
+                            <p class="stop-kicker" data-i18n="stop.kicker">Leaving stops sharing</p>
+                            <h3 id="stop-title" data-i18n="stop.title">The old phone must stay on this screen.</h3>
+                            <p class="stop-text" data-i18n="stop.text">The sharing service runs only while sharing. Leave this screen — tap <span class="ui">Stop sharing</span>, press back, switch apps, lock the screen or kill the app — and sharing <strong>shuts down immediately</strong>; the new phone disconnects.</p>
                         </div>
                     </div>
                     <div class="stop-side">
                         <ul class="stop-list" aria-label="会让共享立即停止的操作">
-                            <li>点 <span class="ui">Stop sharing</span></li>
-                            <li>按返回键</li>
-                            <li>切到别的 App</li>
-                            <li>锁屏或杀进程</li>
+                            <li data-i18n="stop.li1">Tap <span class="ui">Stop sharing</span></li>
+                            <li data-i18n="stop.li2">Press back</li>
+                            <li data-i18n="stop.li3">Switch to another app</li>
+                            <li data-i18n="stop.li4">Lock the screen or kill the app</li>
                         </ul>
-                        <p class="stop-foot">页面上也写着：<span class="ui">Sharing stops automatically when you leave this screen.</span> 传输期间请保持本页在前台；锁屏或杀进程都会让新手机那边断开。</p>
+                        <p class="stop-foot" data-i18n="stop.foot">The screen itself says: <span class="ui">Sharing stops automatically when you leave this screen.</span> Keep this page in the foreground during the transfer; locking or killing the app disconnects the new phone.</p>
                     </div>
                 </aside>
             </div>
@@ -2691,26 +2762,26 @@
         <!-- ================= RECEIVER (NEW PHONE) ================= -->
         <section class="section receiver" id="receiver" aria-labelledby="receiver-title">
             <div class="wrap">
-                <header class="section-head split" data-reveal>
-                    <h2 class="section-title" id="receiver-title"><span class="ln">新手机：选 Receiver，</span><span class="ln">配对、接收、完成</span></h2>
-                    <p class="section-lead">新手机负责“接进来”。入口和旧手机一样，只是角色选 <span class="ui">Receiver</span>。连上后，新手机列出旧手机的隐藏文件夹，默认已勾选所有可迁移项。</p>
+                <header class="section-head split" data-reveal="">
+                    <h2 class="section-title" id="receiver-title" data-i18n="receiver.title"><span class="ln">New phone: pick Receiver,</span><span class="ln">pair, receive, done</span></h2>
+                    <p class="section-lead" data-i18n="receiver.lead">The new phone takes the folders in. Same entry point as the old phone, but choose <span class="ui">Receiver</span>. Once connected, it lists the old phone's hidden folders with every transferable item pre-checked.</p>
                 </header>
 
-                <div class="rx-entry" data-reveal>
-                    <p><span class="entry-label">入口</span><span class="entry-path">主页右上角菜单 <span class="sep" aria-hidden="true">→</span> <span class="ui">Settings</span> <span class="sep" aria-hidden="true">→</span> <span class="ui">Toolkit</span> <span class="sep" aria-hidden="true">→</span> <span class="ui">Transfer hidden folders</span> <span class="sep" aria-hidden="true">→</span> <span class="ui">Receiver</span></span></p>
-                    <p class="entry-sub">附注：<span class="ui">This is the new phone. Copy the folders in.</span></p>
+                <div class="rx-entry" data-reveal="">
+                    <p><span class="entry-label" data-i18n="receiver.entry.label">Entry</span><span class="entry-path"><span data-i18n="receiver.entry.path">Top-right menu on the home screen</span> <span class="sep" aria-hidden="true">→</span> <span class="ui">Settings</span> <span class="sep" aria-hidden="true">→</span> <span class="ui">Toolkit</span> <span class="sep" aria-hidden="true">→</span> <span class="ui">Transfer hidden folders</span> <span class="sep" aria-hidden="true">→</span> <span class="ui">Receiver</span></span></p>
+                    <p class="entry-sub"><span data-i18n="receiver.entry.sub">Note: </span><span class="ui">This is the new phone. Copy the folders in.</span></p>
                 </div>
 
                 <!-- 1. Enter code + troubleshooting -->
                 <div class="rx-block rx-code-grid" id="troubleshoot">
-                    <div class="rx-visual" data-reveal>
+                    <div class="rx-visual" data-reveal="">
                         <div class="shot-label">
-                            <span class="sl-main">界面示意 · 搜不到旧手机时</span>
+                            <span class="sl-main" data-i18n="receiver.shot1.label">UI illustration · old phone not found</span>
                         </div>
-                        <div class="ui-shot rx-shot" data-ui role="img" aria-label="新手机 Receiver 的配对界面示意：输入 4 位配对码后提示 Old phone not found. Keep both phones on the same Wi-Fi, and make sure the old phone is showing a code.；可以点 Try again，或展开手动输入，填入旧手机 IP 192.168.1.23 后点 Connect，也可以点 Hide manual input 收起。">
+                        <div class="ui-shot rx-shot" data-ui="" role="img" aria-label="UI illustration of the new phone's Receiver pairing screen: after entering the 4-letter code it says &quot;Old phone not found. Keep both phones on the same Wi-Fi, and make sure the old phone is showing a code.&quot; You can tap Try again, expand manual input, enter the old phone's IP 192.168.1.23 and tap Connect, or tap Hide manual input to collapse it." data-i18n-aria="receiver.shot1.aria">
                             <div class="app-screen" aria-hidden="true">
                                 <div class="app-bar">
-                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
                                     <div class="app-bar-title">
                                         <span class="app-title">Transfer hidden folders</span>
                                         <span class="app-sub">Receiver · This is the new phone.</span>
@@ -2735,7 +2806,7 @@
                                             <span class="ip-value mono">192.168.1.23</span>
                                             <span class="app-btn app-btn-primary app-btn-xs">Connect</span>
                                         </div>
-                                        <p class="ip-hint">端口默认 <span class="mono">9998</span>；也可以写 <span class="mono">192.168.1.23:9998</span>。</p>
+                                        <p class="ip-hint" data-i18n="receiver.ip.hint">The port defaults to <span class="mono">9998</span>; you can also write <span class="mono">192.168.1.23:9998</span>.</p>
                                         <p class="rx-hide">Hide manual input</p>
                                     </div>
                                 </div>
@@ -2743,39 +2814,39 @@
                         </div>
                     </div>
 
-                    <div class="rx-copy" data-reveal style="--d:80ms">
-                        <h3>输入 4 个字母，输满自动搜索</h3>
-                        <p>输入旧手机上显示的 4 个字母：自动转大写、自动跳到下一格，退格可删除。输满 4 位后自动开始搜索，显示 <span class="ui">Searching for the old phone…</span>。</p>
-                        <p>搜不到时，页面提示：<span class="ui">Old phone not found. Keep both phones on the same Wi-Fi, and make sure the old phone is showing a code.</span> 按顺序试：</p>
+                    <div class="rx-copy" data-reveal="" style="--d:80ms">
+                        <h3 data-i18n="receiver.code.title">Type 4 letters, it searches automatically</h3>
+                        <p data-i18n="receiver.code.p1">Type the 4 letters shown on the old phone: they're uppercased automatically, the cursor jumps to the next box, and backspace deletes. Once 4 are entered it starts searching and shows <span class="ui">Searching for the old phone…</span>.</p>
+                        <p data-i18n="receiver.code.p2">If nothing is found, the screen says: <span class="ui">Old phone not found. Keep both phones on the same Wi-Fi, and make sure the old phone is showing a code.</span> Try these in order:</p>
                         <ol class="how-list">
-                            <li>确认两台手机在同一个 Wi-Fi、旧手机还停在配对码页，然后点 <span class="ui">Try again</span>。</li>
-                            <li>还是找不到，点 <span class="ui">Can't find it? Enter IP manually</span>，填入旧手机显示的 IP（例如 <span class="ui">192.168.1.23</span>；也可以写 <span class="ui">192.168.1.23:9998</span>，端口默认 <strong>9998</strong>），再点 <span class="ui">Connect</span>。</li>
-                            <li>收起输入框，点 <span class="ui">Hide manual input</span>。</li>
+                            <li data-i18n="receiver.code.li1">Confirm both phones are on the same Wi-Fi and the old phone is still on its pairing screen, then tap <span class="ui">Try again</span>.</li>
+                            <li data-i18n="receiver.code.li2">Still not found? Tap <span class="ui">Can't find it? Enter IP manually</span>, enter the IP the old phone displays (e.g. <span class="ui">192.168.1.23</span>; you can also write <span class="ui">192.168.1.23:9998</span> — the port defaults to <strong>9998</strong>), then tap <span class="ui">Connect</span>.</li>
+                            <li data-i18n="receiver.code.li3">To collapse the input, tap <span class="ui">Hide manual input</span>.</li>
                         </ol>
-                        <p class="rx-inline-more">连着同一个 Wi-Fi 还是找不到？可能是路由器开了「AP 隔离」，见 <a class="inline-link" href="#faq-find">常见问题</a>。</p>
+                        <p class="rx-inline-more" data-i18n="receiver.code.more">Still can't find it on the same Wi-Fi? Your router may have "AP isolation" enabled — see the <a class="inline-link" href="#faq-find">FAQ</a>.</p>
                     </div>
                 </div>
 
                 <!-- 2. Pick folders -->
                 <div class="rx-block rx-pick-grid" id="pick">
-                    <div class="rx-copy" data-reveal>
-                        <h3>连接成功后，勾选要迁移的文件夹</h3>
-                        <p>新手机显示 <span class="ui">Connected to &lt;旧手机型号&gt;</span>，并列出旧手机的隐藏文件夹：名称、照片 / 视频数量、大小。</p>
-                        <p><strong>默认已勾选全部「可迁移」的文件夹</strong>；写着 <span class="ui">Not supported</span> 的仍不可勾选。想少迁一些，就取消勾选。</p>
+                    <div class="rx-copy" data-reveal="">
+                        <h3 data-i18n="receiver.pick.title">Once connected, check the folders to migrate</h3>
+                        <p data-i18n="receiver.pick.p1">The new phone shows <span class="ui">Connected to &lt;old phone model&gt;</span> and lists the old phone's hidden folders: name, photo / video counts, size.</p>
+                        <p data-i18n="receiver.pick.p2"><strong>Every migratable folder is pre-checked</strong>; ones marked <span class="ui">Not supported</span> stay unchecked. Uncheck anything you want to skip.</p>
                         <ul class="rx-pick-notes">
-                            <li>勾好后，底部按钮显示 <span class="ui">Migrate (3 folders · 128 MB)</span>，点它开始迁移。</li>
-                            <li>新手机要留出足够空间；迁移时界面会自动保持常亮，别按返回键，也别切换 App。</li>
+                            <li data-i18n="receiver.pick.li1">When you're done, the bottom button shows <span class="ui">Migrate (3 folders · 128 MB)</span> — tap it to start.</li>
+                            <li data-i18n="receiver.pick.li2">Leave enough space on the new phone; the screen stays awake during migration — don't press back or switch apps.</li>
                         </ul>
                     </div>
 
-                    <div class="rx-visual" data-reveal style="--d:80ms">
+                    <div class="rx-visual" data-reveal="" style="--d:80ms">
                         <div class="shot-label">
-                            <span class="sl-main">界面示意 · 文件夹选择</span>
+                            <span class="sl-main" data-i18n="receiver.shot2.label">UI illustration · folder selection</span>
                         </div>
-                        <div class="ui-shot rx-shot" data-ui role="img" aria-label="新手机 Receiver 的文件夹选择界面示意：显示 Connected to Pixel 8，列出 Holiday、Family、Clips 与不可迁移的 Renamed vault，前三个已勾选；底部按钮为 Migrate (3 folders · 128 MB)。">
+                        <div class="ui-shot rx-shot" data-ui="" role="img" aria-label="新手机 Receiver 的文件夹选择界面示意：显示 Connected to Pixel 8，列出 Holiday、Family、Clips 与不可迁移的 Renamed vault，前三个已勾选；底部按钮为 Migrate (3 folders · 128 MB)。">
                             <div class="app-screen" aria-hidden="true">
                                 <div class="app-bar">
-                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
                                     <div class="app-bar-title">
                                         <span class="app-title">Transfer hidden folders</span>
                                         <span class="app-sub">Receiver · This is the new phone.</span>
@@ -2788,7 +2859,7 @@
                                         <li class="folder-item">
                                             <div class="folder-row">
                                                 <span class="fake-check is-on"></span>
-                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                 <span class="folder-info"><span class="folder-name">Holiday</span><span class="folder-meta">12 photos · 3 videos</span></span>
                                                 <span class="folder-size">86 MB</span>
                                             </div>
@@ -2796,7 +2867,7 @@
                                         <li class="folder-item">
                                             <div class="folder-row">
                                                 <span class="fake-check is-on"></span>
-                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                 <span class="folder-info"><span class="folder-name">Family</span><span class="folder-meta">36 photos</span></span>
                                                 <span class="folder-size">24 MB</span>
                                             </div>
@@ -2804,7 +2875,7 @@
                                         <li class="folder-item">
                                             <div class="folder-row">
                                                 <span class="fake-check is-on"></span>
-                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                 <span class="folder-info"><span class="folder-name">Clips</span><span class="folder-meta">3 videos</span></span>
                                                 <span class="folder-size">18 MB</span>
                                             </div>
@@ -2812,7 +2883,7 @@
                                         <li class="folder-item is-disabled">
                                             <div class="folder-row">
                                                 <span class="fake-check is-disabled"></span>
-                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></svg></span>
+                                                <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2.2h7.2a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"></path></svg></span>
                                                 <span class="folder-info"><span class="folder-name">Renamed vault</span><span class="folder-meta folder-meta-warn">Not supported (files stay in original folder)</span></span>
                                             </div>
                                         </li>
@@ -2828,14 +2899,14 @@
 
                 <!-- 3. Progress + completion -->
                 <div class="rx-states" id="progress">
-                    <div class="rx-state" data-reveal>
+                    <div class="rx-state" data-reveal="">
                         <div class="shot-label">
-                            <span class="sl-main">传输中</span>
+                            <span class="sl-main" data-i18n="receiver.shot3.label">Transferring</span>
                         </div>
-                        <div class="ui-shot rx-shot" data-ui role="img" aria-label="传输进度界面示意：Folder 2 of 3，速度 1.8 MB/s，正在传输 Family 文件夹中的 IMG_2041.HEIC，进度 86 MB / 128 MB，剩余 0:24 left，底部有 Cancel。">
+                        <div class="ui-shot rx-shot" data-ui="" role="img" aria-label="UI illustration of transfer progress: Folder 2 of 3, speed 1.8 MB/s, transferring IMG_2041.HEIC from the Family folder, 86 MB of 128 MB, 0:24 left, with Cancel at the bottom." data-i18n-aria="receiver.shot3.aria">
                             <div class="app-screen" aria-hidden="true">
                                 <div class="app-bar">
-                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
                                     <div class="app-bar-title">
                                             <span class="app-title">Transfer hidden folders</span>
                                             <span class="app-sub">Receiver · This is the new phone.</span>
@@ -2850,8 +2921,8 @@
                                     <p class="ps-title">Transferring Family <span class="mono">· IMG_2041.HEIC</span></p>
                                     <div class="ps-bar"><span></span></div>
                                     <div class="ps-stats">
-                                        <div class="ps-stat"><strong>86 MB / 128 MB</strong><span>已传 / 总量</span></div>
-                                        <div class="ps-stat"><strong>0:24 left</strong><span>剩余时间</span></div>
+                                        <div class="ps-stat"><strong>86 MB / 128 MB</strong><span data-i18n="receiver.stat1.label">sent / total</span></div>
+                                        <div class="ps-stat"><strong>0:24 left</strong><span data-i18n="receiver.stat2.label">time left</span></div>
                                     </div>
                                     <div class="ps-foot">
                                         <span class="ps-cancel">Cancel</span>
@@ -2860,21 +2931,21 @@
                             </div>
                         </div>
                         <ul class="rx-notes">
-                            <li>开头先准备清单：<span class="ui">Preparing folders…</span>。</li>
-                            <li>随后显示当前速度 <span class="mono">MB/s</span>、已传 / 总量、剩余时间 <span class="mono">mm:ss left</span>、<span class="ui">Folder 1 of 3</span>，以及 <span class="ui">Transferring &lt;文件夹&gt; · &lt;文件名&gt;</span>。</li>
-                            <li>传输过程中屏幕会保持常亮：请勿按返回键，也不要切换 App。</li>
-                            <li>点 <span class="ui">Cancel</span> 会立即中断并回到文件夹选择页，详见 <a class="inline-link" href="#resume">取消、中断与续传</a>。</li>
+                            <li data-i18n="receiver.prog.note1">It first prepares the list: <span class="ui">Preparing folders…</span>.</li>
+                            <li data-i18n="receiver.prog.note2">Then it shows the current speed in <span class="mono">MB/s</span>, sent / total, time left as <span class="mono">mm:ss left</span>, <span class="ui">Folder 1 of 3</span>, and <span class="ui">Transferring &lt;folder&gt; · &lt;file name&gt;</span>.</li>
+                            <li data-i18n="receiver.prog.note3">The screen stays awake during the transfer: don't press back or switch apps.</li>
+                            <li data-i18n="receiver.prog.note4">Tapping <span class="ui">Cancel</span> stops immediately and returns to the folder selection screen — see <a class="inline-link" href="#resume">cancel, interruption and resume</a>.</li>
                         </ul>
                     </div>
 
-                    <div class="rx-state" data-reveal style="--d:100ms">
+                    <div class="rx-state" data-reveal="" style="--d:100ms">
                         <div class="shot-label">
-                            <span class="sl-main">完成页</span>
+                            <span class="sl-main" data-i18n="receiver.shot4.label">Completion screen</span>
                         </div>
-                        <div class="ui-shot rx-shot" data-ui role="img" aria-label="迁移完成界面示意：Migration complete，三栏统计为 Migrated 52、Skipped (already existed) 2、Failed 0；提示迁移的文件夹已出现在主页，原文件夹信息保留；底部按钮 Done。数字为示例。">
+                        <div class="ui-shot rx-shot" data-ui="" role="img" aria-label="UI illustration of the completion screen: Migration complete, with three stats — Migrated 52, Skipped (already existed) 2, Failed 0; a note that migrated folders now appear on the home screen and original folder info is kept; the bottom button is Done. Numbers are examples." data-i18n-aria="receiver.shot4.aria">
                             <div class="app-screen" aria-hidden="true">
                                 <div class="app-bar">
-                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                                    <span class="app-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
                                     <div class="app-bar-title">
                                         <span class="app-title">Transfer hidden folders</span>
                                             <span class="app-sub">Receiver · This is the new phone.</span>
@@ -2882,7 +2953,7 @@
                                     <span class="app-role">Receiver</span>
                                 </div>
                                 <div class="app-body done-body">
-                                    <span class="done-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+                                    <span class="done-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
                                     <h4 class="done-title">Migration complete</h4>
                                     <div class="done-stats">
                                         <div><strong>52</strong><span>Migrated</span></div>
@@ -2895,10 +2966,10 @@
                             </div>
                         </div>
                         <ul class="rx-notes">
-                            <li>标题：<span class="ui">Migration complete</span>。</li>
-                            <li>三栏统计：<span class="ui">Migrated</span> 是本次新传进来的文件数；<span class="ui">Skipped (already existed)</span> 是新手机上已有的同名文件，跳过、不覆盖；<span class="ui">Failed</span> 是没传成功的文件数。</li>
-                            <li>提示：<span class="ui">Migrated folders now appear on the home screen. Original folder info is kept, so unhide works the same as on your old phone.</span> 有失败时改为 <span class="ui">...but 2 files could not be transferred.</span></li>
-                            <li>点 <span class="ui">Done</span>，回到主页即可看到迁移过来的文件夹。图内数字为示例。</li>
+                            <li data-i18n="receiver.done.note1">Title: <span class="ui">Migration complete</span>.</li>
+                            <li data-i18n="receiver.done.note2">The three stats: <span class="ui">Migrated</span> is the number of files newly transferred this time; <span class="ui">Skipped (already existed)</span> counts files with the same name already on the new phone — skipped, not overwritten; <span class="ui">Failed</span> is the number that didn't make it.</li>
+                            <li data-i18n="receiver.done.note3">The note reads: <span class="ui">Migrated folders now appear on the home screen. Original folder info is kept, so unhide works the same as on your old phone.</span> With failures it changes to <span class="ui">...but 2 files could not be transferred.</span></li>
+                            <li data-i18n="receiver.done.note4">Tap <span class="ui">Done</span> and the migrated folders appear on the home screen. Numbers in the illustration are examples.</li>
                         </ul>
                     </div>
                 </div>
@@ -2908,79 +2979,79 @@
         <!-- ================= CANCEL / INTERRUPT / RESUME ================= -->
         <section class="section resume" id="resume" aria-labelledby="resume-title">
             <div class="wrap">
-                <header class="section-head split" data-reveal>
-                    <h2 class="section-title" id="resume-title"><span class="ln">传一半断了？</span><span class="ln">不用从头再来</span></h2>
-                    <p class="section-lead">迁移可中断、可续传，也可以整批重来。先记住一件事：已完成的文件不会丢，没传完的临时文件不会被当成正式文件。</p>
+                <header class="section-head split" data-reveal="">
+                    <h2 class="section-title" id="resume-title" data-i18n="resume.title"><span class="ln">Transfer broke off halfway?</span><span class="ln">Start over from where it stopped</span></h2>
+                    <p class="section-lead" data-i18n="resume.lead">Migration can be interrupted, resumed, or redone entirely. Remember one thing first: finished files are never lost, and unfinished temp files are never treated as real files.</p>
                 </header>
 
                 <div class="resume-grid">
-                    <article class="cancel-panel" data-reveal>
+                    <article class="cancel-panel" data-reveal="">
                         <span class="panel-tag">Cancel</span>
-                        <h3>传输中点 Cancel</h3>
-                        <p>传输中随时可以点 <span class="ui">Cancel</span>：</p>
+                        <h3 data-i18n="resume.cancel.title">Tap Cancel during the transfer</h3>
+                        <p data-i18n="resume.cancel.p">You can tap <span class="ui">Cancel</span> at any time during the transfer:</p>
                         <ol class="cancel-steps">
-                            <li><span class="cs-title">回到哪里</span><span>立即中断，返回文件夹选择页。</span></li>
-                            <li><span class="cs-title">已完成文件</span><span>已经传完的文件会<strong>保留下来</strong>，并立即出现在主页。</span></li>
-                            <li><span class="cs-title">没传完的</span><span>临时文件会留在新手机上；下次对同一文件夹再迁移时会接着传（大视频断点续传）。</span></li>
+                            <li><span class="cs-title" data-i18n="resume.cancel.k1">Where it goes</span><span data-i18n="resume.cancel.v1">It stops immediately and returns to the folder selection screen.</span></li>
+                            <li><span class="cs-title" data-i18n="resume.cancel.k2">Finished files</span><span data-i18n="resume.cancel.v2">Files already transferred are <strong>kept</strong> and appear on the home screen right away.</span></li>
+                            <li><span class="cs-title" data-i18n="resume.cancel.k3">Unfinished files</span><span data-i18n="resume.cancel.v3">Temp files stay on the new phone; the next migration of the same folder picks them up again (resumable transfers for large videos).</span></li>
                         </ol>
                     </article>
 
-                    <div class="interrupt-panel" data-reveal style="--d:80ms">
-                        <h3>其他中断情况</h3>
+                    <div class="interrupt-panel" data-reveal="" style="--d:80ms">
+                        <h3 data-i18n="resume.interrupt.title">Other interruptions</h3>
                         <ul class="interrupt-list">
-                            <li><span class="int-key">单文件失败</span><span>自动重试最多 <strong>3 次</strong>；仍失败就计入 <span class="ui">Failed</span>。</span></li>
-                            <li><span class="int-key">旧手机离开</span><span>点 <span class="ui">Stop sharing</span>、按返回键或退出界面 → 共享立刻关闭，新手机这边会中断。</span></li>
-                            <li><span class="int-key">新手机返回</span><span>在文件夹选择页按返回键 → 回到输入配对码页（需要重新配对）；在角色选择页按返回键 → 退出整个迁移。</span></li>
-                            <li><span class="int-key">数据安全</span><span>迁移中途被中断不影响数据安全：新手机上半截的临时文件不会被当成正式文件显示。</span></li>
+                            <li><span class="int-key" data-i18n="resume.int.k1">A file fails</span><span data-i18n="resume.int.v1">It retries automatically up to <strong>3 times</strong>; whatever still fails is counted in <span class="ui">Failed</span>.</span></li>
+                            <li><span class="int-key" data-i18n="resume.int.k2">Old phone leaves</span><span data-i18n="resume.int.v2">Tapping <span class="ui">Stop sharing</span>, pressing back or leaving the screen shuts sharing down instantly and interrupts the new phone.</span></li>
+                            <li><span class="int-key" data-i18n="resume.int.k3">New phone goes back</span><span data-i18n="resume.int.v3">Pressing back on the folder selection screen returns to the code entry screen (you'll need to pair again); pressing back on the role chooser exits the whole migration.</span></li>
+                            <li><span class="int-key" data-i18n="resume.int.k4">Data safety</span><span data-i18n="resume.int.v4">An interrupted migration is never unsafe: half-transferred temp files on the new phone are never shown as real files.</span></li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Re-running a migration: incremental merge -->
                 <div class="merge-wrap" id="merge">
-                    <header class="section-head split" data-reveal>
-                        <h2 class="section-title" id="merge-title"><span class="ln">同一批文件夹，</span><span class="ln">再迁一次也安全</span></h2>
-                        <p class="section-lead">重复迁移是“增量合并”，不会覆盖或删除新手机上的任何文件。第一次没传完，或者换了新手机，都可以直接再来一次。</p>
+                    <header class="section-head split" data-reveal="">
+                        <h2 class="section-title" id="merge-title" data-i18n="merge.title"><span class="ln">Running it again</span><span class="ln">on the same folders is safe</span></h2>
+                        <p class="section-lead" data-i18n="merge.lead">Re-migrating is an "incremental merge": nothing on the new phone is overwritten or deleted. If the first run didn't finish, or you changed phones, just run it again.</p>
                     </header>
 
                     <div class="merge-grid">
-                        <div class="merge-ledger" data-reveal>
+                        <div class="merge-ledger" data-reveal="">
                             <div class="ledger-stats">
                                 <div><strong>0</strong><span>Migrated</span></div>
                                 <div class="is-key"><strong>54</strong><span>Skipped</span></div>
                                 <div><strong>0</strong><span>Failed</span></div>
                             </div>
-                            <p class="ledger-note">同一批文件夹，再迁一次：全部 <span class="ui">Skipped</span>，<span class="ui">0 Migrated</span>、<span class="ui">0 Failed</span>。新手机上已有的同名文件不会被覆盖或删除。</p>
-                            <p class="ledger-cap">示例数字对应上面的 3 个文件夹（共 54 个文件）；实际数量以你的文件夹为准。</p>
+                            <p class="ledger-note" data-i18n="merge.note">Migrating the same folders again: everything <span class="ui">Skipped</span>, <span class="ui">0 Migrated</span>, <span class="ui">0 Failed</span>. Files with the same name already on the new phone are never overwritten or deleted.</p>
+                            <p class="ledger-cap" data-i18n="merge.cap">The example numbers match the 3 folders above (54 files in total); the real count depends on your folders.</p>
                         </div>
 
                         <ul class="merge-rules" aria-label="增量合并规则">
-                            <li data-reveal>
-                                <span class="rule-tag">同名文件</span>
+                            <li data-reveal="">
+                                <span class="rule-tag" data-i18n="merge.rule1.tag">Same name</span>
                                 <div>
-                                    <h3>已存在就跳过</h3>
-                                    <p>不覆盖、不删除新手机上的任何文件，计入 <span class="ui">Skipped</span>。</p>
+                                    <h3 data-i18n="merge.rule1.title">Already exists — skip</h3>
+                                    <p data-i18n="merge.rule1.desc">Nothing on the new phone is overwritten or deleted; counted in <span class="ui">Skipped</span>.</p>
                                 </div>
                             </li>
-                            <li data-reveal>
-                                <span class="rule-tag">同一来源</span>
+                            <li data-reveal="">
+                                <span class="rule-tag" data-i18n="merge.rule2.tag">Same source</span>
                                 <div>
-                                    <h3>并入已有的隐藏文件夹</h3>
-                                    <p>属于同一个原始文件夹的内容会合并在一起，不会出现两个重复文件夹。</p>
+                                    <h3 data-i18n="merge.rule2.title">Merged into the existing hidden folder</h3>
+                                    <p data-i18n="merge.rule2.desc">Content from the same original folder is merged together — you never get two duplicate folders.</p>
                                 </div>
                             </li>
-                            <li data-reveal>
-                                <span class="rule-tag">全新文件夹</span>
+                            <li data-reveal="">
+                                <span class="rule-tag" data-i18n="merge.rule3.tag">New folder</span>
                                 <div>
-                                    <h3>新建一个隐藏文件夹</h3>
-                                    <p>命名规则为 <span class="ui">原名 年-月-日</span>；重名再加 <span class="ui">(1)</span>、<span class="ui">(2)</span>。</p>
+                                    <h3 data-i18n="merge.rule3.title">A new hidden folder is created</h3>
+                                    <p data-i18n="merge.rule3.desc">Named <span class="ui">original name year-month-day</span>; duplicates get <span class="ui">(1)</span>, <span class="ui">(2)</span> appended.</p>
                                 </div>
                             </li>
-                            <li data-reveal>
-                                <span class="rule-tag">文件名</span>
+                            <li data-reveal="">
+                                <span class="rule-tag" data-i18n="merge.rule4.tag">File names</span>
                                 <div>
-                                    <h3>中文和特殊字符都能传</h3>
-                                    <p>中文和特殊字符文件名都能正常传输。</p>
+                                    <h3 data-i18n="merge.rule4.title">Chinese &amp; special characters transfer fine</h3>
+                                    <p data-i18n="merge.rule4.desc">File names with Chinese or special characters transfer without problems.</p>
                                 </div>
                             </li>
                         </ul>
@@ -2992,57 +3063,57 @@
         <!-- ================= PRIVACY ================= -->
         <section class="privacy-band" id="privacy" aria-labelledby="privacy-title">
             <div class="wrap">
-                <header class="section-head split" data-reveal>
-                    <h2 class="section-title" id="privacy-title"><span class="ln">不经过服务器，</span><span class="ln">也不经过云端。</span></h2>
-                    <p class="section-lead">整个迁移只发生在你的两台手机之间，走同一个 Wi-Fi 局域网直连。</p>
+                <header class="section-head split" data-reveal="">
+                    <h2 class="section-title" id="privacy-title" data-i18n="privacy.title"><span class="ln">No server,</span><span class="ln">no cloud.</span></h2>
+                    <p class="section-lead" data-i18n="privacy.lead">The whole migration happens between your two phones, over the same Wi-Fi local network.</p>
                 </header>
 
                 <div class="privacy-grid">
-                    <div class="link-map" data-reveal role="img" aria-label="示意图：旧手机和新手机通过同一个 Wi-Fi 局域网直连；不经过服务器或云端。">
+                    <div class="link-map" data-reveal="" role="img" aria-label="Diagram: the old and new phones connect directly over the same Wi-Fi local network; no server or cloud involved." data-i18n-aria="privacy.map.aria">
                         <div class="lm-devices" aria-hidden="true">
                             <div class="lm-device">
                                 <span class="lm-phone"><img src="assets/img/hdsmth_logo.webp" alt="" width="20" height="22"></span>
-                                <span class="lm-name">旧手机</span>
+                                <span class="lm-name" data-i18n="privacy.old">Old phone</span>
                                 <span class="lm-role">Sender</span>
                             </div>
                             <div class="lm-link">
                                 <span class="lm-line"></span>
                                 <span class="lm-wifi">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 9.2a13 13 0 0 1 17 0"/><path d="M6.4 12.3a8.8 8.8 0 0 1 11.2 0"/><path d="M9.2 15.3a4.6 4.6 0 0 1 5.6 0"/><circle cx="12" cy="18.4" r="1" fill="currentColor" stroke="none"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 9.2a13 13 0 0 1 17 0"></path><path d="M6.4 12.3a8.8 8.8 0 0 1 11.2 0"></path><path d="M9.2 15.3a4.6 4.6 0 0 1 5.6 0"></path><circle cx="12" cy="18.4" r="1" fill="currentColor" stroke="none"></circle></svg>
                                 </span>
-                                <span class="lm-link-label">同一 Wi-Fi · 局域网直连</span>
+                                <span class="lm-link-label" data-i18n="privacy.link">Same Wi-Fi · direct LAN link</span>
                             </div>
                             <div class="lm-device">
                                 <span class="lm-phone"><img src="assets/img/hdsmth_logo.webp" alt="" width="20" height="22"></span>
-                                <span class="lm-name">新手机</span>
+                                <span class="lm-name" data-i18n="privacy.new">New phone</span>
                                 <span class="lm-role">Receiver</span>
                             </div>
                         </div>
                         <div class="lm-sep" aria-hidden="true"></div>
                         <div class="lm-cloud" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 18.5h9.4a3.7 3.7 0 0 0 .5-7.4 5.3 5.3 0 0 0-10.1-1.4 4.4 4.4 0 0 0 .2 8.8Z"/><path d="M4 4l16 16"/></svg>
-                            <span class="strike">服务器 / 云端</span>
-                            <span class="lm-no">不经过</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 18.5h9.4a3.7 3.7 0 0 0 .5-7.4 5.3 5.3 0 0 0-10.1-1.4 4.4 4.4 0 0 0 .2 8.8Z"></path><path d="M4 4l16 16"></path></svg>
+                            <span class="strike" data-i18n="privacy.cloud">Server / cloud</span>
+                            <span class="lm-no" data-i18n="privacy.no">Not involved</span>
                         </div>
-                        <p class="lm-caption" aria-hidden="true">文件只在两台手机之间传输。</p>
+                        <p class="lm-caption" aria-hidden="true" data-i18n="privacy.caption">Files travel only between the two phones.</p>
                     </div>
 
                     <ul class="privacy-list">
-                        <li data-reveal>
-                            <h3>全程 Wi-Fi 局域网直连</h3>
-                            <p>不经过任何服务器或云端。</p>
+                        <li data-reveal="">
+                            <h3 data-i18n="privacy.p1.title">Direct Wi-Fi LAN transfer all the way</h3>
+                            <p data-i18n="privacy.p1.desc">No server or cloud ever involved.</p>
                         </li>
-                        <li data-reveal>
-                            <h3>只有配对码对得上，才能访问</h3>
-                            <p>只有输入正确配对码的设备才能访问；并且只能访问本次勾选的文件夹——没勾的，即使猜到也拿不到。</p>
+                        <li data-reveal="">
+                            <h3 data-i18n="privacy.p2.title">Only the right pairing code gets in</h3>
+                            <p data-i18n="privacy.p2.desc">Only a device with the correct pairing code can connect, and it can only access the folders checked this time — unchecked ones are out of reach even if guessed.</p>
                         </li>
-                        <li data-reveal>
-                            <h3>共享只开一会儿</h3>
-                            <p>共享服务只在共享期间开启，离开界面即自动关闭。</p>
+                        <li data-reveal="">
+                            <h3 data-i18n="privacy.p3.title">Sharing opens only briefly</h3>
+                            <p data-i18n="privacy.p3.desc">The sharing service runs only while sharing; leave the screen and it closes automatically.</p>
                         </li>
-                        <li data-reveal>
-                            <h3>旧手机只读</h3>
-                            <p>旧手机上的文件只被读取，不会被修改或删除。</p>
+                        <li data-reveal="">
+                            <h3 data-i18n="privacy.p4.title">The old phone is read-only</h3>
+                            <p data-i18n="privacy.p4.desc">Files on the old phone are only read — never modified or deleted.</p>
                         </li>
                     </ul>
                 </div>
@@ -3052,74 +3123,74 @@
         <!-- ================= FAQ ================= -->
         <section class="section faq" id="faq" aria-labelledby="faq-title">
             <div class="wrap faq-grid">
-                <header class="faq-head" data-reveal>
-                    <h2 class="section-title" id="faq-title">常见问题</h2>
-                    <p class="section-lead">七个最常被问到的问题。多数时候，答案在 Wi-Fi，或者旧手机有没有留在界面上。</p>
-                    <p class="faq-aside">想先看完整步骤？直接跳到 <a class="inline-link" href="#cheatsheet">一页速查</a>，或看 <a class="inline-link" href="#resume">中断与续传</a>。</p>
+                <header class="faq-head" data-reveal="">
+                    <h2 class="section-title" id="faq-title" data-i18n="faq.title">FAQ</h2>
+                    <p class="section-lead" data-i18n="faq.lead">The seven most-asked questions. More often than not, the answer is the Wi-Fi — or whether the old phone stayed on its screen.</p>
+                    <p class="faq-aside" data-i18n="faq.aside">Want the full steps first? Jump to the <a class="inline-link" href="#cheatsheet">cheat sheet</a> or see <a class="inline-link" href="#resume">interruptions &amp; resume</a>.</p>
                 </header>
 
                 <div class="faq-list">
-                    <details class="faq-item" id="faq-find" open>
+                    <details class="faq-item" id="faq-find" open="">
                         <summary>
-                            <span>两台手机明明连着同一个 Wi-Fi，还是找不到？</span>
-                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                            <span data-i18n="faq.q1">Both phones are on the same Wi-Fi, but they still can't find each other?</span>
+                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
                         </summary>
                         <div class="faq-answer">
-                            <p>可能是路由器开了「AP 隔离」，或者你连的是访客 / 公司 / 校园网。换一个普通家用路由器 Wi-Fi；或者用旧手机页面上显示的 IP，在新手机点 <span class="ui">Can't find it? Enter IP manually</span> 手动连接。</p>
+                            <p data-i18n="faq.a1">The router may have "AP isolation" enabled, or you're on a guest / corporate / campus network. Switch to a regular home router Wi-Fi; or use the IP displayed on the old phone's screen and tap <span class="ui">Can't find it? Enter IP manually</span> on the new phone.</p>
                         </div>
                     </details>
                     <details class="faq-item" id="faq-code">
                         <summary>
-                            <span>配对码输了没反应？</span>
-                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                            <span data-i18n="faq.q2">I entered the pairing code but nothing happens?</span>
+                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
                         </summary>
                         <div class="faq-answer">
-                            <p>确认输的是旧手机当前这页显示的 4 个字母——旧手机重进页面，配对码会变。改了字母会重新自动搜索，也可以点 <span class="ui">Try again</span>。</p>
+                            <p data-i18n="faq.a2">Make sure you typed the 4 letters currently shown on the old phone — re-entering the screen generates a new code. Changing the letters restarts the search automatically, or tap <span class="ui">Try again</span>.</p>
                         </div>
                     </details>
                     <details class="faq-item" id="faq-failed">
                         <summary>
-                            <span>完成页 <span class="ui">Failed</span> 不是 0 怎么办？</span>
-                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                            <span data-i18n="faq.q3"><span class="ui">Failed</span> isn't 0 on the completion screen?</span>
+                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
                         </summary>
                         <div class="faq-answer">
-                            <p>通常是 Wi-Fi 抖动，或旧手机息屏 / 切走了。保持两台手机停在迁移界面、同一个 Wi-Fi，然后在新手机重新输码连接，对同一批文件夹再迁一次：已传好的文件会被跳过，失败的文件会重新传。<a class="inline-link" href="#merge">看增量合并规则</a></p>
+                            <p data-i18n="faq.a3">Usually a Wi-Fi hiccup, or the old phone locked / switched away. Keep both phones on the migration screens and the same Wi-Fi, reconnect from the new phone, and migrate the same folders again: finished files are skipped and failed ones transfer again. <a class="inline-link" href="#merge">See the incremental merge rules</a></p>
                         </div>
                     </details>
                     <details class="faq-item" id="faq-unsupported">
                         <summary>
-                            <span>某个文件夹显示 <span class="ui">Not supported</span>？</span>
-                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                            <span data-i18n="faq.q4">A folder shows <span class="ui">Not supported</span>?</span>
+                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
                         </summary>
                         <div class="faq-answer">
-                            <p>这个文件夹当初是「原地改名」方式隐藏的，文件不在隐藏目录里，迁移不支持它，只能跳过；其他文件夹不受影响。</p>
+                            <p data-i18n="faq.a4">That folder was hidden by "renaming in place" — its files aren't in the hidden directory, so migration can't include it and it must be skipped. Other folders are unaffected.</p>
                         </div>
                     </details>
                     <details class="faq-item" id="faq-error">
                         <summary>
-                            <span>点 <span class="ui">Start sharing</span> 后出现红色 <span class="ui">Error: ...</span>？</span>
-                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                            <span data-i18n="faq.q5">A red <span class="ui">Error: ...</span> appears after tapping <span class="ui">Start sharing</span>?</span>
+                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
                         </summary>
                         <div class="faq-answer">
-                            <p>一般是旧手机上上一次共享没退干净、端口还占着。返回上一页，重新进入迁移页再试一次即可。</p>
+                            <p data-i18n="faq.a5">Usually a previous sharing session on the old phone didn't shut down cleanly and the port is still occupied. Go back one screen, re-enter the migration page, and try again.</p>
                         </div>
                     </details>
                     <details class="faq-item" id="faq-interrupt">
                         <summary>
-                            <span>传输到一半接了个电话 / 息屏了会怎样？</span>
-                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                            <span data-i18n="faq.q6">A call came in / the screen locked mid-transfer — what now?</span>
+                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
                         </summary>
                         <div class="faq-answer">
-                            <p>迁移会中断，但已完成的文件不会丢；按<a class="inline-link" href="#merge">「重复迁移」</a>的方法再来一次即可续完。</p>
+                            <p data-i18n="faq.a6">The migration is interrupted, but finished files are never lost; just follow <a class="inline-link" href="#merge">re-running a migration</a> to finish the rest.</p>
                         </div>
                     </details>
                     <details class="faq-item" id="faq-missing">
                         <summary>
-                            <span>迁移完的文件夹在主页看不到？</span>
-                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                            <span data-i18n="faq.q7">The migrated folders don't appear on the home screen?</span>
+                            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
                         </summary>
                         <div class="faq-answer">
-                            <p>完成页底部或返回主页后会自动刷新；若没出现，退出设置页重进主页即可。迁移的文件夹和旧手机一样可以正常「取消隐藏 / 还原」。</p>
+                            <p data-i18n="faq.a7">The list refreshes from the completion screen or when you return to the home screen; if not, exit settings and reopen the home screen. Migrated folders unhide / restore just like on the old phone.</p>
                         </div>
                     </details>
                 </div>
@@ -3129,58 +3200,58 @@
         <!-- ================= CHEATSHEET ================= -->
         <section class="section cheat" id="cheatsheet" aria-labelledby="cheat-title">
             <div class="wrap">
-                <header class="section-head split" data-reveal>
-                    <h2 class="section-title" id="cheat-title">一页速查</h2>
-                    <p class="section-lead">把这张表存下来，迁移时照着做。入口、动作、关键信息、开始与结束，一眼对上。</p>
+                <header class="section-head split" data-reveal="">
+                    <h2 class="section-title" id="cheat-title" data-i18n="cheat.title">One-page cheat sheet</h2>
+                    <p class="section-lead" data-i18n="cheat.lead">Save this table and follow it during migration. Entry, actions, key info, start and finish — all at a glance.</p>
                 </header>
 
-                <div class="cheat-panel" data-reveal>
+                <div class="cheat-panel" data-reveal="">
                     <table class="cheat-table">
-                        <caption class="sr-only">迁移隐藏文件夹一页速查：按步骤对照旧手机 Sender 与新手机 Receiver 的操作</caption>
+                        <caption class="sr-only" data-i18n="cheat.caption">One-page cheat sheet for moving hidden folders: step-by-step actions for the old phone (Sender) and the new phone (Receiver)</caption>
                         <thead>
                             <tr>
-                                <th scope="col">步骤</th>
-                                <th scope="col"><span class="th-role">Sender</span>旧手机</th>
-                                <th scope="col"><span class="th-role">Receiver</span>新手机</th>
+                                <th scope="col" data-i18n="cheat.th.step">Step</th>
+                                <th scope="col"><span class="th-role">Sender</span><span data-i18n="cheat.th.sender">Old phone</span></th>
+                                <th scope="col"><span class="th-role">Receiver</span><span data-i18n="cheat.th.receiver">New phone</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <th scope="row">入口</th>
-                                <td data-label="旧手机 · Sender"><span class="ui">Settings</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Toolkit</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Transfer hidden folders</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Sender</span></td>
-                                <td data-label="新手机 · Receiver">同一入口 <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Receiver</span></td>
+                                <th scope="row" data-i18n="cheat.r1.k">Entry</th>
+                                <td data-label="Old phone · Sender" data-i18n-label="cheat.label.sender"><span class="ui">Settings</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Toolkit</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Transfer hidden folders</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Sender</span></td>
+                                <td data-label="New phone · Receiver" data-i18n-label="cheat.label.receiver"><span data-i18n="cheat.r1.v2">Same entry</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Receiver</span></td>
                             </tr>
                             <tr>
-                                <th scope="row">动作</th>
-                                <td data-label="旧手机 · Sender">勾选文件夹 <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Start sharing (...)</span></td>
-                                <td data-label="新手机 · Receiver">输入 4 位配对码（搜不到就手动填 IP）</td>
+                                <th scope="row" data-i18n="cheat.r2.k">Actions</th>
+                                <td data-label="Old phone · Sender" data-i18n-label="cheat.label.sender"><span data-i18n="cheat.r2.v1">Check folders</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Start sharing (...)</span></td>
+                                <td data-label="New phone · Receiver" data-i18n-label="cheat.label.receiver" data-i18n="cheat.r2.v2">Enter the 4-letter code (or the IP manually if not found)</td>
                             </tr>
                             <tr>
-                                <th scope="row">关键信息</th>
-                                <td data-label="旧手机 · Sender">4 位字母配对码 + 本机 IP</td>
-                                <td data-label="新手机 · Receiver">输入配对码</td>
+                                <th scope="row" data-i18n="cheat.r3.k">Key info</th>
+                                <td data-label="Old phone · Sender" data-i18n-label="cheat.label.sender" data-i18n="cheat.r3.v1">4-letter pairing code + this device's IP</td>
+                                <td data-label="New phone · Receiver" data-i18n-label="cheat.label.receiver" data-i18n="cheat.r3.v2">Enter the pairing code</td>
                             </tr>
                             <tr>
-                                <th scope="row">开始</th>
-                                <td data-label="旧手机 · Sender">等新手机连接</td>
-                                <td data-label="新手机 · Receiver">勾选文件夹 <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Migrate (...)</span></td>
+                                <th scope="row" data-i18n="cheat.r4.k">Start</th>
+                                <td data-label="Old phone · Sender" data-i18n-label="cheat.label.sender" data-i18n="cheat.r4.v1">Wait for the new phone</td>
+                                <td data-label="New phone · Receiver" data-i18n-label="cheat.label.receiver"><span data-i18n="cheat.r2.v1">Check folders</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Migrate (...)</span></td>
                             </tr>
                             <tr>
-                                <th scope="row">结束</th>
-                                <td data-label="旧手机 · Sender"><span class="ui">Transfer complete</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">OK</span></td>
-                                <td data-label="新手机 · Receiver"><span class="ui">Migration complete</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Done</span></td>
+                                <th scope="row" data-i18n="cheat.r5.k">Finish</th>
+                                <td data-label="Old phone · Sender" data-i18n-label="cheat.label.sender"><span class="ui">Transfer complete</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">OK</span></td>
+                                <td data-label="New phone · Receiver" data-i18n-label="cheat.label.receiver"><span class="ui">Migration complete</span> <span class="arrow-sep" aria-hidden="true">→</span> <span class="ui">Done</span></td>
                             </tr>
                             <tr>
-                                <th scope="row">注意</th>
-                                <td data-label="旧手机 · Sender">传输中别离开本页</td>
-                                <td data-label="新手机 · Receiver">传输中别按返回键、别切走</td>
+                                <th scope="row" data-i18n="cheat.r6.k">Watch out</th>
+                                <td data-label="Old phone · Sender" data-i18n-label="cheat.label.sender" data-i18n="cheat.r6.v1">Stay on this screen during the transfer</td>
+                                <td data-label="New phone · Receiver" data-i18n-label="cheat.label.receiver" data-i18n="cheat.r6.v2">Don't press back or switch away during the transfer</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <p class="cheat-note">
-                    <span>界面文案为英文——表里等宽字就是你屏幕上会看到的原文。</span>
-                    <span>示例数据：3 folders · 128 MB。</span>
+                    <span data-i18n="cheat.note1">The app's UI is in English — the monospaced text in this table is exactly what you'll see on screen.</span>
+                    <span data-i18n="cheat.note2">Example data: 3 folders · 128 MB.</span>
                 </p>
             </div>
         </section>
@@ -3194,31 +3265,31 @@
                     <img src="assets/img/hdsmth_logo.webp" alt="" width="42" height="46">
                     <span class="footer-wordmark">HideSomething</span>
                 </a>
-                <p class="footer-tagline">隐藏文件夹，照旧隐藏。只是换了一台手机。</p>
+                <p class="footer-tagline" data-i18n="footer.tagline">Hidden folders stay hidden. They just changed phones.</p>
             </div>
 
             <div class="footer-mid">
-                <a class="store-link" href="https://play.google.com/store/apps/details?id=com.feelthecoder.hidesomething" target="_blank" rel="noopener">
+                <a class="store-link" href="https://play.google.com/store/apps/details?id=com.colure.app.privacygallery" target="_blank" rel="noopener">
                     <span class="play-mark" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l8.9-9.4-8.9-9.4Zm10.1 8.2 2.6 2.7-8.7 4.6 6.1-7.3Zm3.6 1.6-2.2-2.1 2.2-2.1 2.7 1.4c.8.4.8 1.4 0 1.8l-2.7 1ZM8.5 3.8l8.7 4.6-2.6 2.7-6.1-7.3Z" fill="currentColor"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M4.5 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l8.9-9.4-8.9-9.4Zm10.1 8.2 2.6 2.7-8.7 4.6 6.1-7.3Zm3.6 1.6-2.2-2.1 2.2-2.1 2.7 1.4c.8.4.8 1.4 0 1.8l-2.7 1ZM8.5 3.8l8.7 4.6-2.6 2.7-6.1-7.3Z" fill="currentColor"></path></svg>
                     </span>
                     <span>
-                        <small>在 Google Play 获取</small>
+                        <small data-i18n="footer.get">Get it on Google Play</small>
                         <strong>HideSomething</strong>
                     </span>
                 </a>
                 <nav class="footer-nav" aria-label="站点导航">
-                    <a href="index.html">首页</a>
-                    <a href="hs_help.html">帮助中心</a>
-                    <a href="move_data.html" aria-current="page">迁移隐藏文件夹</a>
-                    <a href="pp.html">隐私政策</a>
-                    <a href="#top">回到顶部 ↑</a>
+                    <a href="index.html" data-i18n="site.home">Home</a>
+                    <a href="hs_help.html" data-i18n="site.help">Help Center</a>
+                    <a href="move_data.html" aria-current="page" data-i18n="crumbs.page">Move hidden folders</a>
+                    <a href="pp.html" data-i18n="site.privacy">Privacy Policy</a>
+                    <a href="#top" data-i18n="site.top2">Back to top ↑</a>
                 </nav>
             </div>
 
             <div class="footer-legal">
                 <p>© 2026 Hide Something (hdsmth). All rights reserved. Keep your personal life "truly personal".</p>
-                <p>本页为使用手册；界面示意中的文件夹名、配对码、IP 与文件数量均为示例。</p>
+                <p data-i18n="footer.note">This page is a user guide; folder names, pairing codes, IPs and file counts in the UI illustrations are examples.</p>
             </div>
         </div>
     </footer>
@@ -3229,6 +3300,152 @@
 
         var doc = document;
         var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+        /* ---------- 0. i18n ---------- */
+        var I18N_LANGS = {
+            'en': 'English', 'zh': '简体中文', 'ja': '日本語', 'ko': '한국어',
+            'es': 'Español', 'fr': 'Français', 'de': 'Deutsch', 'ar': 'العربية',
+            'ru': 'Русский', 'pt': 'Português', 'hi': 'हिन्दी', 'it': 'Italiano',
+            'nl': 'Nederlands', 'tr': 'Türkçe', 'da': 'Dansk', 'vi': 'Tiếng Việt'
+        };
+        var I18N_SOURCE_LANG = 'en'; // the static HTML language (no-JS / SEO fallback)
+
+        function detectLang() {
+            var fromUrl = new URLSearchParams(window.location.search).get('lang');
+            if (fromUrl && I18N_LANGS.hasOwnProperty(fromUrl)) return fromUrl;
+            var browserLang = (navigator.language || navigator.userLanguage || I18N_SOURCE_LANG).split('-')[0].toLowerCase();
+            return I18N_LANGS.hasOwnProperty(browserLang) ? browserLang : I18N_SOURCE_LANG;
+        }
+
+        var i18nLang = detectLang();
+        var i18nDict = null;         // merged strings: en base + current language overlay
+        var i18nMeta = doc.querySelector('meta[name="description"]');
+
+        function t(key) {
+            return (i18nDict && Object.prototype.hasOwnProperty.call(i18nDict, key)) ? i18nDict[key] : null;
+        }
+
+        function applyI18n() {
+            var strings = i18nDict;
+            if (!strings) { updateLangLabels(); return; }
+
+            Array.prototype.forEach.call(doc.querySelectorAll('[data-i18n]'), function (el) {
+                var value = t(el.getAttribute('data-i18n'));
+                if (value !== null) el.innerHTML = value;
+            });
+            Array.prototype.forEach.call(doc.querySelectorAll('[data-i18n-aria]'), function (el) {
+                var value = t(el.getAttribute('data-i18n-aria'));
+                if (value !== null) el.setAttribute('aria-label', value);
+            });
+            Array.prototype.forEach.call(doc.querySelectorAll('[data-i18n-label]'), function (el) {
+                var value = t(el.getAttribute('data-i18n-label'));
+                if (value !== null) el.setAttribute('data-label', value);
+            });
+
+            var title = t('meta.title');
+            if (title) doc.title = title;
+            if (i18nMeta) {
+                var desc = t('meta.description');
+                if (desc) i18nMeta.setAttribute('content', desc);
+            }
+
+            doc.documentElement.setAttribute('lang', i18nLang);
+            if (i18nLang === 'ar') doc.documentElement.setAttribute('dir', 'rtl');
+            else doc.documentElement.removeAttribute('dir');
+
+            updateLangLabels();
+        }
+
+        function updateLangLabels() {
+            var label = I18N_LANGS[i18nLang];
+            Array.prototype.forEach.call(doc.querySelectorAll('.lang-current'), function (el) {
+                el.textContent = label;
+            });
+        }
+
+        function buildLangPickers() {
+            Array.prototype.forEach.call(doc.querySelectorAll('.lang-dropdown'), function (dropdown) {
+                var here = window.location.pathname.split('/').pop() || 'move_data.html';
+                var query = window.location.search;
+                Array.prototype.forEach.call(Object.keys(I18N_LANGS), function (code) {
+                    var a = doc.createElement('a');
+                    a.className = 'lang-item' + (code === i18nLang ? ' active' : '');
+                    a.href = here + '?lang=' + code;
+                    a.setAttribute('lang', code);
+                    a.textContent = I18N_LANGS[code];
+                    if (code === i18nLang) {
+                        a.setAttribute('aria-current', 'true');
+                        a.insertAdjacentHTML('beforeend',
+                            '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>');
+                    }
+                    dropdown.appendChild(a);
+                });
+            });
+
+            Array.prototype.forEach.call(doc.querySelectorAll('.lang-btn'), function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var picker = btn.closest('.lang-picker');
+                    var dropdown = picker ? picker.querySelector('.lang-dropdown') : null;
+                    if (!dropdown) return;
+                    var willOpen = !dropdown.classList.contains('show');
+                    // close all pickers first
+                    Array.prototype.forEach.call(doc.querySelectorAll('.lang-dropdown.show'), function (d) {
+                        d.classList.remove('show');
+                    });
+                    Array.prototype.forEach.call(doc.querySelectorAll('.lang-btn[aria-expanded="true"]'), function (b) {
+                        b.setAttribute('aria-expanded', 'false');
+                    });
+                    if (willOpen) {
+                        dropdown.classList.add('show');
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            doc.addEventListener('click', function () {
+                Array.prototype.forEach.call(doc.querySelectorAll('.lang-dropdown.show'), function (d) {
+                    d.classList.remove('show');
+                });
+                Array.prototype.forEach.call(doc.querySelectorAll('.lang-btn[aria-expanded="true"]'), function (b) {
+                    b.setAttribute('aria-expanded', 'false');
+                });
+            });
+            doc.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    Array.prototype.forEach.call(doc.querySelectorAll('.lang-dropdown.show'), function (d) {
+                        d.classList.remove('show');
+                    });
+                    Array.prototype.forEach.call(doc.querySelectorAll('.lang-btn[aria-expanded="true"]'), function (b) {
+                        b.setAttribute('aria-expanded', 'false');
+                    });
+                }
+            });
+        }
+
+        buildLangPickers();
+        updateLangLabels();
+
+        (function loadStrings() {
+            var fetchJson = function (url) {
+                return fetch(url).then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                });
+            };
+            // en is the base layer (also powers demo announce in every language);
+            // the selected language overlays it on top.
+            var jobs = [fetchJson('assets/i18n/move_data_en.json')];
+            if (i18nLang !== 'en') jobs.push(fetchJson('assets/i18n/move_data_' + i18nLang + '.json'));
+            Promise.all(jobs)
+                .then(function (results) {
+                    i18nDict = Object.assign.apply(null, [{}].concat(results));
+                    applyI18n();
+                })
+                .catch(function (err) {
+                    console.error('i18n load failed:', err); // keep static (English) content
+                });
+        })();
 
         function revealEverything() {
             Array.prototype.forEach.call(doc.querySelectorAll('[data-reveal]'), function (el) {
@@ -3411,11 +3628,19 @@
                     label: 'Start sharing (' + sel.length + (sel.length === 1 ? ' folder' : ' folders') + ' · ' + mb + ' MB)'
                 };
             };
-            var announce = function (msg) {
+            var announce = function (key, params) {
                 if (!status) return;
+                var msg = window.__i18nT ? window.__i18nT(key) : null;
+                if (msg === null) return; // no translation dictionary loaded (source language)
+                if (params) {
+                    Object.keys(params).forEach(function (k) {
+                        msg = msg.split('{' + k + '}').join(params[k]);
+                    });
+                }
                 status.textContent = '';
                 window.setTimeout(function () { status.textContent = msg; }, 30);
             };
+            window.__i18nT = t;
             var syncDemo = function () {
                 var s = summarize();
                 if (shareBtn) {
@@ -3441,14 +3666,14 @@
                     view.classList.add('is-entering');
                 }
                 if (focusTarget) focusTarget.focus();
-                announce(toPick ? '已返回文件夹选择页。' : '已进入配对码页。配对码是 KQUE，当前为演示状态，不会传输文件。');
+                announce(toPick ? 'demo.status.back' : 'demo.status.code');
             };
 
             demo.addEventListener('change', function (e) {
                 if (e.target && e.target.matches && e.target.matches('input.folder-check[data-folder]')) {
                     syncDemo();
                     var s = summarize();
-                    announce('已选择 ' + s.count + ' 个文件夹，共 ' + s.mb + ' MB。');
+                    announce('demo.status.selected', { count: s.count, mb: s.mb });
                 }
             });
 
@@ -3459,7 +3684,7 @@
                     selectable.forEach(function (c) { c.checked = !allOn; });
                     syncDemo();
                     var s = summarize();
-                    announce(allOn ? '已取消全选。' : '已全选 ' + s.count + ' 个可迁移文件夹，共 ' + s.mb + ' MB。');
+                    announce(allOn ? 'demo.status.allCleared' : 'demo.status.all', { count: s.count, mb: s.mb });
                 });
             }
             if (shareBtn) {
@@ -3477,5 +3702,6 @@
         }
     })();
     </script>
-</body>
-</html>
+
+
+</body></html>

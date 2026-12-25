@@ -3,3 +3,6 @@ docs/
 .DS_Store
 skills-lock.json
 assets/.DS_Store
+.taste-skill/
+.work/
+.zcode/

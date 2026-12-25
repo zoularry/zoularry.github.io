@@ -47,6 +47,7 @@ def main():
     handler = NoCacheHandler
     handler.extensions_map.setdefault(".webp", "image/webp")
     handler.extensions_map.setdefault(".svg", "image/svg+xml")
+    handler.extensions_map.setdefault(".json", "application/json")
 
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), handler)
