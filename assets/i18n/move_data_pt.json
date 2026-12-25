@@ -1,10 +1,8 @@
 {
   "meta.title": "Mover pastas ocultas · Guia do HideSomething",
   "meta.description": "Copie pastas ocultas do celular antigo para o novo pelo mesmo Wi-Fi. O guia completo do \"Transfer hidden folders\" do HideSomething: remetente, destinatário, código de pareamento de 4 letras, IP manual, transferência interrompida e FAQ.",
-
   "skip": "Ir para o conteúdo",
   "brand.sub": "Guia de uso",
-
   "nav.before": "Antes de começar",
   "nav.flow": "Três passos",
   "nav.senderShort": "Enviar",
@@ -15,7 +13,6 @@
   "nav.privacy": "Segurança",
   "nav.faq": "FAQ",
   "nav.cheatsheet": "Resumo rápido",
-
   "drawer.before": "Antes de começar",
   "drawer.flow": "Três passos",
   "drawer.sender": "Celular antigo · Remetente",
@@ -24,26 +21,21 @@
   "drawer.privacy": "Segurança e privacidade",
   "drawer.faq": "Perguntas frequentes",
   "drawer.cheatsheet": "Resumo rápido",
-
   "menu.sections": "Nesta página",
   "menu.open": "Conteúdo",
   "menu.open.aria": "Abrir o índice desta página",
   "menu.close.aria": "Fechar o índice",
-
   "cta.play": "Google Play",
   "cta.play.full": "Baixar no Google Play",
   "cta.play.aria": "Baixe o HideSomething no Google Play",
-
   "site.home": "Início",
   "site.help": "Central de Ajuda",
   "site.privacy": "Política de Privacidade",
   "site.top": "Voltar ao topo",
   "site.top2": "Voltar ao topo ↑",
-
   "crumbs.manual": "Guia de uso",
   "crumbs.page": "Mover pastas ocultas",
-
-  "hero.title": "<span class=\"ln\">Mova as pastas ocultas</span><span class=\"ln\">para o celular novo</span>",
+  "hero.title": "<span class=\"ln\">Mova as pastas</span><span class=\"ln\">para o celular novo</span>",
   "hero.lead": "Sem computador e sem nuvem. Conecte os dois celulares ao mesmo Wi-Fi, pareie-os com um código de 4 letras e copie as pastas ocultas do celular antigo para o novo — nada é apagado do antigo.",
   "hero.cta1": "Começar pelo celular antigo",
   "hero.cta2": "Ver os três passos antes",
@@ -53,13 +45,11 @@
   "hero.fact2.desc": "Código em maiúsculas, sem I nem O",
   "hero.fact3.desc": "Transferência direta pela rede local, sem servidor",
   "hero.note": "O inglês em fonte monoespaçada deste guia é exatamente o que aparece na tela; códigos, IPs, nomes de arquivos e contagens são exemplos.",
-
   "stage.sender": "Celular antigo · Remetente",
   "stage.receiver": "Celular novo · Destinatário",
   "stage.hint": "O celular antigo mostra estas 4 letras maiúsculas — digite-as no novo.",
   "stage.caption": "Ilustração de interface · código, IP e nomes de arquivos são exemplos",
   "stage.card.aria": "Ilustração de interface: a tela de pareamento do celular antigo mostra KQUE e envia o arquivo IMG_2041.HEIC da pasta Holiday, 86 MB enviados; o compartilhamento para automaticamente ao sair desta tela.",
-
   "before.title": "<span class=\"ln\">Antes de começar,</span><span class=\"ln\">confira estas 5 coisas</span>",
   "before.lead": "O ponto que mais trava não é o código de pareamento, é o Wi-Fi. Dedique um minuto a estes 5 itens e o resto flui.",
   "before.list.aria": "5 verificações antes de começar",
@@ -73,7 +63,6 @@
   "before.check4.desc": "A transferência pode demorar — não deixe a bateria de um deles acabar primeiro.",
   "before.check5.title": "Deixe espaço suficiente no celular novo",
   "before.check5.desc": "Precisa caber tudo o que for migrar nesta ocasião.",
-
   "wifi.title": "Só o mesmo Wi-Fi",
   "wifi.old": "Celular antigo",
   "wifi.new": "Celular novo",
@@ -85,12 +74,10 @@
   "wifi.bad3": "Rede da empresa",
   "wifi.bad4": "Rede da faculdade",
   "wifi.foot": "Essas redes costumam isolar os aparelhos, e um celular não encontra o outro. Troque para um Wi-Fi doméstico comum; ou digite o IP manualmente no celular novo (veja <a class=\"inline-link\" href=\"#troubleshoot\">não encontra?</a>).",
-
   "copy.title": "Cópia, não mudança.",
   "copy.desc": "Isto é uma <strong>cópia</strong>: nada do celular antigo é apagado. Depois da migração, as pastas ocultas do antigo continuam funcionando como antes. O celular novo recebe uma cópia completa.",
   "copy.tag1": "Celular antigo: as pastas originais continuam funcionando",
   "copy.tag2": "Celular novo: recebe uma cópia completa",
-
   "flow.title": "<span class=\"ln\">O processo inteiro</span><span class=\"ln\">é só três passos</span>",
   "flow.lead": "Primeiro o antigo, depois o novo: escolha Sender no celular antigo para receber o código, depois Receiver no novo e digite-o. Os dois papéis ficam na mesma entrada — não escolha o errado.",
   "flow.list.aria": "Os três passos da migração",
@@ -109,8 +96,7 @@
   "flow.role.sender": "<strong>Celular antigo</strong> · This is the old phone. Send the folders out.",
   "flow.role.receiver": "<strong>Celular novo</strong> · This is the new phone. Copy the folders in.",
   "flow.note": "Não saia do celular antigo: ao deixar a tela do código, o compartilhamento para imediatamente. <a class=\"inline-link\" href=\"#stop\">Veja esta regra</a>",
-
-  "sender.title": "<span class=\"ln\">Celular antigo: escolha Sender,</span><span class=\"ln\">marque as pastas e compartilhe</span>",
+  "sender.title": "<span class=\"ln\">Celular antigo:</span><span class=\"ln\">marque e envie</span>",
   "sender.lead": "O celular antigo entrega as pastas. Marque as pastas ocultas a enviar na lista e passe o código de 4 letras para o novo. Fique nesta tela o tempo todo.",
   "sender.entry.label": "Entrada · pela tela inicial",
   "sender.entry.path": "Menu no canto superior direito da tela inicial",
@@ -135,7 +121,6 @@
   "sender.state4.tag": "Concluído",
   "sender.state4.desc": "Mostra <span class=\"ui\">Transfer complete</span>; se arquivos falharem, acrescenta <span class=\"ui\">... but 2 file(s) failed to transfer</span>. Toque em <span class=\"ui\">OK</span> para fechar.",
   "sender.extra": "O serviço de compartilhamento roda só durante o compartilhamento: <strong>sair desta tela encerra tudo na hora</strong>. Fique nesta página durante a transferência e mantenha o celular antigo desbloqueado e com a tela acesa.",
-
   "demo.label": "Demonstração interativa",
   "demo.data": "Dados de exemplo",
   "demo.hint": "Marque ou desmarque pastas e o resumo do botão atualiza; toque em <span class=\"ui\">Start sharing</span> para ver a tela do código.",
@@ -145,7 +130,6 @@
   "demo.status.allCleared": "Seleção limpa.",
   "demo.status.back": "De volta à seleção de pastas.",
   "demo.status.code": "Tela do código. O código é KQUE. Isto é uma demonstração — nenhum arquivo é transferido.",
-
   "stop.kicker": "Sair encerra o compartilhamento",
   "stop.title": "O celular antigo precisa ficar nesta tela.",
   "stop.text": "O serviço de compartilhamento roda só durante o compartilhamento. Saia desta tela — toque em <span class=\"ui\">Stop sharing</span>, aperte voltar, troque de app, bloqueie a tela ou feche o app — e o compartilhamento <strong>encerra imediatamente</strong>; o celular novo se desconecta.",
@@ -154,8 +138,7 @@
   "stop.li3": "Trocar para outro app",
   "stop.li4": "Bloquear a tela ou fechar o app",
   "stop.foot": "A própria tela diz: <span class=\"ui\">Sharing stops automatically when you leave this screen.</span> Mantenha esta página em primeiro plano durante a transferência; bloquear ou fechar o app desconecta o celular novo.",
-
-  "receiver.title": "<span class=\"ln\">Celular novo: escolha Receiver,</span><span class=\"ln\">pareie, receba, pronto</span>",
+  "receiver.title": "<span class=\"ln\">Celular novo:</span><span class=\"ln\">pareie e receba</span>",
   "receiver.lead": "O celular novo recebe as pastas. Mesma entrada do antigo, mas escolha <span class=\"ui\">Receiver</span>. Conectado, ele lista as pastas ocultas do antigo com tudo que pode ser migrado já marcado.",
   "receiver.entry.label": "Entrada",
   "receiver.entry.path": "Menu no canto superior direito da tela inicial",
@@ -191,8 +174,7 @@
   "receiver.done.note2": "Os três números: <span class=\"ui\">Migrated</span> é a quantidade de arquivos novos transferidos nesta ocasião; <span class=\"ui\">Skipped (already existed)</span> conta arquivos com o mesmo nome que já existiam no celular novo — pulados, não sobrescritos; <span class=\"ui\">Failed</span> é o que não deu certo.",
   "receiver.done.note3": "A nota diz: <span class=\"ui\">Migrated folders now appear on the home screen. Original folder info is kept, so unhide works the same as on your old phone.</span> Com falhas muda para <span class=\"ui\">...but 2 files could not be transferred.</span>",
   "receiver.done.note4": "Toque em <span class=\"ui\">Done</span> e as pastas migradas aparecem na tela inicial. Os números da ilustração são exemplos.",
-
-  "resume.title": "<span class=\"ln\">Caiu no meio da transferência?</span><span class=\"ln\">Continue de onde parou</span>",
+  "resume.title": "<span class=\"ln\">Caiu no meio?</span><span class=\"ln\">Continue de onde parou</span>",
   "resume.lead": "A migração pode ser interrompida, retomada ou refeita do zero. Lembre de uma coisa: arquivos completos nunca se perdem, e arquivos temporários pela metade nunca são tratados como arquivos de verdade.",
   "resume.cancel.title": "Toque em Cancel durante a transferência",
   "resume.cancel.p": "Você pode tocar em <span class=\"ui\">Cancel</span> a qualquer momento:",
@@ -211,8 +193,7 @@
   "resume.int.v3": "Voltar na seleção de pastas retorna à tela do código (precisa parear de novo); voltar na escolha de papel encerra toda a migração.",
   "resume.int.k4": "Segurança dos dados",
   "resume.int.v4": "Uma migração interrompida nunca compromete os dados: temporários pela metade no celular novo nunca aparecem como arquivos de verdade.",
-
-  "merge.title": "<span class=\"ln\">Migrar de novo</span><span class=\"ln\">as mesmas pastas é seguro</span>",
+  "merge.title": "<span class=\"ln\">Repetir</span><span class=\"ln\">é seguro</span>",
   "merge.lead": "Repetir a migração é uma \"fusão incremental\": nada no celular novo é sobrescrito ou apagado. Não deu tempo na primeira, ou trocou de celular — é só rodar de novo.",
   "merge.note": "Migrar de novo as mesmas pastas: tudo <span class=\"ui\">Skipped</span>, <span class=\"ui\">0 Migrated</span>, <span class=\"ui\">0 Failed</span>. Arquivos com o mesmo nome já no celular novo nunca são sobrescritos nem apagados.",
   "merge.cap": "Os números de exemplo correspondem às 3 pastas acima (54 arquivos no total); a contagem real depende das suas pastas.",
@@ -228,7 +209,6 @@
   "merge.rule4.tag": "Nomes de arquivo",
   "merge.rule4.title": "Chinês e caracteres especiais transferem bem",
   "merge.rule4.desc": "Nomes de arquivo com caracteres chineses ou especiais são transferidos sem problema.",
-
   "privacy.title": "<span class=\"ln\">Sem servidor,</span><span class=\"ln\">sem nuvem.</span>",
   "privacy.lead": "Toda a migração acontece entre os seus dois celulares, pela mesma rede local Wi-Fi.",
   "privacy.map.aria": "Diagrama: o celular antigo e o novo se conectam diretamente pelo mesmo Wi-Fi local; sem servidor ou nuvem.",
@@ -246,7 +226,6 @@
   "privacy.p3.desc": "O serviço roda só durante o compartilhamento; sair da tela encerra automaticamente.",
   "privacy.p4.title": "O celular antigo é somente leitura",
   "privacy.p4.desc": "Os arquivos do antigo são apenas lidos — nunca modificados nem apagados.",
-
   "faq.title": "Perguntas frequentes",
   "faq.lead": "As sete perguntas mais comuns. Quase sempre a resposta é o Wi-Fi — ou se o celular antigo ficou na tela dele.",
   "faq.aside": "Quer os passos completos primeiro? Vá ao <a class=\"inline-link\" href=\"#cheatsheet\">resumo rápido</a> ou veja <a class=\"inline-link\" href=\"#resume\">interrupções e retomada</a>.",
@@ -264,7 +243,6 @@
   "faq.a6": "A migração é interrompida, mas os arquivos completos nunca se perdem; basta seguir <a class=\"inline-link\" href=\"#merge\">migrar de novo</a> para terminar o resto.",
   "faq.q7": "As pastas migradas não aparecem na tela inicial?",
   "faq.a7": "A lista atualiza a partir da tela de conclusão ou ao voltar para a inicial; se não, saia das configurações e reabra a tela inicial. As pastas migradas desocultam e restauram igual no celular antigo.",
-
   "cheat.title": "Resumo rápido de uma página",
   "cheat.lead": "Salve esta tabela e siga-a durante a migração. Entrada, ações, informação-chave, começo e fim — num relance.",
   "cheat.caption": "Resumo rápido de uma página para mover pastas ocultas: ações passo a passo para o celular antigo (Remetente) e o novo (Destinatário)",
@@ -289,10 +267,8 @@
   "cheat.r6.v2": "Não apertar voltar nem sair durante a transferência",
   "cheat.note1": "A interface do app é em inglês — o texto monoespaçado da tabela é exatamente o que aparece na tela.",
   "cheat.note2": "Dados de exemplo: 3 folders · 128 MB.",
-
   "footer.tagline": "Pastas ocultas continuam ocultas. Só trocaram de celular.",
   "footer.get": "Baixar no Google Play",
   "footer.note": "Esta página é um guia de uso; nomes de pastas, códigos, IPs e contagens de arquivos nas ilustrações são exemplos.",
-
   "lang.label": "Idioma"
 }

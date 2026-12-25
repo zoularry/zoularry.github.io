@@ -1,10 +1,8 @@
 {
   "meta.title": "Sposta le cartelle nascoste · Guida HideSomething",
   "meta.description": "Copia le cartelle nascoste dal telefono vecchio al nuovo sulla stessa Wi-Fi. La guida completa a \"Transfer hidden folders\" di HideSomething: mittente, destinatario, codice di abbinamento di 4 lettere, IP manuale, trasferimenti interrotti e FAQ.",
-
   "skip": "Vai al contenuto",
   "brand.sub": "Guida utente",
-
   "nav.before": "Prima di iniziare",
   "nav.flow": "Tre passaggi",
   "nav.senderShort": "Invia",
@@ -15,7 +13,6 @@
   "nav.privacy": "Sicurezza",
   "nav.faq": "FAQ",
   "nav.cheatsheet": "Promemoria",
-
   "drawer.before": "Prima di iniziare",
   "drawer.flow": "Tre passaggi",
   "drawer.sender": "Telefono vecchio · Mittente",
@@ -24,26 +21,21 @@
   "drawer.privacy": "Sicurezza e privacy",
   "drawer.faq": "Domande frequenti",
   "drawer.cheatsheet": "Promemoria",
-
   "menu.sections": "In questa pagina",
   "menu.open": "Indice",
   "menu.open.aria": "Apri l'indice di questa pagina",
   "menu.close.aria": "Chiudi l'indice",
-
   "cta.play": "Google Play",
   "cta.play.full": "Scarica da Google Play",
   "cta.play.aria": "Scarica HideSomething su Google Play",
-
   "site.home": "Home",
   "site.help": "Centro assistenza",
   "site.privacy": "Informativa privacy",
   "site.top": "Torna su",
   "site.top2": "Torna su ↑",
-
   "crumbs.manual": "Guida utente",
   "crumbs.page": "Sposta le cartelle nascoste",
-
-  "hero.title": "<span class=\"ln\">Sposta le cartelle nascoste</span><span class=\"ln\">sul telefono nuovo</span>",
+  "hero.title": "<span class=\"ln\">Sposta le cartelle</span><span class=\"ln\">sul telefono nuovo</span>",
   "hero.lead": "Niente computer, niente cloud. Collega i due telefoni alla stessa Wi-Fi, abbinali con un codice di 4 lettere e copia le cartelle nascoste dal telefono vecchio al nuovo — dal vecchio non viene cancellato nulla.",
   "hero.cta1": "Inizia dal telefono vecchio",
   "hero.cta2": "Prima i tre passaggi",
@@ -53,13 +45,11 @@
   "hero.fact2.desc": "Codice in maiuscolo, mai con I o O",
   "hero.fact3.desc": "Trasferimento diretto in rete locale, nessun server",
   "hero.note": "L'inglese a caratteri monospaziati in questa guida è esattamente ciò che vedrai sullo schermo; codici, IP, nomi dei file e conteggi sono esempi.",
-
   "stage.sender": "Telefono vecchio · Mittente",
   "stage.receiver": "Telefono nuovo · Destinatario",
   "stage.hint": "Il telefono vecchio mostra queste 4 lettere maiuscole — digitale sul nuovo.",
   "stage.caption": "Illustrazione dell'interfaccia · codice, IP e nomi dei file sono esempi",
   "stage.card.aria": "Illustrazione dell'interfaccia: la schermata di abbinamento del telefono vecchio mostra KQUE e sta inviando IMG_2041.HEIC dalla cartella Holiday, 86 MB inviati; la condivisione si interrompe automaticamente quando lasci questa schermata.",
-
   "before.title": "<span class=\"ln\">Prima di iniziare,</span><span class=\"ln\">controlla queste 5 cose</span>",
   "before.lead": "L'ostacolo più comune non è il codice di abbinamento, ma la Wi-Fi. Dedica un minuto a questi 5 punti e il resto filerà liscio.",
   "before.list.aria": "5 controlli prima di iniziare",
@@ -73,7 +63,6 @@
   "before.check4.desc": "Il trasferimento può metterci un po' — non far scaricare prima la batteria di uno dei due.",
   "before.check5.title": "Lascia spazio sufficiente sul telefono nuovo",
   "before.check5.desc": "Devi potervi mettere tutto ciò che migri questa volta.",
-
   "wifi.title": "Solo la stessa Wi-Fi",
   "wifi.old": "Telefono vecchio",
   "wifi.new": "Telefono nuovo",
@@ -85,12 +74,10 @@
   "wifi.bad3": "Rete aziendale",
   "wifi.bad4": "Rete universitaria",
   "wifi.foot": "Queste reti isolano spesso i dispositivi e i telefoni non si trovano. Passa a una Wi-Fi domestica normale; oppure inserisci l'IP manualmente sul telefono nuovo (vedi <a class=\"inline-link\" href=\"#troubleshoot\">non lo trova?</a>).",
-
   "copy.title": "Copia, non traslo.",
   "copy.desc": "È una <strong>copia</strong>: sul telefono vecchio non viene cancellato nulla. Dopo la migrazione le cartelle nascoste del vecchio continuano a funzionare come prima. Il telefono nuovo riceve un duplicato completo.",
   "copy.tag1": "Telefono vecchio: le cartelle originali funzionano come prima",
   "copy.tag2": "Telefono nuovo: riceve una copia completa",
-
   "flow.title": "<span class=\"ln\">Tutto il processo</span><span class=\"ln\">è di soli tre passaggi</span>",
   "flow.lead": "Prima il vecchio, poi il nuovo: scegli Sender sul telefono vecchio per ottenere il codice, poi Receiver sul nuovo e digitalo. I due ruoli stanno nella stessa voce di menu — non scegliere quello sbagliato.",
   "flow.list.aria": "I tre passaggi della migrazione",
@@ -109,8 +96,7 @@
   "flow.role.sender": "<strong>Telefono vecchio</strong> · This is the old phone. Send the folders out.",
   "flow.role.receiver": "<strong>Telefono nuovo</strong> · This is the new phone. Copy the folders in.",
   "flow.note": "Non cambiare schermata sul telefono vecchio: appena lasci la schermata del codice la condivisione si ferma subito. <a class=\"inline-link\" href=\"#stop\">Vedi questa regola</a>",
-
-  "sender.title": "<span class=\"ln\">Telefono vecchio: scegli Sender,</span><span class=\"ln\">spunta le cartelle e condividi</span>",
+  "sender.title": "<span class=\"ln\">Telefono vecchio:</span><span class=\"ln\">spunta e invia</span>",
   "sender.lead": "Il telefono vecchio consegna le cartelle. Spunta le cartelle nascoste da inviare nell'elenco e passa il codice di 4 lettere al telefono nuovo. Resta su questa schermata tutto il tempo.",
   "sender.entry.label": "Accesso · dalla schermata Home",
   "sender.entry.path": "Menu in alto a destra della Home",
@@ -135,7 +121,6 @@
   "sender.state4.tag": "Fatto",
   "sender.state4.desc": "Mostra <span class=\"ui\">Transfer complete</span>; se qualche file fallisce aggiunge <span class=\"ui\">... but 2 file(s) failed to transfer</span>. Tocca <span class=\"ui\">OK</span> per chiudere.",
   "sender.extra": "Il servizio di condivisione è attivo solo durante la condivisione: <strong>appena lasci questa schermata si spegne subito</strong>. Resta su questa pagina durante il trasferimento e tieni il telefono vecchio sbloccato con lo schermo acceso.",
-
   "demo.label": "Demo interattiva",
   "demo.data": "Dati di esempio",
   "demo.hint": "Spunta o toglie le cartelle e il riepilogo sul pulsante si aggiorna; tocca <span class=\"ui\">Start sharing</span> per vedere la schermata del codice.",
@@ -145,7 +130,6 @@
   "demo.status.allCleared": "Selezione azzerata.",
   "demo.status.back": "Tornato alla selezione delle cartelle.",
   "demo.status.code": "Schermata del codice. Il codice è KQUE. Questa è una demo — nessun file viene trasferito.",
-
   "stop.kicker": "Uscire interrompe la condivisione",
   "stop.title": "Il telefono vecchio deve restare su questa schermata.",
   "stop.text": "Il servizio di condivisione è attivo solo durante la condivisione. Esci da questa schermata — tocca <span class=\"ui\">Stop sharing</span>, premi indietro, passa a un'altra app, blocca lo schermo o chiudi l'app — e la condivisione <strong>si interrompe subito</strong>; il telefono nuovo si disconnette.",
@@ -154,8 +138,7 @@
   "stop.li3": "Passare a un'altra app",
   "stop.li4": "Bloccare lo schermo o chiudere l'app",
   "stop.foot": "La schermata stessa dice: <span class=\"ui\">Sharing stops automatically when you leave this screen.</span> Tieni questa pagina in primo piano durante il trasferimento; bloccare o chiudere l'app disconnette il telefono nuovo.",
-
-  "receiver.title": "<span class=\"ln\">Telefono nuovo: scegli Receiver,</span><span class=\"ln\">abbina, ricevi, fatto</span>",
+  "receiver.title": "<span class=\"ln\">Telefono nuovo:</span><span class=\"ln\">abbina e ricevi</span>",
   "receiver.lead": "Il telefono nuovo riceve le cartelle. Stesso accesso del vecchio, ma scegli <span class=\"ui\">Receiver</span>. Una volta connesso elenca le cartelle nascoste del vecchio con tutto il migrabile già spuntato.",
   "receiver.entry.label": "Accesso",
   "receiver.entry.path": "Menu in alto a destra della Home",
@@ -191,8 +174,7 @@
   "receiver.done.note2": "Le tre statistiche: <span class=\"ui\">Migrated</span> è il numero di file trasferiti nuovi questa volta; <span class=\"ui\">Skipped (already existed)</span> conta i file con lo stesso nome già presenti sul telefono nuovo — saltati, non sovrascritti; <span class=\"ui\">Failed</span> è quello che non è riuscito.",
   "receiver.done.note3": "La nota dice: <span class=\"ui\">Migrated folders now appear on the home screen. Original folder info is kept, so unhide works the same as on your old phone.</span> Con fallimenti diventa <span class=\"ui\">...but 2 files could not be transferred.</span>",
   "receiver.done.note4": "Tocca <span class=\"ui\">Done</span> e le cartelle migrate compaiono nella Home. I numeri nell'illustrazione sono esempi.",
-
-  "resume.title": "<span class=\"ln\">Il trasferimento si è interrotto?</span><span class=\"ln\">Riprendi da dove si è fermato</span>",
+  "resume.title": "<span class=\"ln\">Si è interrotto?</span><span class=\"ln\">Riprendi da lì</span>",
   "resume.lead": "La migrazione può essere interrotta, ripresa o rifatta da capo. Ricorda una cosa: i file completati non si perdono mai, e i file temporanei a metà non vengono mai considerati file veri.",
   "resume.cancel.title": "Tocca Cancel durante il trasferimento",
   "resume.cancel.p": "Puoi toccare <span class=\"ui\">Cancel</span> in qualsiasi momento:",
@@ -211,8 +193,7 @@
   "resume.int.v3": "Indietro nella selezione delle cartelle riporta alla schermata del codice (serve riabbinnare); indietro nella scelta del ruolo esce da tutta la migrazione.",
   "resume.int.k4": "Sicurezza dei dati",
   "resume.int.v4": "Una migrazione interrotta non è mai rischiosa: i file temporanei a metà sul telefono nuovo non vengono mai mostrati come file veri.",
-
-  "merge.title": "<span class=\"ln\">Ripetere la migrazione</span><span class=\"ln\">sulle stesse cartelle è sicuro</span>",
+  "merge.title": "<span class=\"ln\">Ripetere</span><span class=\"ln\">è sicuro</span>",
   "merge.lead": "Ripetere la migrazione è una \"fusione incrementale\": nulla sul telefono nuovo viene sovrascritto o cancellato. Non hai finito la prima volta, o hai cambiato telefono — rilanciala e basta.",
   "merge.note": "Migrare di nuovo le stesse cartelle: tutto <span class=\"ui\">Skipped</span>, <span class=\"ui\">0 Migrated</span>, <span class=\"ui\">0 Failed</span>. I file con lo stesso nome già sul telefono nuovo non vengono mai sovrascritti né cancellati.",
   "merge.cap": "I numeri d'esempio corrispondono alle 3 cartelle sopra (54 file in totale); il conteggio reale dipende dalle tue cartelle.",
@@ -228,7 +209,6 @@
   "merge.rule4.tag": "Nomi dei file",
   "merge.rule4.title": "Cinese e caratteri speciali passano bene",
   "merge.rule4.desc": "I nomi dei file con caratteri cinesi o speciali si trasferiscono senza problemi.",
-
   "privacy.title": "<span class=\"ln\">Niente server,</span><span class=\"ln\">niente cloud.</span>",
   "privacy.lead": "Tutta la migrazione avviene tra i tuoi due telefoni, sulla stessa rete locale Wi-Fi.",
   "privacy.map.aria": "Schema: il telefono vecchio e quello nuovo si collegano direttamente sulla stessa Wi-Fi locale; senza server o cloud.",
@@ -246,7 +226,6 @@
   "privacy.p3.desc": "Il servizio è attivo solo durante la condivisione; esci dalla schermata e si chiude da solo.",
   "privacy.p4.title": "Il telefono vecchio è di sola lettura",
   "privacy.p4.desc": "I file del telefono vecchio vengono solo letti — mai modificati o cancellati.",
-
   "faq.title": "Domande frequenti",
   "faq.lead": "Le sette domande più frequenti. Quasi sempre la risposta è la Wi-Fi — o se il telefono vecchio è rimasto sulla sua schermata.",
   "faq.aside": "Vuoi prima i passaggi completi? Vai al <a class=\"inline-link\" href=\"#cheatsheet\">promemoria</a> o vedi <a class=\"inline-link\" href=\"#resume\">interruzioni e ripresa</a>.",
@@ -264,7 +243,6 @@
   "faq.a6": "La migrazione si interrompe, ma i file completati non si perdono mai; basta seguire <a class=\"inline-link\" href=\"#merge\">ripetere la migrazione</a> per finire il resto.",
   "faq.q7": "Le cartelle migrate non compaiono nella Home?",
   "faq.a7": "L'elenco si aggiorna dalla schermata di completamento o tornando alla Home; se no, esci dalle impostazioni e riapri la Home. Le cartelle migrate si \"unhide\" e si ripristinano come sul telefono vecchio.",
-
   "cheat.title": "Promemoria di una pagina",
   "cheat.lead": "Salva questa tabella e seguila durante la migrazione. Accesso, azioni, info chiave, inizio e fine — a colpo d'occhio.",
   "cheat.caption": "Promemoria di una pagina per spostare le cartelle nascoste: azioni passo passo per il telefono vecchio (mittente) e quello nuovo (destinatario)",
@@ -289,10 +267,8 @@
   "cheat.r6.v2": "Non premere indietro e non uscire durante il trasferimento",
   "cheat.note1": "L'interfaccia dell'app è in inglese — il testo monospaziato della tabella è esattamente ciò che vedrai sullo schermo.",
   "cheat.note2": "Dati di esempio: 3 folders · 128 MB.",
-
   "footer.tagline": "Le cartelle nascoste restano nascoste. Hanno solo cambiato telefono.",
   "footer.get": "Scarica da Google Play",
   "footer.note": "Questa pagina è una guida utente; nomi delle cartelle, codici, IP e conteggi di file nelle illustrazioni sono esempi.",
-
   "lang.label": "Lingua"
 }

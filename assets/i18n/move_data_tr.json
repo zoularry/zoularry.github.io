@@ -1,10 +1,8 @@
 {
   "meta.title": "Gizli klasörleri taşı · HideSomething kılavuzu",
   "meta.description": "Aynı Wi-Fi üzerinden gizli klasörleri eski telefondan yenisine kopyalayın. HideSomething'ın \"Transfer hidden folders\" özelliğinin tam kılavuzu: gönderen, alan, 4 harfli eşleştirme kodu, manuel IP, yarıda kalan aktarım ve SSS.",
-
   "skip": "İçeriğe git",
   "brand.sub": "Kullanıcı kılavuzu",
-
   "nav.before": "Başlamadan önce",
   "nav.flow": "Üç adım",
   "nav.senderShort": "Gönderen",
@@ -15,7 +13,6 @@
   "nav.privacy": "Güvenlik",
   "nav.faq": "SSS",
   "nav.cheatsheet": "Hızlı tablo",
-
   "drawer.before": "Başlamadan önce",
   "drawer.flow": "Üç adım",
   "drawer.sender": "Eski telefon · Gönderen",
@@ -24,26 +21,21 @@
   "drawer.privacy": "Güvenlik ve gizlilik",
   "drawer.faq": "Sık sorulanlar",
   "drawer.cheatsheet": "Hızlı tablo",
-
   "menu.sections": "Bu sayfada",
   "menu.open": "İçindekiler",
   "menu.open.aria": "Bu sayfanın içindekilerini aç",
   "menu.close.aria": "İçindekileri kapat",
-
   "cta.play": "Google Play",
   "cta.play.full": "Google Play'den edinin",
   "cta.play.aria": "HideSomething'ı Google Play'den edinin",
-
   "site.home": "Ana sayfa",
   "site.help": "Yardım merkezi",
   "site.privacy": "Gizlilik politikası",
   "site.top": "Başa dön",
   "site.top2": "Başa dön ↑",
-
   "crumbs.manual": "Kullanıcı kılavuzu",
   "crumbs.page": "Gizli klasörleri taşı",
-
-  "hero.title": "<span class=\"ln\">Gizli klasörleri</span><span class=\"ln\">yeni telefona taşıyın</span>",
+  "hero.title": "<span class=\"ln\">Gizli klasörleri</span><span class=\"ln\">yeni telefona taşı</span>",
   "hero.lead": "Bilgisayara da buluta da gerek yok. İki telefonu aynı Wi-Fi'ye bağlayın, 4 harfli kodla eşleştirin ve gizli klasörleri eski telefondan yenisine kopyalayın — eskiden hiçbir şey silinmez.",
   "hero.cta1": "Eski telefondan başlayın",
   "hero.cta2": "Önce üç adımı görün",
@@ -53,13 +45,11 @@
   "hero.fact2.desc": "Büyük harfli kod, asla I veya O içermez",
   "hero.fact3.desc": "Doğrudan yerel ağ aktarımı, sunucu yok",
   "hero.note": "Kılavuzdaki tek aralıklı İngilizce, ekranda göreceğiniz metnin aynısıdır; kodlar, IP'ler, dosya adları ve sayılar örnektir.",
-
   "stage.sender": "Eski telefon · Gönderen",
   "stage.receiver": "Yeni telefon · Alan",
   "stage.hint": "Eski telefon bu 4 büyük harfi gösterir — yenisine yazın.",
   "stage.caption": "Arayüz çizimi · kod, IP ve dosya adları örnektir",
   "stage.card.aria": "Arayüz çizimi: eski telefonun eşleştirme ekranı KQUE gösteriyor ve Holiday klasöründeki IMG_2041.HEIC dosyasını gönderiyor, 86 MB gönderildi; bu ekrandan ayrılınca paylaşım otomatik durur.",
-
   "before.title": "<span class=\"ln\">Başlamadan önce</span><span class=\"ln\">şu 5 şeyi kontrol edin</span>",
   "before.lead": "En çok takılınan yer eşleştirme kodu değil, Wi-Fi'dır. Bu 5 maddeye bir dakika ayırın, gerisi pürüzsüz geçer.",
   "before.list.aria": "Başlamadan önce 5 kontrol",
@@ -73,7 +63,6 @@
   "before.check4.desc": "Aktarım uzun sürebilir — birinin bataryası önce bitmesin.",
   "before.check5.title": "Yeni telefonda yeterli yer bırakın",
   "before.check5.desc": "Bu sefer taşıyacağınız her şey sığmalı.",
-
   "wifi.title": "Yalnızca aynı Wi-Fi",
   "wifi.old": "Eski telefon",
   "wifi.new": "Yeni telefon",
@@ -85,12 +74,10 @@
   "wifi.bad3": "Şirket ağı",
   "wifi.bad4": "Kampüs ağı",
   "wifi.foot": "Bu ağlar cihazları izole eder, telefonlar birbirini bulamaz. Normal bir ev Wi-Fi'sine geçin; ya da yeni telefonda IP'yi elle girin (bkz. <a class=\"inline-link\" href=\"#troubleshoot\">bulamıyor mu?</a>).",
-
   "copy.title": "Kopya, taşınma değil.",
   "copy.desc": "Bu bir <strong>kopyalama</strong>: eski telefondan hiçbir şey silinmez. Taşımadan sonra eski telefondaki gizli klasörler eskisi gibi çalışmaya devam eder. Yeni telefon eksiksiz bir kopya alır.",
   "copy.tag1": "Eski telefon: orijinal klasörler eskisi gibi",
   "copy.tag2": "Yeni telefon: eksiksiz bir kopya alır",
-
   "flow.title": "<span class=\"ln\">Tüm süreç</span><span class=\"ln\">yalnızca üç adım</span>",
   "flow.lead": "Önce eski, sonra yeni: eski telefonda Sender'ı seçip kodu alın, sonra yenide Receiver'ı seçip girin. İki rol de aynı giriş noktasında — yanlışını seçmeyin.",
   "flow.list.aria": "Taşımanın üç adımı",
@@ -109,8 +96,7 @@
   "flow.role.sender": "<strong>Eski telefon</strong> · This is the old phone. Send the folders out.",
   "flow.role.receiver": "<strong>Yeni telefon</strong> · This is the new phone. Copy the folders in.",
   "flow.note": "Eski telefonda ayrılmayın: kod ekranından çıktığınız an paylaşım hemen durur. <a class=\"inline-link\" href=\"#stop\">Bu kurala bakın</a>",
-
-  "sender.title": "<span class=\"ln\">Eski telefon: Sender'ı seçin,</span><span class=\"ln\">klasörleri işaretleyip paylaşın</span>",
+  "sender.title": "<span class=\"ln\">Eski telefon:</span><span class=\"ln\">işaretle ve paylaş</span>",
   "sender.lead": "Eski telefon klasörleri teslim eder. Listeden gönderilecek gizli klasörleri işaretleyin, 4 harfli kodu yeni telefona verin. Tüm süre boyunca bu ekranda kalın.",
   "sender.entry.label": "Giriş · ana ekrandan",
   "sender.entry.path": "Ana ekranın sağ üst menüsü",
@@ -135,7 +121,6 @@
   "sender.state4.tag": "Bitti",
   "sender.state4.desc": "<span class=\"ui\">Transfer complete</span> gösterir; dosya başarısız olursa <span class=\"ui\">... but 2 file(s) failed to transfer</span> ekler. Kapatmak için <span class=\"ui\">OK</span> dokunun.",
   "sender.extra": "Paylaşım servisi yalnızca paylaşım sırasında çalışır: <strong>bu ekrandan ayrılınca anında kapanır</strong>. Aktarım boyunca bu sayfada kalın ve eski telefonu kilitsiz, ekranı açık tutun.",
-
   "demo.label": "Etkileşimli demo",
   "demo.data": "Örnek veri",
   "demo.hint": "Klasörleri işaretleyin ya da kaldırın, düğme özeti güncellenir; kod ekranını görmek için <span class=\"ui\">Start sharing</span> dokunun.",
@@ -145,7 +130,6 @@
   "demo.status.allCleared": "Seçim kaldırıldı.",
   "demo.status.back": "Klasör seçim ekranına dönüldü.",
   "demo.status.code": "Kod ekranı. Kod KQUE. Bu bir demo — hiçbir dosya aktarılmıyor.",
-
   "stop.kicker": "Ayrılmak paylaşımı durdurur",
   "stop.title": "Eski telefon bu ekranda kalmalı.",
   "stop.text": "Paylaşım servisi yalnızca paylaşım sırasında çalışır. Bu ekrandan ayrılın — <span class=\"ui\">Stop sharing</span> dokunun, geri tuşuna basın, başka uygulamaya geçin, ekranı kilitleyin veya uygulamayı kapatın — paylaşım <strong>anında kapanır</strong>, yeni telefonun bağlantısı kesilir.",
@@ -154,8 +138,7 @@
   "stop.li3": "Başka bir uygulamaya geçmek",
   "stop.li4": "Ekranı kilitlemek veya uygulamayı kapatmak",
   "stop.foot": "Ekranın kendisi şöyle yazar: <span class=\"ui\">Sharing stops automatically when you leave this screen.</span> Aktarım boyunca bu sayfayı ön planda tutun; kilitler veya uygulamayı kapatırsanız yeni telefonun bağlantısı kesilir.",
-
-  "receiver.title": "<span class=\"ln\">Yeni telefon: Receiver'ı seçin,</span><span class=\"ln\">eşleş, al, bitir</span>",
+  "receiver.title": "<span class=\"ln\">Yeni telefon:</span><span class=\"ln\">eşleş ve al</span>",
   "receiver.lead": "Yeni telefon klasörleri alır. Giriş eski telefonla aynı, yalnızca <span class=\"ui\">Receiver</span> seçin. Bağlanınca eski telefonun gizli klasörlerini, taşınabilir her şey işaretli olarak listeler.",
   "receiver.entry.label": "Giriş",
   "receiver.entry.path": "Ana ekranın sağ üst menüsü",
@@ -191,8 +174,7 @@
   "receiver.done.note2": "Üç istatistik: <span class=\"ui\">Migrated</span> bu sefer yeni aktarılan dosya sayısı; <span class=\"ui\">Skipped (already existed)</span> yeni telefonda aynı adla zaten olan dosyalar — atlandı, üzerine yazılmadı; <span class=\"ui\">Failed</span> aktarılamayanların sayısı.",
   "receiver.done.note3": "Not şöyle der: <span class=\"ui\">Migrated folders now appear on the home screen. Original folder info is kept, so unhide works the same as on your old phone.</span> Başarısızlık varsa <span class=\"ui\">...but 2 files could not be transferred.</span> olur.",
   "receiver.done.note4": "<span class=\"ui\">Done</span> dokunun, taşınan klasörler ana ekranda görünür. Çizimdeki sayılar örnektir.",
-
-  "resume.title": "<span class=\"ln\">Aktarım yarıda mı kesildi?</span><span class=\"ln\">Kaldığı yerden devam edin</span>",
+  "resume.title": "<span class=\"ln\">Yarıda mı kaldı?</span><span class=\"ln\">Kaldığı yerden sürdür</span>",
   "resume.lead": "Taşıma kesilebilir, sürdürülebilir ya da baştan yapılabilir. Önce şunu bilin: tamamlanan dosyalar asla kaybolmaz, yarım kalan geçici dosyalar asla gerçek dosya sayılmaz.",
   "resume.cancel.title": "Aktarım sırasında Cancel dokunun",
   "resume.cancel.p": "Aktarım sırasında istediğiniz an <span class=\"ui\">Cancel</span> dokunabilirsiniz:",
@@ -211,8 +193,7 @@
   "resume.int.v3": "Klasör seçim ekranında geri tuşu kod girme ekranına döner (yeniden eşleşme gerekir); rol seçiminde geri tuşu tüm taşımadan çıkar.",
   "resume.int.k4": "Veri güvenliği",
   "resume.int.v4": "Yarıda kesilen taşıma veri güvenliğini bozmaz: yeni telefonda yarım kalan geçici dosyalar asla gerçek dosya gibi gösterilmez.",
-
-  "merge.title": "<span class=\"ln\">Aynı klasörleri</span><span class=\"ln\">tekrar taşımak güvenlidir</span>",
+  "merge.title": "<span class=\"ln\">Tekrar çalıştırmak</span><span class=\"ln\">güvenlidir</span>",
   "merge.lead": "Tekrar taşıma \"artımlı birleştirme\"dir: yeni telefondaki hiçbir şeyin üzerine yazılmaz, hiçbir şey silinmez. İlk seferde yarım kaldıysanız ya da telefon değiştirdiyseniz yeniden çalıştırın.",
   "merge.note": "Aynı klasörleri tekrar taşımak: her şey <span class=\"ui\">Skipped</span>, <span class=\"ui\">0 Migrated</span>, <span class=\"ui\">0 Failed</span>. Yeni telefonda aynı adla zaten olan dosyaların üzerine yazılmaz, silinmez.",
   "merge.cap": "Örnek sayılar yukarıdaki 3 klasöre karşılık gelir (toplam 54 dosya); gerçek sayı sizin klasörlerinize bağlıdır.",
@@ -228,7 +209,6 @@
   "merge.rule4.tag": "Dosya adları",
   "merge.rule4.title": "Çince ve özel karakterler sorunsuz geçer",
   "merge.rule4.desc": "Çince ya da özel karakterli dosya adları sorun aktarılır.",
-
   "privacy.title": "<span class=\"ln\">Sunucu yok,</span><span class=\"ln\">bulut yok.</span>",
   "privacy.lead": "Taşımanın tamamı iki telefonunuz arasında, aynı Wi-Fi yerel ağı üzerinden gerçekleşir.",
   "privacy.map.aria": "Şema: eski ve yeni telefon aynı Wi-Fi yerel ağı üzerinden doğrudan bağlanır; sunucu ya da bulut yok.",
@@ -246,7 +226,6 @@
   "privacy.p3.desc": "Paylaşım servisi yalnızca paylaşım sırasında çalışır; ekrandan ayrılınca kendiliğinden kapanır.",
   "privacy.p4.title": "Eski telefon yalnızca okunur",
   "privacy.p4.desc": "Eski telefondaki dosyalar yalnızca okunur — asla değiştirilmez veya silinmez.",
-
   "faq.title": "Sık sorulanlar",
   "faq.lead": "En sık sorulan yedi soru. Çoğu zaman cevap Wi-Fi'dadır — ya da eski telefonun ekranında kalıp kalmadığındadır.",
   "faq.aside": "Önce tüm adımları mı görmek istiyorsunuz? <a class=\"inline-link\" href=\"#cheatsheet\">Hızlı tabloya</a> gidin ya da <a class=\"inline-link\" href=\"#resume\">kesinti ve devam</a> bölümüne bakın.",
@@ -264,7 +243,6 @@
   "faq.a6": "Taşıma kesilir ama tamamlanan dosyalar asla kaybolmaz; gerisini bitirmek için <a class=\"inline-link\" href=\"#merge\">tekrar taşıma</a> adımlarını izleyin.",
   "faq.q7": "Taşınan klasörler ana ekranda görünmüyor?",
   "faq.a7": "Liste bitiş ekranından ya da ana ekrana dönerken güncellenir; güncellenmezse ayarlardan çıkıp ana ekranı yeniden açın. Taşınan klasörler eski telefonda olduğu gibi \"gizliliği kaldır / geri yükle\" çalışır.",
-
   "cheat.title": "Tek sayfalık hızlı tablo",
   "cheat.lead": "Bu tabloyu kaydedin, taşıma sırasında ona bakın. Giriş, eylemler, anahtar bilgi, başlangıç ve bitiş — tek bakışta.",
   "cheat.caption": "Gizli klasörleri taşımak için tek sayfalık hızlı tablo: eski telefon (gönderen) ve yeni telefon (alan) için adım adım eylemler",
@@ -289,10 +267,8 @@
   "cheat.r6.v2": "Aktarım sırasında geri tuşuna basmayın, ayrılmayın",
   "cheat.note1": "Uygulamanın arayüzü İngilizce'dir — tablodaki tek aralıklı metin, ekranda göreceğiniz metnin aynısıdır.",
   "cheat.note2": "Örnek veri: 3 folders · 128 MB.",
-
   "footer.tagline": "Gizli klasörler gizli kalır. Sadece telefon değişti.",
   "footer.get": "Google Play'den edinin",
   "footer.note": "Bu sayfa bir kullanım kılavuzudur; çizimlerdeki klasör adları, kodlar, IP'ler ve dosya sayıları örnektir.",
-
   "lang.label": "Dil"
 }
