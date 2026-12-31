@@ -1,1562 +1,670 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-zcode-design>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hide Something | Knowledge Base & FAQ</title>
+    <title>Hide Something | Help Center</title>
     <meta name="description"
-        content="Official Knowledge Base and Help Center for Hide Something. Find answers to account security, media protection, camouflage, and local PC access.">
-
+        content="Official Help Center for Hide Something. Find answers about account security, media protection, camouflage, and PC access.">
+    <meta name="theme-color" content="#0A1513">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
-    <!-- Fonts -->
+    <!-- Fonts (same system as move_data.html) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Nunito:wght@600;700;800;900;1000&display=swap"
-        rel="stylesheet">
-
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Markdown Parser -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <style>
-        /* -------------------------------------------------------------
-           1. DESIGN TOKENS & SYSTEM VARIABLES
-           ------------------------------------------------------------- */
+        /* ============================================================
+           HideSomething Help Center — "Spotlight Search"
+           Vault system shared with move_data.html.
+           ============================================================ */
         :root {
-            --bg-deep: #051613;
-            --bg-primary: #0a2e29;
-            --bg-secondary: #071f1b;
-            --bg-card: rgba(14, 46, 40, 0.45);
-            --bg-glass: rgba(255, 255, 255, 0.035);
+            --bg: #0A1513;
+            --surface: rgba(255, 255, 255, 0.035);
+            --surface-hover: rgba(255, 255, 255, 0.05);
+            --surface-solid: #12201D;
+            --line: rgba(255, 255, 255, 0.075);
+            --line-strong: rgba(255, 255, 255, 0.17);
+            --ink: #E9EFEC;
+            --ink-2: #9DB2AC;
+            --ink-3: #7E9790;
+            --accent: #4AB8A1;
+            --accent-hover: #58C2AA;
+            --accent-bright: #6FDCC6;
+            --accent-ink: #06231D;
+            --accent-soft: rgba(74, 184, 161, 0.12);
+            --accent-line: rgba(74, 184, 161, 0.4);
 
-            --accent-teal: #20c997;
-            --accent-teal-glow: rgba(32, 201, 151, 0.45);
-            --accent-bright: #34e7e4;
-            --accent-emerald: #10b981;
+            --font-display: 'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-body: 'Inter', 'Noto Sans SC', ui-sans-serif, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 
-            --border-glass: rgba(255, 255, 255, 0.08);
-            --border-glass-hover: rgba(52, 231, 228, 0.35);
+            --r-sm: 10px;
+            --r-md: 16px;
+            --r-lg: 20px;
+            --r-xl: 24px;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+            --elev-1: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 28px -18px rgba(0, 0, 0, .85);
 
-            --text-main: #f8fafc;
-            --text-sub: #cbd5e1;
-            --text-muted: #94a3b8;
-            --text-faint: #64748b;
-
-            --font-headings: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-
-            --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --radius-xl: 36px;
-            --radius-pill: 9999px;
-
-            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.25);
-            --shadow-float: 0 20px 48px -10px rgba(0, 0, 0, 0.55);
-            --shadow-glow: 0 0 40px -10px rgba(32, 201, 151, 0.32);
-
-            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --container: 900px;
+            --header-h: 70px;
         }
 
-        /* -------------------------------------------------------------
-           2. BASE RESET & ATMOSPHERE
-           ------------------------------------------------------------- */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html,
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
+            margin: 0; min-height: 100svh;
+            background:
+                radial-gradient(900px 420px at 50% -140px, rgba(74, 184, 161, .13), transparent 70%),
+                var(--bg);
+            color: var(--ink);
+            font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
-            width: 100%;
-            max-width: 100vw;
-            min-height: 100vh;
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            font-family: var(--font-body);
-            line-height: 1.65;
-            scroll-behavior: smooth;
         }
+        h1, h2, h3, p, ul { margin: 0; }
+        ul { padding: 0; list-style: none; }
+        a { color: inherit; }
+        button { font: inherit; color: inherit; }
+        strong, b { font-weight: 500; color: var(--ink); }
+        ::selection { background: var(--accent); color: var(--accent-ink); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-        ::selection {
-            background: var(--accent-teal);
-            color: var(--bg-deep);
+        .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            position: sticky; top: 0; z-index: 120;
+            background: rgba(10, 21, 19, .72);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            backdrop-filter: blur(20px) saturate(140%);
+            border-bottom: 1px solid transparent;
+            transition: background-color .3s ease, border-color .3s ease;
         }
-
-        /* Analog noise overlay */
-        .noise-overlay {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-            opacity: 0.028;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        .site-header.is-scrolled { background: rgba(10, 21, 19, .9); border-bottom-color: var(--line); }
+        .header-inner { display: flex; align-items: center; gap: 12px; height: var(--header-h); }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+        .brand-mark {
+            width: 30px; height: 30px; display: grid; place-items: center; flex: none;
+            border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent-line);
+            transition: border-color .25s ease, background-color .25s ease;
         }
-
-        /* Living Ambient Canvas */
-        #ambient-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
+        .brand:hover .brand-mark { background: rgba(74, 184, 161, .2); border-color: var(--accent); }
+        .brand-mark img { width: 22px; height: 24px; object-fit: contain; }
+        .brand-name { font-size: 15px; font-weight: 500; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+        .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+        .pill-link {
+            display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px;
+            border: 1px solid var(--line-strong); border-radius: 999px;
+            background: rgba(255,255,255,.02); color: var(--ink-2);
+            font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
+            transition: border-color .2s ease, color .2s ease, background-color .2s ease;
         }
+        .pill-link:hover { border-color: var(--accent-line); color: var(--ink); background: var(--surface-hover); }
+        .pill-link svg { width: 13px; height: 13px; flex: none; }
 
-        /* Background glowing auras */
-        .aurora-glow-1 {
-            position: absolute;
-            top: -120px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            max-width: 100vw;
-            height: 550px;
-            background: radial-gradient(ellipse at center, rgba(32, 201, 151, 0.16) 0%, rgba(52, 231, 228, 0.06) 45%, transparent 70%);
-            filter: blur(70px);
-            pointer-events: none;
-            z-index: 1;
-            animation: breatheAurora 10s ease-in-out infinite alternate;
-        }
-
-        @keyframes breatheAurora {
-            0% {
-                transform: translateX(-50%) scale(0.95);
-                opacity: 0.7;
-            }
-
-            100% {
-                transform: translateX(-48%) scale(1.1);
-                opacity: 1;
-            }
-        }
-
-        /* Scroll progress bar */
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: linear-gradient(90deg, var(--accent-teal), var(--accent-bright));
-            z-index: 2000;
-            box-shadow: 0 0 10px var(--accent-bright);
-            transition: width 0.08s linear;
-        }
-
-        /* -------------------------------------------------------------
-           3. TOP NAVIGATION (AWWWARDS FLOATING GLASS PILL)
-           ------------------------------------------------------------- */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 1.4rem 2rem;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        header.scrolled {
-            padding: 0.8rem 2rem;
-        }
-
-        .nav-wrapper {
-            max-width: 1220px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.75rem 1.6rem;
-            border-radius: var(--radius-pill);
-            background: rgba(10, 46, 41, 0.45);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-glass);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-            transition: var(--transition-smooth);
-        }
-
-        header.scrolled .nav-wrapper {
-            background: rgba(7, 31, 27, 0.9);
-            border-color: rgba(32, 201, 151, 0.22);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-            font-family: var(--font-headings);
-            font-size: 1.55rem;
-            font-weight: 1000;
-            color: var(--accent-teal);
-            letter-spacing: -0.03em;
-            transition: var(--transition-smooth);
-        }
-
-        .brand-logo:hover {
-            transform: scale(1.02);
-            filter: brightness(1.15);
-        }
-
-        .brand-logo img {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-            filter: drop-shadow(0 2px 8px var(--accent-teal-glow));
-        }
-
-        .brand-logo span {
-            color: var(--text-main);
-            font-weight: 700;
-        }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 2.2rem;
-            list-style: none;
-        }
-
-        .nav-menu a {
-            color: var(--text-sub);
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            position: relative;
-            padding: 0.3rem 0;
-            transition: color 0.3s ease;
-        }
-
-        .nav-menu a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0%;
-            height: 2px;
-            background: var(--accent-bright);
-            border-radius: 2px;
-            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .nav-menu a:hover,
-        .nav-menu a.active {
-            color: #ffffff;
-        }
-
-        .nav-menu a:hover::after,
-        .nav-menu a.active::after {
-            width: 100%;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        /* Language Picker */
-        .lang-picker {
-            position: relative;
-        }
-
+        /* ---------- Language picker ---------- */
+        .lang-picker { position: relative; }
         .lang-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-pill);
-            color: var(--text-sub);
-            padding: 0.45rem 0.9rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            cursor: pointer;
-            transition: var(--transition-smooth);
+            display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px;
+            border: 1px solid var(--line-strong); border-radius: 999px;
+            background: rgba(255,255,255,.02); color: var(--ink-2);
+            font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+            transition: border-color .2s ease, color .2s ease, background-color .2s ease;
         }
-
-        .lang-btn:hover {
-            border-color: var(--accent-teal);
-            color: #ffffff;
-            background: rgba(32, 201, 151, 0.12);
-        }
-
+        .lang-btn:hover { border-color: var(--accent-line); color: var(--ink); background: var(--surface-hover); }
+        .lang-btn svg { width: 15px; height: 15px; color: var(--ink-2); flex: none; }
         .lang-dropdown {
-            position: absolute;
-            top: calc(100% + 12px);
-            right: 0;
-            width: 190px;
-            background: rgba(7, 31, 27, 0.96);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-md);
-            padding: 0.6rem;
-            display: none;
-            flex-direction: column;
-            gap: 0.25rem;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-            z-index: 1002;
-            max-height: 280px;
-            overflow-y: auto;
+            position: absolute; top: calc(100% + 8px); right: 0;
+            min-width: 176px; max-height: 320px; overflow-y: auto;
+            display: none; flex-direction: column; gap: 2px; padding: 5px;
+            border-radius: var(--r-sm); border: 1px solid var(--line);
+            background: #0F1D1A; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 40px 80px -40px rgba(0,0,0,1);
+            z-index: 150;
         }
-
-        .lang-dropdown.show {
-            display: flex;
-            animation: fadeInDown 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
+        .lang-dropdown.show { display: flex; }
         .lang-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.5rem 0.75rem;
-            color: var(--text-sub);
-            font-size: 0.82rem;
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            transition: 0.2s ease;
-            cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--ink-2);
+            text-decoration: none; cursor: pointer; transition: background-color .16s ease, color .16s ease;
         }
+        .lang-item:hover { background: rgba(255,255,255,.07); color: var(--ink); }
+        .lang-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
 
-        .lang-item:hover,
-        .lang-item.active {
-            background: rgba(32, 201, 151, 0.18);
-            color: var(--accent-bright);
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Buttons */
-        .btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.65rem;
-            padding: 0.85rem 2rem;
-            border-radius: var(--radius-pill);
-            font-family: var(--font-headings);
-            font-size: 0.92rem;
-            font-weight: 800;
-            text-decoration: none;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            cursor: pointer;
-            border: none;
-            transition: var(--transition-smooth);
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-bright) 100%);
-            color: var(--bg-deep);
-            box-shadow: 0 10px 30px rgba(32, 201, 151, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 18px 40px rgba(32, 201, 151, 0.55);
-            filter: brightness(1.06);
-        }
-
-        .btn-sm {
-            padding: 0.55rem 1.25rem;
-            font-size: 0.82rem;
-        }
-
-        .mobile-hamburger {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 1.4rem;
-            cursor: pointer;
-            padding: 0.4rem;
-        }
-
-        /* Mobile Drawer & Overlay */
-        .drawer-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 2001;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.35s ease;
-        }
-
-        .drawer-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .mobile-drawer {
-            position: fixed;
-            top: 0;
-            right: -320px;
-            width: 82%;
-            max-width: 320px;
-            height: 100vh;
-            height: 100dvh;
-            background: rgba(7, 31, 27, 0.98);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border-left: 1px solid var(--border-glass);
-            padding: 2.5rem 1.8rem;
-            z-index: 2002;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.7);
-        }
-
-        .mobile-drawer.open {
-            right: 0;
-        }
-
-        .drawer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-glass);
-        }
-
-        .drawer-links {
-            display: flex;
-            flex-direction: column;
-            gap: 1.4rem;
-        }
-
-        .drawer-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 1.05rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            transition: color 0.2s ease;
-        }
-
-        .drawer-links a:hover {
-            color: var(--accent-bright);
-        }
-
-        .close-drawer-btn {
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: 0.4rem;
-        }
-
-        /* -------------------------------------------------------------
-           4. KNOWLEDGE BASE HERO
-           ------------------------------------------------------------- */
-        .help-hero {
-            padding: 9.5rem 2rem 3rem;
-            max-width: 980px;
-            margin: 0 auto;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .help-hero h1 {
-            font-family: var(--font-headings);
-            font-size: clamp(2.4rem, 6vw, 3.8rem);
-            font-weight: 1000;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            margin-bottom: 1.2rem;
-            background: linear-gradient(135deg, #ffffff 40%, var(--accent-bright) 100%);
-            -webkit-background-clip: text;
+        /* ---------- Hero ---------- */
+        .hero { padding: 84px 0 10px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 700; letter-spacing: -.03em; line-height: 1.1;
+            background: linear-gradient(120deg, #fff 45%, var(--accent-bright));
+            -webkit-background-clip: text; background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        .hero p { margin-top: 16px; max-width: 480px; color: var(--ink-2); font-size: 16.5px; }
 
-        .help-hero p.subtitle {
-            font-size: 1.12rem;
-            color: var(--text-sub);
-            max-width: 640px;
-            margin: 0 auto;
-            line-height: 1.65;
-        }
-
-        /* -------------------------------------------------------------
-           5. INTERACTIVE SPOTLIGHT SEARCH CONSOLE
-           ------------------------------------------------------------- */
-        .search-console-wrapper {
-            max-width: 720px;
-            margin: 2.2rem auto 2.5rem;
-            padding: 0 1.5rem;
-            position: relative;
-            z-index: 2;
-        }
-
+        /* ---------- Search console ---------- */
+        .search-wrap { margin-top: 36px; width: 100%; max-width: 620px; }
         .search-console {
-            position: relative;
-            display: flex;
-            align-items: center;
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-pill);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-            transition: var(--transition-smooth);
-            overflow: hidden;
+            display: flex; align-items: center;
+            background: var(--surface-solid); border: 1px solid var(--line);
+            border-radius: 999px; padding: 5px 5px 5px 8px;
+            box-shadow: var(--elev-1);
+            transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
         }
-
         .search-console:focus-within {
-            border-color: var(--accent-teal);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 35px rgba(32, 201, 151, 0.25);
-            background: rgba(14, 46, 40, 0.65);
-            transform: translateY(-2px);
+            border-color: var(--accent-line);
+            box-shadow: var(--elev-1), 0 0 0 4px var(--accent-soft);
+            transform: translateY(-1px);
         }
-
-        .search-icon-lens {
-            padding-left: 1.5rem;
-            color: var(--accent-bright);
-            font-size: 1.1rem;
-            pointer-events: none;
-            display: flex;
-            align-items: center;
+        .search-console > svg { width: 19px; height: 19px; color: var(--accent); margin: 0 8px 0 12px; flex: none; }
+        .search-console input {
+            flex: 1; min-width: 0; height: 46px;
+            background: transparent; border: none; outline: none;
+            color: var(--ink); font: inherit; font-size: 15.5px;
         }
-
-        .search-input {
-            flex: 1;
-            padding: 1.15rem 1.2rem;
-            background: transparent;
-            border: none;
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 1.02rem;
-            font-weight: 500;
-            outline: none;
+        .search-console input::placeholder { color: var(--ink-3); }
+        .kbd {
+            margin-right: 14px; padding: 3px 9px; flex: none;
+            border: 1px solid var(--line); border-radius: 6px;
+            font-size: 12px; color: var(--ink-3); user-select: none;
         }
-
-        .search-input::placeholder {
-            color: var(--text-muted);
-            opacity: 0.85;
-        }
-
-        .search-shortcut-hint {
-            padding-right: 1.4rem;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 700;
-            pointer-events: none;
-            user-select: none;
-        }
-
-        .kbd-key {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-glass);
-            border-radius: 6px;
-            padding: 0.15rem 0.45rem;
-            font-family: monospace;
-            font-size: 0.8rem;
-            color: var(--accent-bright);
-        }
-
         .clear-btn {
-            display: none;
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 0.6rem 1.2rem;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: color 0.2s;
+            display: none; margin-right: 10px;
+            width: 30px; height: 30px; flex: none;
+            border: none; border-radius: 50%; background: rgba(255,255,255,.06);
+            color: var(--ink-2); cursor: pointer; font-size: 13px; line-height: 1;
+            transition: background-color .2s ease, color .2s ease;
         }
+        .clear-btn:hover { background: rgba(255,255,255,.12); color: var(--ink); }
+        .clear-btn.show { display: grid; place-items: center; }
 
-        .clear-btn:hover {
-            color: #ffffff;
+        /* Segmented topic chips (built from localized section titles) */
+        .segments {
+            margin-top: 18px; display: inline-flex; gap: 4px; padding: 4px;
+            border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.02);
+            max-width: 100%; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
         }
-
-        /* Filter Chips */
-        .filter-chips-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.65rem;
-            flex-wrap: wrap;
-            margin-top: 1.2rem;
+        .segments::-webkit-scrollbar { display: none; }
+        .segment {
+            height: 34px; padding: 0 16px;
+            border: none; border-radius: 999px; background: transparent;
+            color: var(--ink-2); font-size: 13px; font-weight: 500; cursor: pointer;
+            user-select: none; white-space: nowrap;
+            transition: background-color .25s ease, color .25s ease;
         }
+        .segment:hover { color: var(--ink); }
+        .segment.active { background: var(--accent); color: var(--accent-ink); }
 
-        .filter-chip {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-pill);
-            padding: 0.4rem 1rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-sub);
-            cursor: pointer;
-            transition: all 0.25s ease;
-            user-select: none;
+        /* ---------- Results ---------- */
+        .results-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin: 44px 0 14px; font-size: 13px; color: var(--ink-3);
         }
-
-        .filter-chip:hover,
-        .filter-chip.active {
-            background: rgba(32, 201, 151, 0.15);
-            border-color: var(--accent-teal);
-            color: var(--accent-bright);
-            box-shadow: 0 4px 15px rgba(32, 201, 151, 0.2);
+        .results-head b { color: var(--ink); font-weight: 500; }
+        .expand-btn {
+            display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px;
+            border: 1px solid var(--line-strong); border-radius: 999px;
+            background: rgba(255,255,255,.02); color: var(--ink-2);
+            font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+            transition: border-color .2s ease, color .2s ease, background-color .2s ease;
         }
+        .expand-btn:hover { border-color: var(--accent-line); color: var(--ink); background: var(--surface-hover); }
+        .expand-btn svg { width: 12px; height: 12px; }
 
-        /* Quick Action Toolbar (Expand / Collapse All) */
-        .faq-toolbar {
-            max-width: 880px;
-            margin: 0 auto 1.5rem;
-            padding: 0 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .result-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+
+        .result-card {
             position: relative;
-            z-index: 2;
+            background: var(--surface); border: 1px solid var(--line);
+            border-radius: var(--r-lg); overflow: hidden;
+            transition: border-color .25s ease, background-color .25s ease;
         }
-
-        .faq-count-label {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-muted);
+        .result-card::before {
+            content: ""; position: absolute; inset: -1px; border-radius: inherit;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(111, 220, 198, .1), transparent 42%);
+            opacity: 0; transition: opacity .35s ease; pointer-events: none;
         }
+        .result-card:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+        .result-card:hover::before { opacity: 1; }
+        .result-card.open { border-color: var(--accent-line); background: var(--surface-solid); }
 
-        .faq-count-label span {
-            color: var(--accent-bright);
-            font-weight: 800;
+        .rc-q {
+            position: relative; z-index: 1;
+            width: 100%; display: flex; align-items: center; gap: 14px;
+            padding: 17px 20px; background: none; border: none; cursor: pointer; text-align: left;
         }
-
-        .expand-collapse-btn {
-            background: transparent;
-            border: 1px solid var(--border-glass);
-            color: var(--text-sub);
-            padding: 0.4rem 0.95rem;
-            border-radius: var(--radius-pill);
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
+        .rc-cat {
+            flex: none; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+            color: var(--accent); background: var(--accent-soft);
+            border: 1px solid var(--accent-line); border-radius: 999px; padding: 3px 10px;
         }
-
-        .expand-collapse-btn:hover {
-            border-color: var(--accent-teal);
-            color: #ffffff;
-            background: rgba(32, 201, 151, 0.1);
+        .rc-q .q-text { flex: 1; font-size: 15.5px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+        .rc-arrow {
+            width: 28px; height: 28px; flex: none; display: grid; place-items: center;
+            border-radius: 50%; color: var(--accent); border: 1px solid var(--line);
+            transition: transform .4s var(--ease), background-color .25s ease, border-color .25s ease, color .25s ease;
         }
-
-        /* -------------------------------------------------------------
-           6. FAQ CONTENT ACCORDION (SPOTLIGHT GLASS CARDS)
-           ------------------------------------------------------------- */
-        .container {
-            max-width: 880px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 1.5rem 5rem;
-            position: relative;
-            z-index: 2;
-            flex: 1;
+        .rc-arrow svg { width: 12px; height: 12px; }
+        .result-card.open .rc-arrow { transform: rotate(180deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+        .rc-a { position: relative; z-index: 1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+        .result-card.open .rc-a { grid-template-rows: 1fr; }
+        .rc-a-inner { overflow: hidden; }
+        .rc-a-body {
+            padding: 16px 20px 20px; color: var(--ink-2); font-size: 15px;
+            border-top: 1px dashed var(--line);
         }
-
-        #markdown-container {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        .rc-a-body p + p { margin-top: 10px; }
+        .rc-a-body a {
+            color: var(--ink); text-decoration: underline;
+            text-decoration-color: var(--accent-line); text-underline-offset: 4px;
+            transition: color .2s ease, text-decoration-color .2s ease;
         }
+        .rc-a-body a:hover { color: var(--accent-hover); text-decoration-color: var(--accent); }
+        .rc-a-body mark { background: rgba(111, 220, 198, .25); color: var(--ink); padding: 0 2px; border-radius: 4px; }
 
-        #markdown-container.loaded {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Category Header */
-        .faq-content h2 {
-            font-family: var(--font-headings);
-            font-size: 1.65rem;
-            font-weight: 900;
-            margin: 3.5rem 0 1.3rem;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            letter-spacing: -0.02em;
-        }
-
-        .faq-content h2:first-of-type {
-            margin-top: 0.5rem;
-        }
-
-        .faq-content h2 i {
-            color: var(--accent-bright);
-            font-size: 1.3rem;
-        }
-
-        .faq-content h2::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(52, 231, 228, 0.3) 0%, transparent 100%);
-            margin-left: 1rem;
-        }
-
-        /* FAQ Item Card */
-        .faq-item {
-            margin-bottom: 1rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-lg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            overflow: hidden;
-            transition: var(--transition-smooth);
-            position: relative;
-        }
-
-        .faq-item::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: inherit;
-            background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(52, 231, 228, 0.15), transparent 40%);
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .faq-item:hover::before {
-            opacity: 1;
-        }
-
-        .faq-item:hover {
-            border-color: var(--border-glass-hover);
-            background: rgba(14, 46, 40, 0.65);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 25px rgba(32, 201, 151, 0.1);
-        }
-
-        .faq-item.active {
-            border-color: rgba(32, 201, 151, 0.45);
-            background: rgba(14, 46, 40, 0.85);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 30px rgba(32, 201, 151, 0.18);
-        }
-
-        .faq-question {
-            padding: 1.35rem 1.8rem;
-            cursor: pointer;
-            font-weight: 700;
-            color: #ffffff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.2rem;
-            user-select: none;
-            font-size: 1.05rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .faq-question span {
-            flex: 1;
-            line-height: 1.5;
-        }
-
-        .faq-chevron {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-glass);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-bright);
-            font-size: 0.85rem;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.3s ease;
-            flex-shrink: 0;
-        }
-
-        .faq-item.active .faq-chevron {
-            transform: rotate(180deg);
-            background: var(--accent-teal);
-            color: var(--bg-deep);
-            box-shadow: 0 0 12px var(--accent-teal-glow);
-        }
-
-        /* Smooth Accordion Body */
-        .faq-answer-wrapper {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            z-index: 1;
-        }
-
-        .faq-item.active .faq-answer-wrapper {
-            grid-template-rows: 1fr;
-        }
-
-        .faq-answer-inner {
-            overflow: hidden;
-        }
-
-        .faq-answer {
-            padding: 0 1.8rem 1.6rem;
-            color: var(--text-sub);
-            font-size: 0.98rem;
-            line-height: 1.75;
-            border-top: 1px dashed rgba(255, 255, 255, 0.06);
-            padding-top: 1.2rem;
-        }
-
-        .faq-answer blockquote {
-            border-left: 3px solid var(--accent-teal);
-            padding: 0.75rem 1.2rem;
-            margin: 0.6rem 0;
-            font-style: normal;
-            background: rgba(32, 201, 151, 0.06);
-            border-radius: 0 12px 12px 0;
-            color: #ffffff;
-        }
-
-        .faq-answer code {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid var(--border-glass);
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-            font-family: monospace;
-            color: var(--accent-bright);
-            font-size: 0.9em;
-        }
-
-        .faq-answer strong {
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        /* Highlight matching search terms */
-        mark.search-highlight {
-            background: rgba(52, 231, 228, 0.25);
-            color: #ffffff;
-            padding: 0 2px;
-            border-radius: 4px;
-            box-shadow: 0 0 8px rgba(52, 231, 228, 0.3);
-        }
-
-        /* Empty State */
-        .empty-state {
-            display: none;
-            text-align: center;
-            padding: 4.5rem 1.5rem;
-            background: var(--bg-card);
-            border: 1px dashed var(--border-glass);
-            border-radius: var(--radius-xl);
-            margin: 2rem 0;
-            backdrop-filter: blur(16px);
-        }
-
-        .empty-icon {
-            font-size: 3rem;
-            color: var(--accent-bright);
-            margin-bottom: 1.2rem;
-            opacity: 0.8;
-            filter: drop-shadow(0 0 15px var(--accent-teal-glow));
-        }
-
-        .empty-title {
-            font-family: var(--font-headings);
-            font-size: 1.45rem;
-            font-weight: 900;
-            color: #ffffff;
-            margin-bottom: 0.6rem;
-        }
-
-        .empty-desc {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-            margin-bottom: 1.8rem;
-        }
-
-        /* Need More Help Card */
-        .support-card {
-            background: radial-gradient(circle at top left, rgba(32, 201, 151, 0.14) 0%, rgba(7, 31, 27, 0.7) 100%);
-            border: 1px solid rgba(52, 231, 228, 0.25);
-            border-radius: var(--radius-xl);
-            padding: 3.2rem 2.2rem;
-            text-align: center;
-            margin-top: 5rem;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: var(--shadow-float), 0 0 40px rgba(32, 201, 151, 0.15);
-        }
-
-        .support-card h3 {
-            font-family: var(--font-headings);
-            font-weight: 900;
-            font-size: 1.7rem;
-            color: #ffffff;
-            margin-bottom: 0.6rem;
-        }
-
-        .support-card p {
-            color: var(--text-sub);
-            font-size: 1.02rem;
-            max-width: 520px;
-            margin: 0 auto 1.8rem;
-            line-height: 1.65;
-        }
-
-        /* Loading Spinner */
-        .loading {
-            text-align: center;
-            padding: 5rem 1rem;
-            color: var(--accent-bright);
-            font-weight: 600;
-        }
-
+        /* Loading */
+        .loading { text-align: center; padding: 72px 16px; color: var(--accent-bright); font-weight: 500; }
         .spinner {
-            width: 42px;
-            height: 42px;
-            border: 3px solid rgba(255, 255, 255, 0.08);
-            border-top-color: var(--accent-teal);
-            border-right-color: var(--accent-bright);
-            border-radius: 50%;
-            margin: 0 auto 1.4rem;
-            animation: spin 0.9s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+            width: 42px; height: 42px;
+            border: 3px solid rgba(255,255,255,.08); border-top-color: var(--accent); border-right-color: var(--accent-bright);
+            border-radius: 50%; margin: 0 auto 1.2rem;
+            animation: spin .9s cubic-bezier(.5,.1,.5,.9) infinite;
         }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+        /* Empty */
+        .empty {
+            display: none; margin-top: 12px; padding: 52px 24px;
+            border: 1px dashed var(--line-strong); border-radius: var(--r-xl); text-align: center;
         }
-
-        /* -------------------------------------------------------------
-           7. FOOTER
-           ------------------------------------------------------------- */
-        footer {
-            background: #030d0b;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 5rem 2rem 3rem;
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            margin-top: auto;
+        .empty.show { display: block; }
+        .empty h3 { font-family: var(--font-display); font-size: 19px; margin-bottom: 6px; color: var(--ink); }
+        .empty p { color: var(--ink-3); font-size: 14.5px; margin-bottom: 18px; }
+        .empty button {
+            height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+            background: var(--accent); color: var(--accent-ink);
+            border: none; font-size: 13px; font-weight: 500;
+            transition: background-color .2s ease;
         }
+        .empty button:hover { background: var(--accent-hover); }
 
-        .footer-logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: var(--font-headings);
-            font-size: 1.8rem;
-            font-weight: 1000;
-            color: var(--accent-teal);
-            text-decoration: none;
-            letter-spacing: -0.03em;
-            margin-bottom: 1.4rem;
-            transition: var(--transition-smooth);
+        /* Support */
+        .support {
+            margin-top: 56px; padding: 36px 32px; text-align: center;
+            background: radial-gradient(600px 200px at 50% -80px, rgba(74, 184, 161, .12), transparent 70%), var(--surface-solid);
+            border: 1px solid var(--line); border-radius: var(--r-xl);
         }
-
-        .footer-logo span {
-            color: var(--text-main);
+        .support h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); }
+        .support p { margin: 8px auto 22px; color: var(--ink-2); max-width: 46ch; font-size: 15px; }
+        .support a {
+            display: inline-flex; align-items: center; gap: 8px;
+            height: 44px; padding: 0 20px; border-radius: 999px;
+            background: var(--accent); color: var(--accent-ink);
+            font-size: 14px; font-weight: 500; text-decoration: none;
+            transition: background-color .2s ease, transform .3s var(--ease);
         }
+        .support a:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .support a svg { width: 14px; height: 14px; }
 
-        .footer-logo:hover {
-            transform: scale(1.02);
-            filter: brightness(1.15);
+        /* Footer */
+        .site-footer { margin-top: 88px; border-top: 1px solid var(--line); }
+        .footer-inner {
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+            padding: 30px 0 40px; font-size: 13px; color: var(--ink-3);
         }
+        .footer-inner a { color: var(--ink-2); text-decoration: none; }
+        .footer-inner a:hover { color: var(--accent-hover); }
 
-        .footer-nav {
-            display: flex;
-            gap: 2.2rem;
-            margin-bottom: 2.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .footer-nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
-
-        .footer-nav a:hover {
-            color: var(--accent-bright);
-        }
-
-        .copyright {
-            color: var(--text-faint);
-            font-size: 0.85rem;
-            line-height: 1.7;
-        }
-
-        /* -------------------------------------------------------------
-           8. RESPONSIVE BREAKPOINTS (MOBILE PERFECTION)
-           ------------------------------------------------------------- */
-        @media (max-width: 768px) {
-            header {
-                padding: 0.8rem 1rem;
-            }
-
-            header.scrolled {
-                padding: 0.6rem 1rem;
-            }
-
-            .nav-wrapper {
-                padding: 0.6rem 1.1rem;
-            }
-
-            .brand-logo {
-                font-size: 1.28rem;
-                gap: 0.5rem;
-            }
-
-            .brand-logo img {
-                width: 26px;
-                height: 26px;
-            }
-
-            .nav-menu,
-            .nav-actions .btn {
-                display: none !important;
-            }
-
-            .mobile-hamburger {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 40px;
-                height: 40px;
-            }
-
-            .help-hero {
-                padding: 7rem 1.25rem 2rem;
-            }
-
-            .help-hero h1 {
-                font-size: clamp(2rem, 8vw, 2.7rem);
-            }
-
-            .help-hero p.subtitle {
-                font-size: 0.98rem;
-            }
-
-            .search-console-wrapper {
-                padding: 0 1rem;
-                margin-top: 1.8rem;
-            }
-
-            .search-shortcut-hint {
-                display: none;
-            }
-
-            .search-input {
-                padding: 0.95rem 0.8rem;
-                font-size: 0.95rem;
-            }
-
-            .filter-chips-container {
-                gap: 0.5rem;
-            }
-
-            .filter-chip {
-                padding: 0.35rem 0.8rem;
-                font-size: 0.76rem;
-            }
-
-            .container {
-                padding: 0 1rem 4rem;
-            }
-
-            .faq-toolbar {
-                padding: 0 1rem;
-            }
-
-            .faq-question {
-                padding: 1.1rem 1.25rem;
-                font-size: 0.98rem;
-                gap: 0.85rem;
-            }
-
-            .faq-answer {
-                padding: 0 1.25rem 1.25rem;
-                font-size: 0.92rem;
-            }
-
-            .support-card {
-                padding: 2.4rem 1.25rem;
-                border-radius: var(--radius-lg);
-            }
-
-            .support-card h3 {
-                font-size: 1.45rem;
-            }
-
-            footer {
-                padding: 3.5rem 1.25rem 2rem;
-            }
-
-            .footer-nav {
-                gap: 1.2rem;
-            }
+        /* Responsive */
+        @media (max-width: 640px) {
+            .wrap { padding-inline: 18px; }
+            .hero { padding-top: 60px; }
+            .kbd { display: none; }
+            .rc-cat { display: none; }
+            .rc-a-body { padding-left: 20px; }
+            .pill-link .pill-label-long { display: none; }
+            .pill-link.pill-guide::after { content: "Guide"; }
+            .lang-btn .lang-current { display: none; }
+            .lang-btn { width: 38px; padding: 0; justify-content: center; }
+            .pill-home { display: none; }
         }
     </style>
 </head>
 
 <body>
-    <!-- Analog Noise Overlay -->
-    <div class="noise-overlay" aria-hidden="true"></div>
-
-    <!-- Scroll Progress Indicator -->
-    <div id="scroll-progress" aria-hidden="true"></div>
-
-    <!-- Living Ambient Canvas Background -->
-    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-
-    <!-- Deep Ambient Glow Auras -->
-    <div class="aurora-glow-1" aria-hidden="true"></div>
-
-    <!-- Top Navigation Bar -->
-    <header id="main-header">
-        <div class="nav-wrapper">
-            <a href="index.html" class="brand-logo" aria-label="Hide Something Homepage">
-                <img src="assets/img/favicon.svg" alt="Teal Magic Ghost Logo" width="32" height="32">
-                <div>Hide<span>Something</span></div>
+    <!-- Top Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html" aria-label="Hide Something Homepage">
+                <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" alt="" width="22" height="24"></span>
+                <span class="brand-name">HideSomething</span>
             </a>
-
-            <nav>
-                <ul class="nav-menu">
-                    <li><a href="index.html#features">Features</a></li>
-                    <li><a href="move_data.html">Move Data</a></li>
-                    <li><a href="hs_help.html" class="active">Help Center</a></li>
-                    <li><a href="pp.html">Privacy</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <!-- 16 Languages Picker -->
+            <div class="header-actions">
+                <a class="pill-link pill-guide" href="move_data.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    <span class="pill-label-long">Move-data guide</span>
+                </a>
+                <a class="pill-link pill-home" href="index.html">Home</a>
                 <div class="lang-picker">
-                    <button class="lang-btn" id="langToggleBtn" aria-label="Select Language">
-                        <i class="fas fa-globe"></i>
-                        <span id="langCurrentLabel">EN</span>
-                        <i class="fas fa-chevron-down" style="font-size: 0.65rem;"></i>
+                    <button class="lang-btn" id="langBtn" aria-expanded="false" aria-haspopup="true" aria-label="Select language">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                        <span class="lang-current" id="langCurrentLabel">EN</span>
                     </button>
                     <div class="lang-dropdown" id="langDropdown"></div>
                 </div>
-
-                <a href="index.html" class="btn btn-primary btn-sm" aria-label="Back to Homepage">
-                    <i class="fas fa-house"></i> Home
-                </a>
-
-                <button class="mobile-hamburger" id="mobileMenuBtn" aria-label="Toggle navigation drawer">
-                    <i class="fas fa-bars"></i>
-                </button>
             </div>
         </div>
     </header>
 
-    <!-- Static Mobile Navigation Drawer & Backdrop -->
-    <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
-    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
-        <div>
-            <div class="drawer-header">
-                <a href="index.html" class="brand-logo" style="font-size: 1.3rem;">
-                    <img src="assets/img/favicon.svg" alt="Teal Magic Ghost Logo" width="28" height="28">
-                    <div>Hide<span>Something</span></div>
-                </a>
-                <button class="close-drawer-btn" id="closeDrawerBtn" aria-label="Close navigation drawer">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <nav class="drawer-links">
-                <a href="index.html#features" class="m-link"><i class="fas fa-wand-magic-sparkles"
-                        style="color: var(--accent-bright); width: 22px;"></i> Features</a>
-                <a href="move_data.html" class="m-link"><i class="fas fa-arrow-right-arrow-left"
-                        style="color: var(--accent-bright); width: 22px;"></i> Move Data</a>
-                <a href="hs_help.html" class="m-link" style="color: var(--accent-bright);"><i
-                        class="fas fa-question-circle" style="color: var(--accent-bright); width: 22px;"></i> Help
-                    Center</a>
-                <a href="pp.html" class="m-link"><i class="fas fa-user-shield"
-                        style="color: var(--accent-bright); width: 22px;"></i> Privacy Policy</a>
-            </nav>
-        </div>
-        <div style="margin-top: 2rem;">
-            <a href="https://play.google.com/store/apps/details?id=com.colure.app.privacygallery"
-                class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.85rem;" target="_blank"
-                rel="noopener noreferrer">
-                <i class="fab fa-google-play"></i> Get on Google Play
-            </a>
-            <div style="text-align: center; margin-top: 1rem; font-size: 0.75rem; color: var(--text-faint);">
-                100% On-Device Enclave • Free
-            </div>
-        </div>
-    </aside>
-
-    <main>
-        <!-- Hero Section -->
-        <header class="help-hero">
-            <h1 id="mainTitle">Help Center</h1>
-            <p class="subtitle" id="mainSubtitle">
-                Keep your personal life "truly personal" — Official answers, privacy engineering guides, and quick
-                solutions.
-            </p>
-        </header>
-
-        <!-- Search Console -->
-        <div class="search-console-wrapper">
-            <div class="search-console">
-                <div class="search-icon-lens"><i class="fas fa-search"></i></div>
-                <input type="text" class="search-input" placeholder="Search for answers..." id="searchInput"
-                    autocomplete="off" aria-label="Search documentation">
-                <div class="search-shortcut-hint" id="shortcutHint">
-                    <span class="kbd-key">/</span>
+    <main class="wrap">
+        <!-- Hero -->
+        <section class="hero">
+            <h1 id="mainTitle">How can we help?</h1>
+            <p id="mainSubtitle">Search the help center, or browse by topic below. Plain answers, no jargon.</p>
+            <div class="search-wrap">
+                <div class="search-console">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="searchInput" placeholder="Search for answers…" aria-label="Search FAQ" autocomplete="off">
+                    <span class="kbd">/</span>
+                    <button class="clear-btn" id="clearBtn" aria-label="Clear search">✕</button>
                 </div>
-                <button class="clear-btn" id="clearSearchBtn" aria-label="Clear search query">
-                    <i class="fas fa-times"></i>
-                </button>
             </div>
+            <div class="segments" id="segments" role="tablist" aria-label="Topics"></div>
+        </section>
 
-            <!-- Filter Chips -->
-            <div class="filter-chips-container" id="filterChipsContainer">
-                <button class="filter-chip active" data-filter="all">All Topics</button>
-                <button class="filter-chip" data-filter="security">Security & PIN</button>
-                <button class="filter-chip" data-filter="media">Media & 4K</button>
-                <button class="filter-chip" data-filter="access">PC Access & Web</button>
-            </div>
-        </div>
-
-        <!-- FAQ Toolbar -->
-        <div class="faq-toolbar">
-            <div class="faq-count-label">
-                Showing <span id="visibleCount">0</span> topics
-            </div>
-            <button class="expand-collapse-btn" id="toggleAllBtn">
-                <i class="fas fa-chevron-down" id="toggleAllIcon"></i>
-                <span id="toggleAllText">Expand All</span>
+        <div class="results-head">
+            <span><b id="visibleCount">0</b> answers</span>
+            <button id="toggleAllBtn" class="expand-btn">
+                <span id="toggleAllText">Expand all</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
         </div>
 
-        <!-- FAQ List Container -->
-        <div class="container">
-            <div id="markdown-container" class="faq-content">
-                <div class="loading">
-                    <div class="spinner"></div>
-                    <span id="loadingText">Loading official documentation...</span>
-                </div>
+        <section class="result-list" id="resultList" aria-live="polite">
+            <div class="loading">
+                <div class="spinner"></div>
+                <span id="loadingText">Loading official documentation...</span>
             </div>
+        </section>
 
-            <!-- Empty Search State -->
-            <div class="empty-state" id="emptyState">
-                <div class="empty-icon"><i class="fas fa-search-minus"></i></div>
-                <div class="empty-title" id="emptyTitle">No matching answers found</div>
-                <p class="empty-desc" id="emptyDesc">Try checking for typos or searching with different keywords.</p>
-                <button class="btn btn-primary btn-sm" id="emptyClearBtn">
-                    Clear Search
-                </button>
-            </div>
+        <div class="empty" id="emptyState">
+            <h3 id="emptyTitle">No matching answers found</h3>
+            <p id="emptyDesc">Try checking for typos or searching with different keywords.</p>
+            <button id="emptyReset">Clear Search</button>
+        </div>
 
-            <!-- Need More Help Card -->
-            <div class="support-card">
-                <h3>Still Need Assistance?</h3>
-                <p>Cannot find the answers you need? Our engineering team is dedicated to safeguarding your personal
-                    privacy.</p>
-                <a href="mailto:coliferlab@gmail.com" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i> Contact Engineering Support
-                </a>
-            </div>
+        <div class="support">
+            <h3>Still Need Assistance?</h3>
+            <p>Cannot find the answers you need? Our engineering team is dedicated to safeguarding your personal privacy.</p>
+            <a href="mailto:coliferlab@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                Contact Engineering Support
+            </a>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <a href="index.html" class="footer-logo" aria-label="Hide Something">
-            <img src="assets/img/favicon.svg" alt="Ghost Logo" width="32" height="32">
-            <div>Hide<span>Something</span></div>
-        </a>
-
-        <div class="footer-nav">
-            <a href="index.html#features">Features</a>
-            <a href="move_data.html">Move Data</a>
-            <a href="hs_help.html">Help Center</a>
-            <a href="pp.html">Privacy Policy</a>
-            <a href="mailto:coliferlab@gmail.com">Contact Support</a>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Hide Something (hdsmth). All rights reserved.</span>
+            <span><a href="index.html">Features</a> · <a href="move_data.html">Move Data</a> · <a href="pp.html">Privacy Policy</a></span>
         </div>
-
-        <p class="copyright">
-            &copy; 2026 Hide Something (hdsmth). All rights reserved. Keep your personal life "truly personal".<br>
-            Engineered with zero telemetry and total user sovereignty by Colure.
-        </p>
     </footer>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            /* 1. LIVING AMBIENT CANVAS (PARTICLE DUST) */
-            const canvas = document.getElementById('ambient-canvas');
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            let particles = [];
-            const particleCount = 40;
-
-            function resizeCanvas() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-
-            class AmbientParticle {
-                constructor() {
-                    this.reset();
-                }
-                reset() {
-                    this.x = Math.random() * width;
-                    this.y = Math.random() * height;
-                    this.size = Math.random() * 2.2 + 0.5;
-                    this.speedX = (Math.random() - 0.5) * 0.45;
-                    this.speedY = (Math.random() - 0.5) * 0.45;
-                    this.opacity = Math.random() * 0.45 + 0.1;
-                    this.pulseSpeed = Math.random() * 0.02 + 0.005;
-                }
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    this.opacity += Math.sin(Date.now() * this.pulseSpeed) * 0.005;
-
-                    if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-                        this.reset();
-                    }
-                }
-                draw() {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(52, 231, 228, ${Math.max(0.05, Math.min(0.6, this.opacity))})`;
-                    ctx.shadowBlur = 10;
-                    ctx.shadowColor = 'rgba(32, 201, 151, 0.4)';
-                    ctx.fill();
-                }
-            }
-
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new AmbientParticle());
-            }
-
-            function animateCanvas() {
-                ctx.clearRect(0, 0, width, height);
-                particles.forEach(p => {
-                    p.update();
-                    p.draw();
-                });
-                requestAnimationFrame(animateCanvas);
-            }
-            animateCanvas();
-
-            /* 2. SCROLL PROGRESS BAR & NAV EFFECT */
-            const progressBar = document.getElementById('scroll-progress');
-            const header = document.getElementById('main-header');
-
+            /* ---------- Header state ---------- */
+            const header = document.getElementById('siteHeader');
             window.addEventListener('scroll', () => {
-                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-                const progress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0;
-                progressBar.style.width = `${progress}%`;
+                header.classList.toggle('is-scrolled', window.scrollY > 24);
+            }, { passive: true });
 
-                if (window.scrollY > 40) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
-
-            /* 3. MOBILE DRAWER NAVIGATION */
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const mobileDrawer = document.getElementById('mobileDrawer');
-            const drawerOverlay = document.getElementById('drawerOverlay');
-            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
-
-            function toggleMobileDrawer(open) {
-                if (!mobileDrawer || !drawerOverlay) return;
-                if (open) {
-                    mobileDrawer.classList.add('open');
-                    drawerOverlay.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                } else {
-                    mobileDrawer.classList.remove('open');
-                    drawerOverlay.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            }
-
-            if (mobileMenuBtn) {
-                mobileMenuBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const isOpen = mobileDrawer ? mobileDrawer.classList.contains('open') : false;
-                    toggleMobileDrawer(!isOpen);
-                });
-            }
-
-            if (closeDrawerBtn) {
-                closeDrawerBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    toggleMobileDrawer(false);
-                });
-            }
-
-            if (drawerOverlay) {
-                drawerOverlay.addEventListener('click', () => toggleMobileDrawer(false));
-            }
-
-            document.querySelectorAll('.m-link').forEach(link => {
-                link.addEventListener('click', () => toggleMobileDrawer(false));
-            });
-
-            /* 4. LOCALIZATION & FAQ STATE */
-            const container = document.getElementById('markdown-container');
-            const searchInput = document.getElementById('searchInput');
-            const clearBtn = document.getElementById('clearSearchBtn');
-            const titleEl = document.getElementById('mainTitle');
-            const subtitleEl = document.getElementById('mainSubtitle');
-            const langToggleBtn = document.getElementById('langToggleBtn');
-            const langDropdown = document.getElementById('langDropdown');
-            const langCurrentLabel = document.getElementById('langCurrentLabel');
-            const emptyState = document.getElementById('emptyState');
-            const emptyClearBtn = document.getElementById('emptyClearBtn');
-            const loadingText = document.getElementById('loadingText');
-            const visibleCountEl = document.getElementById('visibleCount');
-            const toggleAllBtn = document.getElementById('toggleAllBtn');
-            const toggleAllIcon = document.getElementById('toggleAllIcon');
-            const toggleAllText = document.getElementById('toggleAllText');
-
+            /* ---------- Localization ---------- */
             const languages = {
-                'en': 'English',
-                'zh': '简体中文',
-                'ja': '日本語',
-                'ko': '한국어',
-                'es': 'Español',
-                'fr': 'Français',
-                'de': 'Deutsch',
-                'ar': 'العربية',
-                'ru': 'Русский',
-                'pt': 'Português',
-                'hi': 'हिन्दी',
-                'it': 'Italiano',
-                'nl': 'Nederlands',
-                'tr': 'Türkçe',
-                'da': 'Dansk',
-                'vi': 'Tiếng Việt'
+                'en': 'English', 'zh': '简体中文', 'ja': '日本語', 'ko': '한국어',
+                'es': 'Español', 'fr': 'Français', 'de': 'Deutsch', 'ar': 'العربية',
+                'ru': 'Русский', 'pt': 'Português', 'hi': 'हिन्दी', 'it': 'Italiano',
+                'nl': 'Nederlands', 'tr': 'Türkçe', 'da': 'Dansk', 'vi': 'Tiếng Việt'
             };
 
             const uiStrings = {
-                'en': { title: "Help Center", subtitle: "Keep your personal life \"truly personal\" — Official answers, privacy engineering guides, and quick solutions.", search: "Search for answers...", loading: "Loading official documentation...", emptyTitle: "No matching answers found", emptyDesc: "Try checking for typos or searching with different keywords." },
-                'zh': { title: "帮助中心", subtitle: "让个人生活“真正私密” —— Hide Something 官方问答、技术指南与解决方案。", search: "搜索常见问题与解决方案...", loading: "正在加载官方文档...", emptyTitle: "未找到相关回答", emptyDesc: "请尝试缩短搜索词或使用其他关键词。" },
-                'ar': { title: "مركز المساعدة", subtitle: "اجعل حياتك الشخصية \"شخصية حقًا\" - إجابات رسمية ودليل الخصوصية وحلول سريعة.", search: "بحث عن إجابات...", loading: "جاري تحميل المستندات...", emptyTitle: "لم يتم العثور على نتائج", emptyDesc: "يرجى التحقق من الكلمات أو المحاولة مرة أخرى." },
-                'da': { title: "Hjælpecenter", subtitle: "Hold dit personlige liv \"virkelig personligt\" — Officielle svar, privatlivsvejledninger og hurtige løsninger.", search: "Søg efter svar...", loading: "Indlæser dokumentation...", emptyTitle: "Ingen svar fundet", emptyDesc: "Prøv at søge med andre nøgleord." },
-                'de': { title: "Hilfe-Center", subtitle: "Halten Sie Ihr Privatleben „wirklich privat“ – Offizielle Antworten, Leitfäden und schnelle Lösungen.", search: "Nach Antworten suchen...", loading: "Dokumentation wird geladen...", emptyTitle: "Keine Antworten gefunden", emptyDesc: "Versuchen Sie es mit anderen Begriffen." },
-                'es': { title: "Centro de Ayuda", subtitle: "Mantenga su vida personal \"realmente personal\": Respuestas oficiales y soluciones rápidas.", search: "Buscar respuestas...", loading: "Cargando documentación...", emptyTitle: "No se encontraron respuestas", emptyDesc: "Intente buscar con otras palabras clave." },
-                'fr': { title: "Centre d'Aide", subtitle: "Gardez votre vie privée \"vraiment privée\" — Réponses officielles et solutions rapides.", search: "Rechercher des réponses...", loading: "Chargement de la documentation...", emptyTitle: "Aucune réponse trouvée", emptyDesc: "Essayez de rechercher avec d'autres mots-clés." },
-                'hi': { title: "सहायता केंद्र", subtitle: "अपने निजी जीवन को \"वास्तव में निजी\" रखें — आधिकारिक उत्तर और त्वरित समाधान।", search: "जवाब खोजें...", loading: "दस्तावेज़ लोड हो रहा है...", emptyTitle: "कोई परिणाम नहीं मिला", emptyDesc: "कृपया अन्य शब्दों के साथ प्रयास करें।" },
-                'it': { title: "Centro Assistenza", subtitle: "Mantieni la tua vita personale \"veramente personale\": Risposte ufficiali e soluzioni rapide.", search: "Cerca risposte...", loading: "Caricamento documentazione...", emptyTitle: "Nessun risultato trovato", emptyDesc: "Prova a cercare con altre parole chiave." },
-                'ja': { title: "ヘルプセンター", subtitle: "あなたのプライベートな生活を「真に個人的」に保ちます。公式FAQとソリューション。", search: "回答を検索...", loading: "ドキュメントを読み込み中...", emptyTitle: "該当する回答が見つかりません", emptyDesc: "別のキーワードで検索してみてください。" },
-                'ko': { title: "고객센터", subtitle: "당신의 개인적인 삶을 \"진정으로 사적인\" 상태로 유지하세요 — 공식 가이드 및 빠른 솔루션.", search: "답변 검색...", loading: "문서 로딩 중...", emptyTitle: "일치하는 답변을 찾을 수 없습니다", emptyDesc: "다른 키워드로 검색해 보세요." },
-                'nl': { title: "Helpcentrum", subtitle: "Houd uw persoonlijke leven \"echt persoonlijk\" — Officiële antwoorden en snelle oplossingen.", search: "Zoeken naar antwoorden...", loading: "Documentatie laden...", emptyTitle: "Geen antwoorden gevonden", emptyDesc: "Probeer te zoeken met andere trefwoorden." },
-                'pt': { title: "Central de Ajuda", subtitle: "Mantenha sua vida pessoal \"verdadeiramente pessoal\" — Respostas oficiais e soluções rápidas.", search: "Buscar respostas...", loading: "Carregando documentação...", emptyTitle: "Nenhuma resposta encontrada", emptyDesc: "Tente pesquisar com palavras-chave diferentes." },
-                'ru': { title: "Справочный центр", subtitle: "Сделайте свою личную жизнь «по-настоящему личной» — Официальные ответы и решения.", search: "Поиск ответов...", loading: "Загрузка документации...", emptyTitle: "Ответов не найдено", emptyDesc: "Попробуйте использовать другие ключевые слова." },
-                'tr': { title: "Yardım Merkezi", subtitle: "Kişisel hayatınızı \"gerçekten kişisel\" tutun — Resmi yanıtlar ve hızlı çözümler.", search: "Cevapları ara...", loading: "Dokümantasyon yükleniyor...", emptyTitle: "Sonuç bulunamadı", emptyDesc: "Farklı anahtar kelimelerle aramayı deneyin." },
-                'vi': { title: "Trung tâm Trợ giúp", subtitle: "Giữ cho cuộc sống cá nhân của bạn \"thực sự riêng tư\" — Câu trả lời chính thức và giải pháp.", search: "Tìm kiếm câu trả lời...", loading: "Đang tải tài liệu...", emptyTitle: "Không tìm thấy câu trả lời", emptyDesc: "Vui lòng thử tìm kiếm bằng từ khóa khác." }
+                'en': { title: "How can we help?", subtitle: "Search the help center, or browse by topic below. Plain answers, no jargon.", search: "Search for answers...", allTopics: "All topics", loading: "Loading official documentation...", emptyTitle: "No matching answers found", emptyDesc: "Try checking for typos or searching with different keywords." },
+                'zh': { title: "有什么可以帮您？", subtitle: "搜索帮助中心，或按话题浏览。简单直接的回答。", search: "搜索常见问题与解决方案...", allTopics: "全部话题", loading: "正在加载官方文档...", emptyTitle: "未找到相关回答", emptyDesc: "请尝试缩短搜索词或使用其他关键词。" },
+                'ar': { title: "كيف يمكننا المساعدة؟", subtitle: "ابحث في مركز المساعدة، أو تصفح حسب الموضوع أدناه. إجابات واضحة وبدون تعقيد.", search: "بحث عن إجابات...", allTopics: "جميع المواضيع", loading: "جاري تحميل المستندات...", emptyTitle: "لم يتم العثور على نتائج", emptyDesc: "يرجى التحقق من الكلمات أو المحاولة مرة أخرى." },
+                'da': { title: "Hvordan kan vi hjælpe?", subtitle: "Søg i hjælpecenteret, eller browse efter emne nedenfor. Klare svar, ingen fagjargon.", search: "Søg efter svar...", allTopics: "Alle emner", loading: "Indlæser dokumentation...", emptyTitle: "Ingen svar fundet", emptyDesc: "Prøv at søge med andre nøgleord." },
+                'de': { title: "Wie können wir helfen?", subtitle: "Durchsuchen Sie das Hilfe-Center oder stöbern Sie nach Themen. Klare Antworten, ohne Fachjargon.", search: "Nach Antworten suchen...", allTopics: "Alle Themen", loading: "Dokumentation wird geladen...", emptyTitle: "Keine Antworten gefunden", emptyDesc: "Versuchen Sie es mit anderen Begriffen." },
+                'es': { title: "¿Cómo podemos ayudarte?", subtitle: "Busca en el centro de ayuda o explora por temas. Respuestas claras, sin tecnicismos.", search: "Buscar respuestas...", allTopics: "Todos los temas", loading: "Cargando documentación...", emptyTitle: "No se encontraron respuestas", emptyDesc: "Intente buscar con otras palabras clave." },
+                'fr': { title: "Comment pouvons-nous aider ?", subtitle: "Recherchez dans le centre d'aide ou parcourez par sujet. Des réponses claires, sans jargon.", search: "Rechercher des réponses...", allTopics: "Tous les sujets", loading: "Chargement de la documentation...", emptyTitle: "Aucune réponse trouvée", emptyDesc: "Essayez de rechercher avec d'autres mots-clés." },
+                'hi': { title: "हम आपकी कैसे मदद कर सकते हैं?", subtitle: "सहायता केंद्र में खोजें, या नीचे विषय के अनुसार ब्राउज़ करें। सरल उत्तर, बिना तकनीकी शब्दजाल।", search: "जवाब खोजें...", allTopics: "सभी विषय", loading: "दस्तावेज़ लोड हो रहा है...", emptyTitle: "कोई परिणाम नहीं मिला", emptyDesc: "कृपया अन्य शब्दों के साथ प्रयास करें।" },
+                'it': { title: "Come possiamo aiutarti?", subtitle: "Cerca nel centro assistenza o sfoglia per argomento. Risposte chiare, senza gergo tecnico.", search: "Cerca risposte...", allTopics: "Tutti gli argomenti", loading: "Caricamento documentazione...", emptyTitle: "Nessun risultato trovato", emptyDesc: "Prova a cercare con altre parole chiave." },
+                'ja': { title: "お困りのことは何ですか？", subtitle: "ヘルプセンターを検索、または下のトピックから閲覧できます。専門用語なしのわかりやすい回答。", search: "回答を検索...", allTopics: "すべてのトピック", loading: "ドキュメントを読み込み中...", emptyTitle: "該当する回答が見つかりません", emptyDesc: "別のキーワードで検索してみてください。" },
+                'ko': { title: "무엇을 도와드릴까요?", subtitle: "고객센터를 검색하거나 아래 주제별로 둘러보세요. 어려운 말 없이 명확한 답변.", search: "답변 검색...", allTopics: "모든 주제", loading: "문서 로딩 중...", emptyTitle: "일치하는 답변을 찾을 수 없습니다", emptyDesc: "다른 키워드로 검색해 보세요." },
+                'nl': { title: "Hoe kunnen we helpen?", subtitle: "Zoek in het helpcentrum of blader per onderwerp. Heldere antwoorden, zonder jargon.", search: "Zoeken naar antwoorden...", allTopics: "Alle onderwerpen", loading: "Documentatie laden...", emptyTitle: "Geen antwoorden gevonden", emptyDesc: "Probeer te zoeken met andere trefwoorden." },
+                'pt': { title: "Como podemos ajudar?", subtitle: "Pesquise na central de ajuda ou navegue por tópicos abaixo. Respostas claras, sem jargão.", search: "Buscar respostas...", allTopics: "Todos os tópicos", loading: "Carregando documentação...", emptyTitle: "Nenhuma resposta encontrada", emptyDesc: "Tente pesquisar com palavras-chave diferentes." },
+                'ru': { title: "Чем мы можем помочь?", subtitle: "Поиск по справочному центру или обзор по темам ниже. Понятные ответы без жаргона.", search: "Поиск ответов...", allTopics: "Все темы", loading: "Загрузка документации...", emptyTitle: "Ответов не найдено", emptyDesc: "Попробуйте использовать другие ключевые слова." },
+                'tr': { title: "Size nasıl yardımcı olabiliriz?", subtitle: "Yardım merkezinde arayın veya aşağıdaki konumlara göz atın. Anlaşılır yanıtlar, jargon yok.", search: "Cevapları ara...", allTopics: "Tüm konular", loading: "Dokümantasyon yükleniyor...", emptyTitle: "Sonuç bulunamadı", emptyDesc: "Farklı anahtar kelimelerle aramayı deneyin." },
+                'vi': { title: "Chúng tôi có thể giúp gì?", subtitle: "Tìm kiếm trong trung tâm trợ giúp hoặc duyệt theo chủ đề bên dưới. Câu trả lời rõ ràng, không thuật ngữ.", search: "Tìm kiếm câu trả lời...", allTopics: "Tất cả chủ đề", loading: "Đang tải tài liệu...", emptyTitle: "Không tìm thấy câu trả lời", emptyDesc: "Vui lòng thử tìm kiếm bằng từ khóa khác." }
             };
 
             const urlParams = new URLSearchParams(window.location.search);
             let lang = urlParams.get('lang');
-
             if (!lang) {
                 const browserLang = (navigator.language || navigator.userLanguage || 'en').split('-')[0].toLowerCase();
                 lang = languages[browserLang] ? browserLang : 'en';
             }
-
             const currentStrings = uiStrings[lang] || uiStrings['en'];
-            const isRtl = lang === 'ar';
-            if (isRtl) document.body.style.direction = 'rtl';
 
-            langCurrentLabel.textContent = lang.toUpperCase();
+            if (lang === 'ar') document.body.style.direction = 'rtl';
+            document.getElementById('langCurrentLabel').textContent = lang.toUpperCase();
+            document.getElementById('mainTitle').textContent = currentStrings.title;
+            document.getElementById('mainSubtitle').textContent = currentStrings.subtitle;
+            document.getElementById('searchInput').placeholder = currentStrings.search;
+            document.getElementById('loadingText').textContent = currentStrings.loading;
+            document.documentElement.lang = lang;
 
-            // Language Dropdown Toggle
-            langToggleBtn.addEventListener('click', (e) => {
+            /* ---------- Language dropdown ---------- */
+            const langBtn = document.getElementById('langBtn');
+            const langDropdown = document.getElementById('langDropdown');
+            langBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                langDropdown.classList.toggle('show');
+                const open = langDropdown.classList.toggle('show');
+                langBtn.setAttribute('aria-expanded', open);
             });
-
             document.addEventListener('click', () => {
                 langDropdown.classList.remove('show');
+                langBtn.setAttribute('aria-expanded', 'false');
             });
-
             Object.keys(languages).forEach(l => {
                 const a = document.createElement('a');
-                a.className = 'lang-item';
+                a.className = 'lang-item' + (l === lang ? ' active' : '');
                 a.href = `?lang=${l}`;
                 a.textContent = languages[l];
-                if (l === lang) {
-                    a.classList.add('active');
-                    a.innerHTML += ' <i class="fas fa-check" style="font-size:0.75rem;"></i>';
-                }
+                if (l === lang) a.innerHTML += ' <span aria-hidden="true">✓</span>';
                 langDropdown.appendChild(a);
             });
 
-            titleEl.textContent = currentStrings.title;
-            subtitleEl.textContent = currentStrings.subtitle;
-            searchInput.placeholder = currentStrings.search;
-            if (loadingText) loadingText.textContent = currentStrings.loading;
+            /* ---------- Elements ---------- */
+            const resultList = document.getElementById('resultList');
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearBtn');
+            const segmentsEl = document.getElementById('segments');
+            const emptyState = document.getElementById('emptyState');
+            const emptyReset = document.getElementById('emptyReset');
+            const countEl = document.getElementById('visibleCount');
+            const toggleAllBtn = document.getElementById('toggleAllBtn');
+            const toggleAllText = document.getElementById('toggleAllText');
 
-            // Keyboard shortcut '/' to focus search console
+            /* ---------- Load markdown & build cards ---------- */
+            const timestamp = new Date().getTime();
+            const mdFile = lang === 'en' ? 'hs_help.md' : `hs_help_${lang}.md`;
+
+            fetch(`md/${mdFile}?t=${timestamp}`)
+                .then(response => {
+                    if (!response.ok) throw new Error(`Load failed: ${response.status}`);
+                    return response.text();
+                })
+                .then(text => {
+                    const html = marked.parse(text);
+                    buildCards(html);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    resultList.innerHTML = `<p style="color: #FF8B8B; text-align: center; padding: 3rem;">Failed to load documentation. Please check your network or try again later.</p>`;
+                });
+
+            function categorize(titleText) {
+                const lower = titleText.toLowerCase();
+                if (lower.includes('security') || lower.includes('account') || lower.includes('安全') || lower.includes('安全') || lower.includes('セキュリティ') || lower.includes('보안') || lower.includes('seguridad') || lower.includes('sécurité') || lower.includes('sicherheit') || lower.includes('sicurezza') || lower.includes('segurança') || lower.includes('безопасн') || lower.includes('güvenlik') || lower.includes('sikkerhed') || lower.includes('भरोसेमंद') || lower.includes('सुरक्षा') || lower.includes('أمان') || lower.includes('beveiliging') || lower.includes('bảo mật')) return 'security';
+                if (lower.includes('media') || lower.includes('媒体') || lower.includes('メディア') || lower.includes('미디어') || lower.includes('medios') || lower.includes('médias') || lower.includes('medien') || lower.includes('media') || lower.includes('медиа') || lower.includes('medya') || lower.includes('medier') || lower.includes('मीडिया') || lower.includes('وسائط') || lower.includes('phương tiện')) return 'media';
+                return 'access';
+            }
+
+            let cards = [];
+            let sections = []; // {key, title}
+
+            function buildCards(html) {
+                resultList.innerHTML = ''; // remove loading placeholder
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = html;
+
+                let currentKey = 'general';
+                let currentTitle = '';
+                const seen = new Set();
+
+                Array.from(tempDiv.children).forEach(el => {
+                    if (el.tagName === 'H2') {
+                        const rawTitle = el.textContent.trim();
+                        currentKey = categorize(rawTitle);
+                        currentTitle = rawTitle;
+                        if (!seen.has(rawTitle)) {
+                            seen.add(rawTitle);
+                            sections.push({ key: currentKey, title: rawTitle });
+                        }
+                    } else if (el.tagName === 'UL') {
+                        Array.from(el.children).forEach(li => {
+                            const strongEl = li.querySelector('strong');
+                            let question = strongEl ? strongEl.textContent : li.textContent.split('\n')[0];
+                            question = question.replace(/^(Q|问|س|प्रश्न|Hỏi|S|F|P|V|D|В)\s*[:：]\s*/i, '').trim();
+                            const answer = li.innerHTML.replace(/<strong>.*?<\/strong>/, '').trim();
+
+                            const card = document.createElement('div');
+                            card.className = 'result-card';
+                            card.setAttribute('data-category', currentKey);
+                            card.innerHTML = `
+                                <button class="rc-q" aria-expanded="false">
+                                    <span class="rc-cat">${currentTitle}</span>
+                                    <span class="q-text">${question}</span>
+                                    <span class="rc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+                                </button>
+                                <div class="rc-a"><div class="rc-a-inner"><div class="rc-a-body">${answer}</div></div></div>
+                            `;
+                            resultList.appendChild(card);
+                        });
+                    }
+                });
+
+                cards = Array.from(resultList.querySelectorAll('.result-card'));
+
+                // Accordion + spotlight
+                cards.forEach(card => {
+                    const q = card.querySelector('.rc-q');
+                    q.addEventListener('click', () => {
+                        const open = card.classList.toggle('open');
+                        q.setAttribute('aria-expanded', open);
+                        syncToggleBtn();
+                    });
+                    card.addEventListener('mousemove', (e) => {
+                        const r = card.getBoundingClientRect();
+                        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                    });
+                });
+
+                buildSegments();
+                apply();
+            }
+
+            function buildSegments() {
+                const mkBtn = (label, key) => {
+                    const b = document.createElement('button');
+                    b.className = 'segment' + (key === 'all' ? ' active' : '');
+                    b.setAttribute('data-filter', key);
+                    b.setAttribute('role', 'tab');
+                    b.setAttribute('aria-selected', key === 'all' ? 'true' : 'false');
+                    b.textContent = label;
+                    return b;
+                };
+                segmentsEl.appendChild(mkBtn(currentStrings.allTopics, 'all'));
+                sections.forEach(s => segmentsEl.appendChild(mkBtn(s.title, s.key)));
+                segmentsEl.querySelectorAll('.segment').forEach(seg => {
+                    seg.addEventListener('click', () => {
+                        segmentsEl.querySelectorAll('.segment').forEach(x => {
+                            x.classList.remove('active');
+                            x.setAttribute('aria-selected', 'false');
+                        });
+                        seg.classList.add('active');
+                        seg.setAttribute('aria-selected', 'true');
+                        activeFilter = seg.getAttribute('data-filter');
+                        apply();
+                    });
+                });
+            }
+
+            /* ---------- Search / filter / expand ---------- */
+            let activeFilter = 'all';
+
+            function visibleCards() { return cards.filter(c => c.style.display !== 'none'); }
+
+            function syncToggleBtn() {
+                const vis = visibleCards();
+                const all = vis.length > 0 && vis.every(c => c.classList.contains('open'));
+                toggleAllText.textContent = all ? 'Collapse all' : 'Expand all';
+            }
+
+            toggleAllBtn.addEventListener('click', () => {
+                const vis = visibleCards();
+                const all = vis.every(c => c.classList.contains('open'));
+                vis.forEach(c => {
+                    c.classList.toggle('open', !all);
+                    c.querySelector('.rc-q').setAttribute('aria-expanded', !all);
+                });
+                syncToggleBtn();
+            });
+
+            function apply() {
+                const term = searchInput.value.toLowerCase().trim();
+                clearBtn.classList.toggle('show', !!term);
+                let total = 0;
+                cards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    const show = (activeFilter === 'all' || cat === activeFilter) && (!term || card.textContent.toLowerCase().includes(term));
+                    card.style.display = show ? '' : 'none';
+                    if (show) total++;
+                });
+                emptyState.classList.toggle('show', total === 0 && cards.length > 0);
+                if (total === 0 && cards.length > 0) {
+                    document.getElementById('emptyTitle').textContent = currentStrings.emptyTitle;
+                    document.getElementById('emptyDesc').textContent = currentStrings.emptyDesc;
+                }
+                countEl.textContent = total;
+                syncToggleBtn();
+            }
+
+            searchInput.addEventListener('input', apply);
+            clearBtn.addEventListener('click', () => { searchInput.value = ''; apply(); searchInput.focus(); });
+            emptyReset.addEventListener('click', () => {
+                searchInput.value = '';
+                segmentsEl.querySelectorAll('.segment').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+                const first = segmentsEl.querySelector('.segment');
+                if (first) { first.classList.add('active'); first.setAttribute('aria-selected', 'true'); }
+                activeFilter = 'all';
+                apply();
+            });
+
             window.addEventListener('keydown', (e) => {
                 if (e.key === '/' && document.activeElement !== searchInput) {
                     e.preventDefault();
@@ -1565,239 +673,7 @@
                     searchInput.blur();
                 }
             });
-
-            // Fetch Markdown and process into spotlight accordions
-            const timestamp = new Date().getTime();
-            const mdFile = lang === 'en' ? 'hs_help.md' : `hs_help_${lang}.md`;
-            const mdUrl = `md/${mdFile}?t=${timestamp}`;
-
-            fetch(mdUrl)
-                .then(response => {
-                    if (!response.ok) throw new Error(`Load failed: ${response.status}`);
-                    return response.text();
-                })
-                .then(text => {
-                    // Regular expression to strip all unicode emoji characters from markdown source
-                    const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/gu;
-                    const cleanText = text.replace(emojiRegex, '');
-
-                    const html = marked.parse(cleanText);
-                    container.innerHTML = processHtml(html);
-
-                    setTimeout(() => {
-                        container.classList.add('loaded');
-                        initFaqs();
-                        updateCount();
-                    }, 50);
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    container.innerHTML = `<p style="color: #ef4444; text-align: center; padding: 2rem;">Failed to load documentation. Please check your network or try again later.</p>`;
-                });
-
-            // Helper to get category icons without using emoji
-            function getCategoryIcon(titleText) {
-                const lower = titleText.toLowerCase();
-                if (lower.includes('security') || lower.includes('account') || lower.includes('safe') || lower.includes('pin') || lower.includes('安全') || lower.includes('账户')) {
-                    return '<i class="fas fa-shield-halved"></i>';
-                }
-                if (lower.includes('media') || lower.includes('photo') || lower.includes('video') || lower.includes('4k') || lower.includes('媒体') || lower.includes('照片')) {
-                    return '<i class="fas fa-film"></i>';
-                }
-                if (lower.includes('browser') || lower.includes('cross') || lower.includes('pc') || lower.includes('mac') || lower.includes('transfer') || lower.includes('web') || lower.includes('浏览器') || lower.includes('电脑')) {
-                    return '<i class="fas fa-wifi"></i>';
-                }
-                return '<i class="fas fa-circle-question"></i>';
-            }
-
-            function processHtml(html) {
-                const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = html;
-
-                let processedHtml = '';
-                let currentCategory = 'general';
-
-                Array.from(tempDiv.children).forEach(el => {
-                    if (el.tagName === 'H2') {
-                        const rawTitle = el.textContent.trim();
-                        const icon = getCategoryIcon(rawTitle);
-
-                        const lower = rawTitle.toLowerCase();
-                        if (lower.includes('security') || lower.includes('account') || lower.includes('安全')) {
-                            currentCategory = 'security';
-                        } else if (lower.includes('media') || lower.includes('photo') || lower.includes('video') || lower.includes('媒体')) {
-                            currentCategory = 'media';
-                        } else if (lower.includes('browser') || lower.includes('pc') || lower.includes('web') || lower.includes('浏览器')) {
-                            currentCategory = 'access';
-                        } else {
-                            currentCategory = 'general';
-                        }
-
-                        processedHtml += `<h2 data-category="${currentCategory}">${icon} <span>${rawTitle}</span></h2>`;
-                    } else if (el.tagName === 'UL') {
-                        Array.from(el.children).forEach(li => {
-                            const strongEl = li.querySelector('strong');
-                            let question = strongEl ? strongEl.textContent : li.textContent.split('\n')[0];
-                            question = question.replace(/^Q:\s*/i, '').trim();
-
-                            const answer = li.innerHTML.replace(/<strong>.*?<\/strong>/, '').trim();
-
-                            processedHtml += `
-                                <div class="faq-item spotlight-card" data-category="${currentCategory}">
-                                    <div class="faq-question">
-                                        <span>${question}</span>
-                                        <div class="faq-chevron"><i class="fas fa-chevron-down"></i></div>
-                                    </div>
-                                    <div class="faq-answer-wrapper">
-                                        <div class="faq-answer-inner">
-                                            <div class="faq-answer">${answer}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                        });
-                    } else if (el.tagName !== 'H1') {
-                        processedHtml += el.outerHTML;
-                    }
-                });
-
-                return processedHtml;
-            }
-
-            // Init Accordion and Mouse Spotlight
-            function initFaqs() {
-                const items = document.querySelectorAll('.faq-item');
-                items.forEach(item => {
-                    const question = item.querySelector('.faq-question');
-                    question.addEventListener('click', () => {
-                        item.classList.toggle('active');
-                        checkExpandState();
-                    });
-
-                    item.addEventListener('mousemove', (e) => {
-                        const rect = item.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        item.style.setProperty('--mouse-x', `${x}px`);
-                        item.style.setProperty('--mouse-y', `${y}px`);
-                    });
-                });
-            }
-
-            function updateCount() {
-                const visibleItems = document.querySelectorAll('.faq-item:not([style*="display: none"])');
-                visibleCountEl.textContent = visibleItems.length;
-            }
-
-            // Expand / Collapse All
-            let allExpanded = false;
-            toggleAllBtn.addEventListener('click', () => {
-                const items = document.querySelectorAll('.faq-item:not([style*="display: none"])');
-                allExpanded = !allExpanded;
-                items.forEach(item => {
-                    if (allExpanded) {
-                        item.classList.add('active');
-                    } else {
-                        item.classList.remove('active');
-                    }
-                });
-                checkExpandState();
-            });
-
-            function checkExpandState() {
-                const visible = document.querySelectorAll('.faq-item:not([style*="display: none"])');
-                const active = document.querySelectorAll('.faq-item.active:not([style*="display: none"])');
-                if (visible.length > 0 && active.length === visible.length) {
-                    allExpanded = true;
-                    toggleAllIcon.className = "fas fa-chevron-up";
-                    toggleAllText.textContent = "Collapse All";
-                } else {
-                    allExpanded = false;
-                    toggleAllIcon.className = "fas fa-chevron-down";
-                    toggleAllText.textContent = "Expand All";
-                }
-            }
-
-            // Filter Chips Interaction
-            let activeFilter = 'all';
-            const filterChips = document.querySelectorAll('.filter-chip');
-            filterChips.forEach(chip => {
-                chip.addEventListener('click', () => {
-                    filterChips.forEach(c => c.classList.remove('active'));
-                    chip.classList.add('active');
-                    activeFilter = chip.getAttribute('data-filter');
-                    performSearch();
-                });
-            });
-
-            // Search Filter
-            function performSearch() {
-                const term = searchInput.value.toLowerCase().trim();
-                const items = document.querySelectorAll('.faq-item');
-                let totalVisible = 0;
-
-                clearBtn.style.display = term ? 'block' : 'none';
-
-                items.forEach(item => {
-                    const itemCat = item.getAttribute('data-category');
-                    const text = item.textContent.toLowerCase();
-                    const matchesFilter = (activeFilter === 'all' || itemCat === activeFilter);
-                    const matchesSearch = (!term || text.includes(term));
-
-                    if (matchesFilter && matchesSearch) {
-                        item.style.display = 'block';
-                        totalVisible++;
-                    } else {
-                        item.style.display = 'none';
-                    }
-                });
-
-                // Show/hide category headers
-                const headers = document.querySelectorAll('.faq-content h2');
-                headers.forEach(h2 => {
-                    const headerCat = h2.getAttribute('data-category');
-                    let next = h2.nextElementSibling;
-                    let hasVisible = false;
-                    while (next && next.tagName !== 'H2') {
-                        if (next.classList.contains('faq-item') && next.style.display !== 'none') {
-                            hasVisible = true;
-                            break;
-                        }
-                        next = next.nextElementSibling;
-                    }
-                    const categoryMatches = (activeFilter === 'all' || headerCat === activeFilter);
-                    h2.style.display = (hasVisible && categoryMatches) ? 'flex' : 'none';
-                });
-
-                // Empty state handling
-                if (totalVisible === 0 && items.length > 0) {
-                    emptyState.style.display = 'block';
-                    document.getElementById('emptyTitle').textContent = currentStrings.emptyTitle;
-                    document.getElementById('emptyDesc').textContent = currentStrings.emptyDesc;
-                } else {
-                    emptyState.style.display = 'none';
-                }
-
-                updateCount();
-            }
-
-            searchInput.addEventListener('input', performSearch);
-
-            function clearSearch() {
-                searchInput.value = '';
-                searchInput.focus();
-                performSearch();
-            }
-
-            clearBtn.addEventListener('click', clearSearch);
-            emptyClearBtn.addEventListener('click', () => {
-                filterChips.forEach(c => c.classList.remove('active'));
-                filterChips[0].classList.add('active');
-                activeFilter = 'all';
-                clearSearch();
-            });
         });
     </script>
 </body>
-
 </html>
